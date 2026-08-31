@@ -14,6 +14,7 @@
 #import "CBLSymmetricKey.h"
 #import "MYAnonymousIdentity.h"
 #import "MYURLUtils.h"
+#import "CBLRemoteRequest.h"
 
 
 @interface Misc_Tests : CBLTestCase
@@ -325,6 +326,29 @@ static int collateRevs(const char* rev1, const char* rev2) {
     AssertEq(result, (SecTrustResultType)kSecTrustResultRecoverableTrustFailure);
 
     MYDeleteAnonymousIdentity(@"CBLUnitTests");
+}
+
+
+- (void) test_UntrustedCertError {
+    NSData* certData = [self contentsOfTestFile: @"SelfSigned.cer"];
+    SecCertificateRef cert = SecCertificateCreateWithData(NULL, (__bridge CFDataRef)certData);
+    Assert(cert != NULL);
+    SecTrustRef trust = NULL;
+    AssertEq(SecTrustCreateWithCertificates(cert, SecPolicyCreateSSL(true, CFSTR("example.com")),
+                                            &trust), noErr);
+    CFRelease(cert);
+    NSURL* url = [NSURL URLWithString: @"https://example.com/db"];
+    NSError* error = CBLUntrustedCertError(trust, url);
+    AssertEqual(error.domain, NSURLErrorDomain);
+    AssertEq(error.code, NSURLErrorServerCertificateUntrusted);
+    AssertEqual(error.userInfo[NSURLErrorFailingURLErrorKey], url);
+    if (@available(iOS 12.0, macOS 10.14, tvOS 12.0, *)) {
+        NSError* underlying = error.userInfo[NSUnderlyingErrorKey];
+        Assert(underlying != nil);
+        Log(@"Underlying trust error: %@", underlying);
+    }
+    CFRelease(trust);
+    AssertEqual(CBLSecTrustEvaluationError(NULL), nil);
 }
 
 

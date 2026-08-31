@@ -47,6 +47,7 @@ typedef enum {
 
 @implementation CBLRemoteRequest
 {
+    NSError* _serverTrustError;
     BOOL _followRedirects;
     AuthPhase _authPhase;
     NSMutableData* _jsonBuffer;
@@ -308,6 +309,33 @@ void CBLWarnUntrustedCert(NSString* host, SecTrustRef trust) {
 }
 
 
+NSError* CBLSecTrustEvaluationError(SecTrustRef trust) {
+    if (!trust)
+        return nil;
+    if (@available(iOS 12.0, macOS 10.14, tvOS 12.0, *)) {
+        CFErrorRef cfError = NULL;
+        if (!SecTrustEvaluateWithError(trust, &cfError))
+            return CFBridgingRelease(cfError);
+        if (cfError)
+            CFRelease(cfError);
+    }
+    return nil;
+}
+
+
+NSError* CBLUntrustedCertError(SecTrustRef trust, NSURL* url) {
+    NSMutableDictionary* info = $mdict({NSLocalizedDescriptionKey,
+                                        @"Untrustworthy SSL certificate"},
+                                       {NSURLErrorFailingURLErrorKey, url});
+    NSError* underlying = CBLSecTrustEvaluationError(trust);
+    if (underlying)
+        info[NSUnderlyingErrorKey] = underlying;
+    return [NSError errorWithDomain: NSURLErrorDomain
+                               code: NSURLErrorServerCertificateUntrusted
+                           userInfo: info];
+}
+
+
 - (NSURLCredential*) credentialForHTTPAuthChallenge: (NSURLAuthenticationChallenge*)challenge
                                 disposition: (NSURLSessionAuthChallengeDisposition*)outDisposition
 {
@@ -374,6 +402,7 @@ void CBLWarnUntrustedCert(NSString* host, SecTrustRef trust) {
         return trust;
     } else {
         CBLWarnUntrustedCert(space.host, trust);
+        _serverTrustError = CBLUntrustedCertError(trust, _request.URL);
         LogTo(RemoteRequest, @"    challenge: fail (untrusted cert)");
         return NULL;
     }
@@ -499,6 +528,10 @@ void CBLWarnUntrustedCert(NSString* host, SecTrustRef trust) {
 - (void) didFailWithError:(NSError *)error {
     if (error && !_request)
         return;     // This is an echo of my canceling the task
+
+    if (_serverTrustError && $equal(error.domain, NSURLErrorDomain)
+            && error.code == NSURLErrorCancelled)
+        error = _serverTrustError;
 
     if (WillLog()) {
         if (!(_dontLog404 && error.code == kCBLStatusNotFound && $equal(error.domain, CBLHTTPErrorDomain)))
