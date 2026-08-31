@@ -136,14 +136,11 @@ UsingLogDomain(Sync);
                                                                 kCFStreamPropertyHTTPFinalURL));
 
         trusted = [self checkServerTrust: sslTrust forURL: url];
-        CFRelease(sslTrust);
         if (!trusted) {
-            //TODO: This error could be made more precise
             LogTo(ChangeTracker, @"%@: Untrustworthy SSL certificate", self);
-            [self failedWithErrorDomain: NSURLErrorDomain
-                                   code: NSURLErrorServerCertificateUntrusted
-                                message: @"Untrustworthy SSL certificate"];
+            [self failedWithError: CBLUntrustedCertError(sslTrust, self.changesFeedURL)];
         }
+        CFRelease(sslTrust);
     }
     return trusted;
 }
