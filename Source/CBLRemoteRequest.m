@@ -147,6 +147,7 @@ typedef enum {
     if (!_request)
         return nil;     // -clearConnection already called
     _responseHeaders = nil;
+    _serverTrustError = nil;
     _authPhase = kNoAuthChallenge;
     LogTo(RemoteRequest, @"%@: Starting...", self);
     Assert(!_task);
@@ -328,11 +329,25 @@ NSError* CBLUntrustedCertError(SecTrustRef trust, NSURL* url) {
                                         @"Untrustworthy SSL certificate"},
                                        {NSURLErrorFailingURLErrorKey, url});
     NSError* underlying = CBLSecTrustEvaluationError(trust);
-    if (underlying)
+    if (underlying) {
         info[NSUnderlyingErrorKey] = underlying;
+        info[NSLocalizedFailureReasonErrorKey] = underlying.localizedDescription;
+    } else if (trust) {
+        info[NSLocalizedFailureReasonErrorKey] =
+            @"The certificate chain is valid but was rejected by the pinned certificate setting";
+    }
     return [NSError errorWithDomain: NSURLErrorDomain
                                code: NSURLErrorServerCertificateUntrusted
                            userInfo: info];
+}
+
+
+NSError* CBLErrorReplacingServerTrustFailure(NSError* error, NSError* serverTrustError) {
+    if (serverTrustError && $equal(error.domain, NSURLErrorDomain)
+            && (error.code == NSURLErrorCancelled
+                || error.code == NSURLErrorServerCertificateUntrusted))
+        return serverTrustError;
+    return error;
 }
 
 
@@ -529,9 +544,7 @@ NSError* CBLUntrustedCertError(SecTrustRef trust, NSURL* url) {
     if (error && !_request)
         return;     // This is an echo of my canceling the task
 
-    if (_serverTrustError && $equal(error.domain, NSURLErrorDomain)
-            && error.code == NSURLErrorCancelled)
-        error = _serverTrustError;
+    error = CBLErrorReplacingServerTrustFailure(error, _serverTrustError);
 
     if (WillLog()) {
         if (!(_dontLog404 && error.code == kCBLStatusNotFound && $equal(error.domain, CBLHTTPErrorDomain)))

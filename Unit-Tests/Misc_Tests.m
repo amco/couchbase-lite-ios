@@ -15,6 +15,8 @@
 #import "MYAnonymousIdentity.h"
 #import "MYURLUtils.h"
 #import "CBLRemoteRequest.h"
+#import "CBLStatus.h"
+#import "MYErrorUtils.h"
 
 
 @interface Misc_Tests : CBLTestCase
@@ -329,26 +331,107 @@ static int collateRevs(const char* rev1, const char* rev2) {
 }
 
 
-- (void) test_UntrustedCertError {
+- (SecTrustRef) newSelfSignedTrustWithPolicy: (SecPolicyRef)policy
+                                      anchored: (BOOL)anchored
+                                    verifyDate: (NSDate*)verifyDate
+{
     NSData* certData = [self contentsOfTestFile: @"SelfSigned.cer"];
     SecCertificateRef cert = SecCertificateCreateWithData(NULL, (__bridge CFDataRef)certData);
     Assert(cert != NULL);
     SecTrustRef trust = NULL;
-    AssertEq(SecTrustCreateWithCertificates(cert, SecPolicyCreateSSL(true, CFSTR("example.com")),
-                                            &trust), noErr);
+    AssertEq(SecTrustCreateWithCertificates(cert, policy, &trust), errSecSuccess);
+    if (anchored) {
+        NSArray* anchors = @[(__bridge id)cert];
+        AssertEq(SecTrustSetAnchorCertificates(trust, (__bridge CFArrayRef)anchors), errSecSuccess);
+    }
+    if (verifyDate)
+        AssertEq(SecTrustSetVerifyDate(trust, (__bridge CFDateRef)verifyDate), errSecSuccess);
     CFRelease(cert);
+    CFRelease(policy);
+    return trust;
+}
+
+
+- (void) test_UntrustedCertError {
+    SecTrustRef trust = [self newSelfSignedTrustWithPolicy: SecPolicyCreateSSL(true, CFSTR("example.com"))
+                                                  anchored: NO
+                                                verifyDate: nil];
     NSURL* url = [NSURL URLWithString: @"https://example.com/db"];
     NSError* error = CBLUntrustedCertError(trust, url);
+    CFRelease(trust);
+    AssertEqual(error.domain, NSURLErrorDomain);
+    AssertEq(error.code, NSURLErrorServerCertificateUntrusted);
+    AssertEqual(error.localizedDescription, @"Untrustworthy SSL certificate");
+    AssertEqual(error.userInfo[NSURLErrorFailingURLErrorKey], url);
+    NSError* underlying = error.userInfo[NSUnderlyingErrorKey];
+    Assert(underlying != nil);
+    AssertEqual(underlying.domain, NSOSStatusErrorDomain);
+    Assert(underlying.code != errSecSuccess);
+    AssertEqual(error.localizedFailureReason, underlying.localizedDescription);
+    Assert([error.my_compactDescription containsString: underlying.my_compactDescription]);
+    Assert(CBLIsPermanentError(error));
+    Assert(!CBLMayBeTransientError(error));
+    AssertEq(CBLStatusFromNSError(error, 0), kCBLStatusUpstreamError);
+}
+
+
+- (void) test_UntrustedCertError_ExpiredAnchor {
+    SecTrustRef trust = [self newSelfSignedTrustWithPolicy: SecPolicyCreateBasicX509()
+                                                  anchored: YES
+                                                verifyDate: nil];
+    NSError* error = CBLUntrustedCertError(trust, [NSURL URLWithString: @"https://localhost/db"]);
+    CFRelease(trust);
+    NSError* underlying = error.userInfo[NSUnderlyingErrorKey];
+    AssertEqual(underlying.domain, NSOSStatusErrorDomain);
+    AssertEq(underlying.code, errSecCertificateExpired);
+}
+
+
+- (void) test_UntrustedCertError_TrustedChain {
+    NSDate* validDate = [NSDate dateWithTimeIntervalSince1970: 1464739200];
+    SecTrustRef trust = [self newSelfSignedTrustWithPolicy: SecPolicyCreateBasicX509()
+                                                  anchored: YES
+                                                verifyDate: validDate];
+    AssertNil(CBLSecTrustEvaluationError(trust));
+    NSError* error = CBLUntrustedCertError(trust, [NSURL URLWithString: @"https://localhost/db"]);
+    CFRelease(trust);
+    AssertEq(error.code, NSURLErrorServerCertificateUntrusted);
+    AssertNil(error.userInfo[NSUnderlyingErrorKey]);
+    Assert([error.localizedFailureReason containsString: @"pinned certificate"]);
+}
+
+
+- (void) test_UntrustedCertError_NoTrust {
+    AssertNil(CBLSecTrustEvaluationError(NULL));
+    NSURL* url = [NSURL URLWithString: @"https://example.com/db"];
+    NSError* error = CBLUntrustedCertError(NULL, url);
     AssertEqual(error.domain, NSURLErrorDomain);
     AssertEq(error.code, NSURLErrorServerCertificateUntrusted);
     AssertEqual(error.userInfo[NSURLErrorFailingURLErrorKey], url);
-    if (@available(iOS 12.0, macOS 10.14, tvOS 12.0, *)) {
-        NSError* underlying = error.userInfo[NSUnderlyingErrorKey];
-        Assert(underlying != nil);
-        Log(@"Underlying trust error: %@", underlying);
-    }
-    CFRelease(trust);
-    AssertEqual(CBLSecTrustEvaluationError(NULL), nil);
+    AssertNil(error.userInfo[NSUnderlyingErrorKey]);
+    AssertNil(error.userInfo[NSLocalizedFailureReasonErrorKey]);
+}
+
+
+- (void) test_ErrorReplacingServerTrustFailure {
+    NSError* trustError = CBLUntrustedCertError(NULL, [NSURL URLWithString: @"https://example.com/db"]);
+    NSError* cancelled = [NSError errorWithDomain: NSURLErrorDomain code: NSURLErrorCancelled
+                                         userInfo: nil];
+    NSError* untrusted = [NSError errorWithDomain: NSURLErrorDomain
+                                             code: NSURLErrorServerCertificateUntrusted
+                                         userInfo: nil];
+    NSError* timedOut = [NSError errorWithDomain: NSURLErrorDomain code: NSURLErrorTimedOut
+                                        userInfo: nil];
+    NSError* otherDomain = [NSError errorWithDomain: CBLHTTPErrorDomain code: NSURLErrorCancelled
+                                           userInfo: nil];
+
+    AssertEq(CBLErrorReplacingServerTrustFailure(cancelled, trustError), trustError);
+    AssertEq(CBLErrorReplacingServerTrustFailure(untrusted, trustError), trustError);
+    AssertEq(CBLErrorReplacingServerTrustFailure(cancelled, nil), cancelled);
+    AssertEq(CBLErrorReplacingServerTrustFailure(untrusted, nil), untrusted);
+    AssertEq(CBLErrorReplacingServerTrustFailure(timedOut, trustError), timedOut);
+    AssertEq(CBLErrorReplacingServerTrustFailure(otherDomain, trustError), otherDomain);
+    AssertNil(CBLErrorReplacingServerTrustFailure(nil, trustError));
 }
 
 
