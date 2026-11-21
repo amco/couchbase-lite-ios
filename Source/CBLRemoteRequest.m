@@ -328,13 +328,17 @@ NSError* CBLUntrustedCertError(SecTrustRef trust, NSURL* url) {
     NSMutableDictionary* info = $mdict({NSLocalizedDescriptionKey,
                                         @"Untrustworthy SSL certificate"},
                                        {NSURLErrorFailingURLErrorKey, url});
-    NSError* underlying = CBLSecTrustEvaluationError(trust);
-    if (underlying) {
-        info[NSUnderlyingErrorKey] = underlying;
-        info[NSLocalizedFailureReasonErrorKey] = underlying.localizedDescription;
-    } else if (trust) {
-        info[NSLocalizedFailureReasonErrorKey] =
-            @"The certificate chain is valid but was rejected by the pinned certificate setting";
+    if (trust) {
+        if (@available(iOS 12.0, macOS 10.14, tvOS 12.0, *)) {
+            NSError* underlying = CBLSecTrustEvaluationError(trust);
+            if (underlying) {
+                info[NSUnderlyingErrorKey] = underlying;
+                info[NSLocalizedFailureReasonErrorKey] = underlying.localizedDescription;
+            } else {
+                info[NSLocalizedFailureReasonErrorKey] =
+                    @"The certificate chain is valid but was rejected by the pinned certificate setting";
+            }
+        }
     }
     return [NSError errorWithDomain: NSURLErrorDomain
                                code: NSURLErrorServerCertificateUntrusted
