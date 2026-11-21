@@ -14,6 +14,7 @@
 //  and limitations under the License.
 
 #import "CBLWebSocketChangeTracker.h"
+#import "CBLRemoteRequest.h"
 #import "CBLAuthorizer.h"
 #import "CBLCookieStorage.h"
 #import "PSWebSocket.h"
@@ -44,6 +45,7 @@ UsingLogDomain(Sync);
     CFAbsoluteTime _startTime;
     int32_t _pendingMessageCount;   // How many incoming WebSocket messages haven't been parsed yet?
     CBLGZip* _gzip;
+    NSError* _serverTrustError;
 }
 
 
@@ -57,6 +59,7 @@ UsingLogDomain(Sync);
     if (_ws)
         return NO;
     LogTo(ChangeTracker, @"%@: Starting...", self);
+    _serverTrustError = nil;
 
     // A WebSocket has to be opened with a GET request, not a POST (as defined in the RFC.)
     // Instead of putting the options in the POST body as with HTTP, we will send them in an
@@ -123,6 +126,7 @@ UsingLogDomain(Sync);
     __block BOOL ok;
     MYOnThreadSynchronously(_thread, ^{
         ok = [self checkServerTrust: trust forURL: _databaseURL];
+        _serverTrustError = ok ? nil : CBLUntrustedCertError(trust, self.changesFeedURL);
     });
     return ok;
 }
@@ -140,7 +144,7 @@ UsingLogDomain(Sync);
 - (void)webSocket:(PSWebSocket *)webSocket didFailWithError:(NSError *)error {
     MYOnThread(_thread, ^{
         _ws = nil;
-        NSError* myError = error;
+        NSError* myError = CBLErrorReplacingServerTrustFailure(error, _serverTrustError);
         if ([error.domain isEqualToString: PSWebSocketErrorDomain]) {
             if (error.code == PSWebSocketErrorCodeHandshakeFailed) {
                 // HTTP error; ask _httpLogic what to do:

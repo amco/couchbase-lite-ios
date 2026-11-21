@@ -26,6 +26,8 @@ NSError* CBLSecTrustEvaluationError(SecTrustRef trust);
 
 NSError* CBLUntrustedCertError(SecTrustRef trust, NSURL* url);
 
+NSError* CBLErrorReplacingServerTrustFailure(NSError* error, NSError* serverTrustError);
+
 
 /** Asynchronous HTTP request; a fairly simple wrapper around NSURLConnection that calls a completion block when ready. */
 @interface CBLRemoteRequest : NSObject

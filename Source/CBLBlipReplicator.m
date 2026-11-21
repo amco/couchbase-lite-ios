@@ -8,6 +8,7 @@
 
 #import "CBLBlipReplicator.h"
 #import "CBLSyncConnection.h"
+#import "CBLRemoteRequest.h"
 #import "CBLAuthorizer.h"
 #import "CouchbaseLitePrivate.h"
 #import "CBLReachability.h"
@@ -52,6 +53,7 @@
     CBLSyncConnection* _sync;
     NSProgress* _progress;
     void (^_updateProgressSoon)(void);
+    NSError* _serverTrustError;
 }
 
 @synthesize db=_db, settings=_settings, error=_error, sessionID=_sessionID;
@@ -146,6 +148,9 @@
 - (void) connect {
     LogTo(Sync, @"Connecting to %@ ...", _settings.remote.host);
     [self gotError: nil];
+    @synchronized(self) {
+        _serverTrustError = nil;
+    }
 
     NSURL* url = [_settings.remote URLByAppendingPathComponent: @"_blipsync"];
     NSMutableURLRequest* request = [NSMutableURLRequest requestWithURL: url];
@@ -255,8 +260,13 @@
 - (BOOL) validateServerTrust:(SecTrustRef)trust {
     if (![_settings checkSSLServerTrust: trust
                                   forHost: _settings.remote.host
-                                     port: _settings.remote.port.unsignedShortValue])
+                                     port: _settings.remote.port.unsignedShortValue]) {
+        NSError* trustError = CBLUntrustedCertError(trust, _settings.remote);
+        @synchronized(self) {
+            _serverTrustError = trustError;
+        }
         return NO;
+    }
     // Server is trusted. Record its cert in case the client wants to pin it:
     cfSetObj(&_serverCert, SecTrustGetCertificateAtIndex(trust, 0));
     return YES;
@@ -286,7 +296,9 @@
 
     switch (_sync.state) {
         case kSyncStopped: {
-            newError = _sync.error;
+            @synchronized(self) {
+                newError = CBLErrorReplacingServerTrustFailure(_sync.error, _serverTrustError);
+            }
             if (_suspended) {
                 newStatus = kCBLReplicatorOffline;
             } else if (CBLMayBeTransientError(_error) || CBLIsOfflineError(_error)) {
