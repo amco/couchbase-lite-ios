@@ -32,6 +32,9 @@
 #import "FMDatabaseAdditions.h"
 #import "sqlite3_unicodesn_tokenizer.h"
 
+#import <fcntl.h>
+#import <unistd.h>
+
 
 #define kDBFilename @"db.sqlite3"
 
@@ -570,6 +573,7 @@ DefineLogDomain(SQL);
             return kCBLStatusUnauthorized; // DB is probably encrypted (SQLCipher)
 #if TARGET_OS_IPHONE
         case SQLITE_CANTOPEN:
+        case SQLITE_AUTH:
             return kCBLStatusFilesystemLocked;
 #endif
         default:
@@ -585,8 +589,45 @@ DefineLogDomain(SQL);
 
 
 - (NSError*) fmdbError {
-    NSDictionary* info = $dict({NSLocalizedDescriptionKey, _fmdb.lastErrorMessage});
-    return [NSError errorWithDomain: @"SQLite" code: _fmdb.lastErrorCode userInfo: info];
+    int code = _fmdb.lastErrorCode;
+    NSString* reason = CBLSQLiteErrorReasonForCode(code);
+    NSMutableDictionary* info = $mdict({NSLocalizedDescriptionKey, _fmdb.lastErrorMessage},
+                                       {kCBLSQLiteErrorReasonKey, reason},
+                                       {kCBLSQLiteExtendedErrorCodeKey,
+                                           @(sqlite3_extended_errcode(_fmdb.sqliteHandle))});
+    if ([reason isEqualToString: kCBLSQLiteErrorReasonFileUnavailable]) {
+        int fileErrno = CBLFileOpenErrno(_fmdb.databasePath);
+        if (fileErrno != 0)
+            info[NSUnderlyingErrorKey] = [NSError errorWithDomain: NSPOSIXErrorDomain
+                                                             code: fileErrno
+                                                         userInfo: nil];
+    }
+    return [NSError errorWithDomain: @"SQLite" code: code userInfo: info];
+}
+
+
+NSString* CBLSQLiteErrorReasonForCode(int code) {
+    switch (code & 0xFF) {
+        case SQLITE_CANTOPEN:
+        case SQLITE_AUTH:
+            return kCBLSQLiteErrorReasonFileUnavailable;
+        case SQLITE_CORRUPT:
+        case SQLITE_NOTADB:
+            return kCBLSQLiteErrorReasonCorrupt;
+        default:
+            return kCBLSQLiteErrorReasonOther;
+    }
+}
+
+
+int CBLFileOpenErrno(NSString* path) {
+    if (!path)
+        return 0;
+    int fd = open(path.fileSystemRepresentation, O_RDONLY | O_CLOEXEC);
+    if (fd < 0)
+        return errno;
+    close(fd);
+    return 0;
 }
 
 

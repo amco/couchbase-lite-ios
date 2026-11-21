@@ -13,6 +13,7 @@
 #import "CBLDatabase+Replication.h"
 #import "CBLDatabase+REST.h"
 #import "CBL_Storage.h"
+#import "CBL_SQLiteStorage.h"
 #import "CBLDatabaseUpgrade.h"
 #import "CBL_Attachment.h"
 #import "CBL_Body.h"
@@ -24,6 +25,8 @@
 #import "CBLInternal.h"
 #import "CouchbaseLitePrivate.h"
 #import "CBLGZip.h"
+#import "CBLMisc.h"
+#import <sys/stat.h>
 
 
 static NSDictionary* userProperties(NSDictionary* dict) {
@@ -1200,6 +1203,59 @@ static CBLDatabaseChange* announcement(CBLDatabase* db, CBL_Revision* rev, CBL_R
                 (@[r3.revID, r2.revID, r1.revID]));
     AssertEqual([db.storage getPossibleAncestorRevisionIDs: revToFind limit: 0 haveBodies: NULL withBodiesOnly: YES],
                 (@[r2.revID, r1.revID]));
+}
+
+
+- (void) test32_SQLiteErrorReasonForCode {
+    AssertEqual(CBLSQLiteErrorReasonForCode(SQLITE_CANTOPEN), kCBLSQLiteErrorReasonFileUnavailable);
+    AssertEqual(CBLSQLiteErrorReasonForCode(SQLITE_AUTH), kCBLSQLiteErrorReasonFileUnavailable);
+    AssertEqual(CBLSQLiteErrorReasonForCode(SQLITE_CANTOPEN | (1 << 8)), kCBLSQLiteErrorReasonFileUnavailable);
+    AssertEqual(CBLSQLiteErrorReasonForCode(SQLITE_CORRUPT), kCBLSQLiteErrorReasonCorrupt);
+    AssertEqual(CBLSQLiteErrorReasonForCode(SQLITE_NOTADB), kCBLSQLiteErrorReasonCorrupt);
+    AssertEqual(CBLSQLiteErrorReasonForCode(SQLITE_BUSY), kCBLSQLiteErrorReasonOther);
+    AssertEqual(CBLSQLiteErrorReasonForCode(SQLITE_IOERR), kCBLSQLiteErrorReasonOther);
+    AssertEqual(CBLSQLiteErrorReasonForCode(SQLITE_OK), kCBLSQLiteErrorReasonOther);
+}
+
+
+- (void) test33_fileOpenErrno {
+    NSString* path = [NSTemporaryDirectory() stringByAppendingPathComponent: CBLCreateUUID()];
+    Assert([[NSData data] writeToFile: path atomically: NO]);
+    AssertEq(CBLFileOpenErrno(path), 0);
+    AssertEq(chmod(path.fileSystemRepresentation, 0), 0);
+    AssertEq(CBLFileOpenErrno(path), EACCES);
+    AssertEq(chmod(path.fileSystemRepresentation, 0644), 0);
+    Assert([[NSFileManager defaultManager] removeItemAtPath: path error: NULL]);
+    AssertEq(CBLFileOpenErrno(path), ENOENT);
+    AssertEq(CBLFileOpenErrno(nil), 0);
+}
+
+
+- (void) test34_openUnreadableDatabaseFile {
+    if (![dbmgr.storageType isEqualToString: kCBLSQLiteStorage])
+        return;
+    NSString* dbName = db.name;
+    NSString* dbFile = [db.dir stringByAppendingPathComponent: @"db.sqlite3"];
+    NSError* error;
+    Assert([db close: &error], @"Couldn't close db: %@", error.my_compactDescription);
+    db = nil;
+    AssertEq(chmod(dbFile.fileSystemRepresentation, 0), 0);
+
+    error = nil;
+    CBLDatabase* unreadable = [dbmgr databaseNamed: dbName error: &error];
+    AssertEq(chmod(dbFile.fileSystemRepresentation, 0644), 0);
+
+    AssertNil(unreadable);
+    AssertEqual(error.domain, @"SQLite");
+    AssertEq(error.code, (NSInteger)SQLITE_CANTOPEN);
+    AssertEqual(error.userInfo[kCBLSQLiteErrorReasonKey], kCBLSQLiteErrorReasonFileUnavailable);
+    AssertEq([error.userInfo[kCBLSQLiteExtendedErrorCodeKey] intValue] & 0xFF, SQLITE_CANTOPEN);
+    NSError* underlying = error.userInfo[NSUnderlyingErrorKey];
+    AssertEqual(underlying.domain, NSPOSIXErrorDomain);
+    AssertEq(underlying.code, (NSInteger)EACCES);
+
+    db = [dbmgr databaseNamed: dbName error: &error];
+    Assert(db, @"Couldn't reopen db: %@", error.my_compactDescription);
 }
 
 
