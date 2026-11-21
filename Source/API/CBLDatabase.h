@@ -231,6 +231,12 @@ typedef BOOL (^CBLFilterBlock) (CBLSavedRevision* revision, NSDictionary* __null
     CBLDatabaseChange objects that describe the revisions that were added. */
 extern NSString* const kCBLDatabaseChangeNotification;
 
+extern NSString* const kCBLSQLiteErrorReasonKey;
+extern NSString* const kCBLSQLiteExtendedErrorCodeKey;
+extern NSString* const kCBLSQLiteErrorReasonFileUnavailable;
+extern NSString* const kCBLSQLiteErrorReasonCorrupt;
+extern NSString* const kCBLSQLiteErrorReasonOther;
+
 
 
 

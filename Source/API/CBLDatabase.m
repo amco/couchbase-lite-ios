@@ -43,6 +43,11 @@
 #define kDocRetainLimit 50
 
 NSString* const kCBLDatabaseChangeNotification = @"CBLDatabaseChange";
+NSString* const kCBLSQLiteErrorReasonKey = @"CBLSQLiteErrorReason";
+NSString* const kCBLSQLiteExtendedErrorCodeKey = @"CBLSQLiteExtendedErrorCode";
+NSString* const kCBLSQLiteErrorReasonFileUnavailable = @"fileUnavailable";
+NSString* const kCBLSQLiteErrorReasonCorrupt = @"corrupt";
+NSString* const kCBLSQLiteErrorReasonOther = @"other";
 
 
 static id<CBLFilterCompiler> sFilterCompiler;
