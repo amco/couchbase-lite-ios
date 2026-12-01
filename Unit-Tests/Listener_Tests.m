@@ -17,6 +17,7 @@
 #import "MYAnonymousIdentity.h"
 
 #import <arpa/inet.h>
+#import <objc/runtime.h>
 
 
 #define kTimeout 5.0
@@ -329,11 +330,20 @@ static NSString* addressToString(NSData* addrData) {
 {
     CBLRemoteSession* _session;
     XCTestExpectation* _expectCheckServerTrust;
+    IMP _originalDelayResponseHeaders;
 }
 
 - (void) setUp {
     [super setUp];
     _session = [[CBLRemoteSession alloc] initWithDelegate: self];
+}
+
+- (void) tearDown {
+    [super tearDown];
+    if (_originalDelayResponseHeaders) {
+        method_setImplementation([self delayResponseHeadersMethod], _originalDelayResponseHeaders);
+        _originalDelayResponseHeaders = NULL;
+    }
 }
 
 - (Class) listenerClass {
@@ -366,7 +376,25 @@ static NSString* addressToString(NSData* addrData) {
       expectedHeaders: nil expectedResult: nil];
 }
 
+- (Method) delayResponseHeadersMethod {
+    return class_getInstanceMethod(NSClassFromString(@"CBLHTTPResponse"),
+                                   NSSelectorFromString(@"delayResponseHeaders"));
+}
+
+
+- (void) delayResponseHeadersUntilFinished {
+    Method method = [self delayResponseHeadersMethod];
+    Assert(method);
+    _originalDelayResponseHeaders = method_setImplementation(method, imp_implementationWithBlock(^BOOL(id response) {
+        @synchronized(response) {
+            return ![[response valueForKey: @"finished"] boolValue];
+        }
+    }));
+}
+
+
 - (void)test04_GetRange {
+    [self delayResponseHeadersUntilFinished];
     [self startListener];
 
     // Create a document with an attachment:
