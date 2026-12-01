@@ -165,6 +165,8 @@ static NSArray *CBLISTestInsertEntriesWithProperties(NSManagedObjectContext *con
 
 - (void) tearDown {
     CBLManager *manager = store.database.manager;
+    if (!manager)
+        return;
     dispatch_sync(manager.dispatchQueue, ^{
         [store.database deleteDatabase:nil];
         [manager close];
@@ -194,6 +196,7 @@ static NSArray *CBLISTestInsertEntriesWithProperties(NSManagedObjectContext *con
     __block CBLDocument *doc;
     [store.database doSync:^{
         doc = [store.database documentWithID:docID];
+        [doc properties];
     }];
     return doc;
 }
@@ -1735,9 +1738,11 @@ static NSArray *CBLISTestInsertEntriesWithProperties(NSManagedObjectContext *con
 
     // Old version of CBLIncrementalStore stores metadata in a document
     CBLDocument *metadataDoc = [self documentWithID: @"CBLIS_metadata"];
-    [metadataDoc putProperties:@{metadata[NSStoreUUIDKey]: metadata[NSStoreUUIDKey],
-                                 metadata[NSStoreTypeKey]: metadata[NSStoreTypeKey]
-                                 } error:&error];
+    [store.database doSync:^{
+        [metadataDoc putProperties:@{metadata[NSStoreUUIDKey]: metadata[NSStoreUUIDKey],
+                                     metadata[NSStoreTypeKey]: metadata[NSStoreTypeKey]
+                                     } error:&error];
+    }];
     Assert(!error, @"Cannot create CBLIS_metadata document");
 
     // Tear down and re-init
