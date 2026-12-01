@@ -12,6 +12,7 @@
 
 #import <CoreData/CoreData.h>
 #import "CBLIncrementalStore.h"
+#import <objc/runtime.h>
 
 #define PERFORMANCE_TEST_ENABLED 0
 #define NON_INVERSE_RELATIONSHIP_TEST_ENABLED 0
@@ -164,22 +165,35 @@ static NSArray *CBLISTestInsertEntriesWithProperties(NSManagedObjectContext *con
 }
 
 - (void) tearDown {
+    [self closeStoreDeletingDatabase:YES];
+}
+
+- (void) closeStoreDeletingDatabase:(BOOL)deleteDatabase {
     CBLManager *manager = store.database.manager;
     if (!manager)
         return;
+    Ivar conflictsQueryIvar = class_getInstanceVariable([CBLIncrementalStore class], "_conflictsQuery");
+    CBLLiveQuery *conflictsQuery = object_getIvar(store, conflictsQueryIvar);
+    Assert(conflictsQuery);
+    for (int i = 0; i < 2; i++) {
+        dispatch_sync(manager.dispatchQueue, ^{
+            [conflictsQuery stop];
+            [manager.backgroundServer waitForDatabaseManager:^id(CBLManager *backgroundManager) {
+                return nil;
+            }];
+        });
+    }
     dispatch_sync(manager.dispatchQueue, ^{
-        [store.database deleteDatabase:nil];
+        CBL_Server *backgroundServer = manager.backgroundServer;
+        if (deleteDatabase)
+            [store.database deleteDatabase:nil];
         [manager close];
+        [backgroundServer close];
     });
 }
 
 - (void) reCreateCoreDataContext {
-    CBLManager *manager = store.database.manager;
-    if (manager) {
-        dispatch_sync(manager.dispatchQueue, ^{
-            [manager close];
-        });
-    }
+    [self closeStoreDeletingDatabase:NO];
 
     NSError* error;
     context = [CBLIncrementalStore createManagedObjectContextWithModel:model
