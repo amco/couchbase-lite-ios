@@ -817,6 +817,10 @@ DefineLogDomain(SQL);
                     result.missing = ![r boolForColumnIndex: 3];
             }
             [r close];
+            if (result.body.error) {
+                result = nil;
+                return kCBLStatusCorruptError;
+            }
             return deleted ? kCBLStatusDeleted : kCBLStatusOK;
         }
     }];
@@ -855,6 +859,10 @@ DefineLogDomain(SQL);
         result.sequence = sequence;
         result.asJSON = [r dataNoCopyForColumnIndex: 2];
         status = kCBLStatusOK;
+        if (result.body.error) {
+            result = nil;
+            status = kCBLStatusCorruptError;
+        }
     }
     [r close];
     if (outStatus)
@@ -880,8 +888,12 @@ DefineLogDomain(SQL);
             rev.sequence = [r longLongIntForColumnIndex: 0];
             NSData* json = [r dataNoCopyForColumnIndex: 1];
             rev.asJSON = json;
-            if (json)
-                status = rev.asJSON ? kCBLStatusOK : kCBLStatusCorruptError;
+            if (rev.body.error) {
+                rev.body = nil;
+                status = kCBLStatusCorruptError;
+            } else if (json) {
+                status = kCBLStatusOK;
+            }
         }
         [r close];
         return status;

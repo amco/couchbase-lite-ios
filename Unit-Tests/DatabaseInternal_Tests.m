@@ -24,6 +24,7 @@
 #import "CBLInternal.h"
 #import "CouchbaseLitePrivate.h"
 #import "CBLGZip.h"
+#import "CBL_SQLiteStorage.h"
 
 
 static NSDictionary* userProperties(NSDictionary* dict) {
@@ -1200,6 +1201,32 @@ static CBLDatabaseChange* announcement(CBLDatabase* db, CBL_Revision* rev, CBL_R
                 (@[r3.revID, r2.revID, r1.revID]));
     AssertEqual([db.storage getPossibleAncestorRevisionIDs: revToFind limit: 0 haveBodies: NULL withBodiesOnly: YES],
                 (@[r2.revID, r1.revID]));
+}
+
+
+- (void) test32_UnusableStoredJSON {
+    if (!self.isSQLiteDB)
+        return;
+    CBL_Revision* rev = [self putDoc: $dict({@"_id", @"doc1"}, {@"key", @"one"})];
+    CBL_FMDatabase* fmdb = ((CBL_SQLiteStorage*)db.storage).fmdb;
+    NSData* unusableJSON = [@"[1,2]" dataUsingEncoding: NSUTF8StringEncoding];
+    BOOL updated = [fmdb executeUpdate: @"UPDATE revs SET json=? WHERE sequence=?",
+                    unusableJSON, @(rev.sequence)];
+    Assert(updated);
+
+    [self allowWarningsIn: ^{
+        CBLStatus status;
+        AssertNil([db getDocumentWithID: rev.docID revisionID: rev.revID withBody: YES
+                                 status: &status]);
+        AssertEq(status, kCBLStatusCorruptError);
+
+        CBL_MutableRevision* loaded = [[CBL_MutableRevision alloc] initWithDocID: rev.docID
+                                                                           revID: rev.revID
+                                                                         deleted: NO];
+        AssertEq([db loadRevisionBody: loaded], kCBLStatusCorruptError);
+        AssertNil(loaded.body);
+        AssertEq([db loadRevisionBody: loaded], kCBLStatusCorruptError);
+    }];
 }
 
 
