@@ -24,7 +24,7 @@ void CBLWarnUntrustedCert(NSString* host, SecTrustRef trust);
 
 NSError* CBLSecTrustEvaluationError(SecTrustRef trust);
 
-NSError* CBLUntrustedCertError(SecTrustRef trust, NSURL* url);
+NSError* CBLUntrustedCertError(SecTrustRef trust, NSURL* url, BOOL pinnedCert);
 
 NSError* CBLErrorReplacingServerTrustFailure(NSError* error, NSError* serverTrustError);
 
@@ -126,5 +126,7 @@ NSError* CBLErrorReplacingServerTrustFailure(NSError* error, NSError* serverTrus
 
 - (void) remoteRequestReceivedResponse: (CBLRemoteRequest*)request;
 - (BOOL) checkSSLServerTrust: (NSURLProtectionSpace*)protectionSpace;
+@optional
+- (BOOL) usesPinnedCert;
 
 @end

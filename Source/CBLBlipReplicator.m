@@ -261,7 +261,8 @@
     if (![_settings checkSSLServerTrust: trust
                                   forHost: _settings.remote.host
                                      port: _settings.remote.port.unsignedShortValue]) {
-        NSError* trustError = CBLUntrustedCertError(trust, _settings.remote);
+        NSError* trustError = CBLUntrustedCertError(trust, _settings.remote,
+                                                    _settings.usesPinnedCert);
         @synchronized(self) {
             _serverTrustError = trustError;
         }

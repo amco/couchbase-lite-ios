@@ -138,7 +138,7 @@ UsingLogDomain(Sync);
         trusted = [self checkServerTrust: sslTrust forURL: url];
         if (!trusted) {
             LogTo(ChangeTracker, @"%@: Untrustworthy SSL certificate", self);
-            [self failedWithError: CBLUntrustedCertError(sslTrust, self.changesFeedURL)];
+            [self failedWithError: [self untrustedCertError: sslTrust]];
         }
         CFRelease(sslTrust);
     }

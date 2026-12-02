@@ -67,6 +67,8 @@ typedef CBL_Revision* (^RevisionBodyTransformationBlock)(CBL_Revision*);
 
 @property (readonly) BOOL trustReachability;
 
+@property (readonly) BOOL usesPinnedCert;
+
 /** Checks whether to trust the SSL server, using the options value "pinnedCert". */
 - (BOOL) checkSSLServerTrust: (SecTrustRef)trust
                      forHost: (NSString*)host

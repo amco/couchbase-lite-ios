@@ -20,6 +20,7 @@
 #import "CBLWebSocketChangeTracker.h"
 #import "CBLChangeMatcher.h"
 #import "CBLAuthorizer.h"
+#import "CBLRemoteRequest.h"
 #import "CBLClientCertAuthorizer.h"
 #import "CBLCookieStorage.h"
 #import "CBLMisc.h"
@@ -202,6 +203,14 @@ DefineLogDomain(ChangeTracker);
     return [_client changeTrackerApproveSSLTrust: sslTrust
                                                  forHost: url.host
                                                     port: (UInt16)url.port.intValue];
+}
+
+
+- (NSError*) untrustedCertError: (SecTrustRef)sslTrust {
+    id<CBLChangeTrackerClient> client = _client;
+    BOOL pinnedCert = [client respondsToSelector: @selector(usesPinnedCert)]
+                   && [client usesPinnedCert];
+    return CBLUntrustedCertError(sslTrust, self.changesFeedURL, pinnedCert);
 }
 
 
