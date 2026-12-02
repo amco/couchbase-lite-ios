@@ -599,7 +599,7 @@
     for (CBLPulledRevision* rev in revs) {
         if (rev.generation == 1 && !rev.deleted && !rev.conflicted) {
             if (!_bulkRevsToPull)
-                _bulkRevsToPull = [[NSMutableArray alloc] initWithCapacity: 100];
+                _bulkRevsToPull = [[NSMutableArray alloc] initWithCapacity: kMaxRevsToGetInBulk];
             [_bulkRevsToPull addObject: rev];
         } else {
             [self queueRemoteRevision: rev];
