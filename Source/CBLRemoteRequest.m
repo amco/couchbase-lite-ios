@@ -313,13 +313,11 @@ void CBLWarnUntrustedCert(NSString* host, SecTrustRef trust) {
 NSError* CBLSecTrustEvaluationError(SecTrustRef trust) {
     if (!trust)
         return nil;
-    if (@available(iOS 12.0, macOS 10.14, tvOS 12.0, *)) {
-        CFErrorRef cfError = NULL;
-        if (!SecTrustEvaluateWithError(trust, &cfError))
-            return CFBridgingRelease(cfError);
-        if (cfError)
-            CFRelease(cfError);
-    }
+    CFErrorRef cfError = NULL;
+    if (!SecTrustEvaluateWithError(trust, &cfError))
+        return CFBridgingRelease(cfError);
+    if (cfError)
+        CFRelease(cfError);
     return nil;
 }
 
@@ -338,16 +336,14 @@ NSError* CBLUntrustedCertError(SecTrustRef trust, NSURL* url, BOOL pinnedCert) {
                                         @"Untrustworthy SSL certificate"},
                                        {NSURLErrorFailingURLErrorKey, url});
     if (trust) {
-        if (@available(iOS 12.0, macOS 10.14, tvOS 12.0, *)) {
-            NSError* underlying = CBLSecTrustEvaluationError(trust);
-            if (underlying)
-                info[NSUnderlyingErrorKey] = underlying;
-            if (pinnedCert && trustResultAllowsPinning(trust))
-                info[NSLocalizedFailureReasonErrorKey] =
-                    @"The certificate does not match the pinned certificate";
-            else if (underlying)
-                info[NSLocalizedFailureReasonErrorKey] = underlying.localizedDescription;
-        }
+        NSError* underlying = CBLSecTrustEvaluationError(trust);
+        if (underlying)
+            info[NSUnderlyingErrorKey] = underlying;
+        if (pinnedCert && trustResultAllowsPinning(trust))
+            info[NSLocalizedFailureReasonErrorKey] =
+                @"The certificate does not match the pinned certificate";
+        else if (underlying)
+            info[NSLocalizedFailureReasonErrorKey] = underlying.localizedDescription;
     }
     return [NSError errorWithDomain: NSURLErrorDomain
                                code: NSURLErrorServerCertificateUntrusted
