@@ -25,7 +25,7 @@ static void RunViewPerformanceTest(void);
 @implementation DemoAppDelegate
 
 
-@synthesize database;
+@synthesize database, databaseError;
 
 
 - (instancetype) init {
@@ -86,7 +86,7 @@ static void exitHook(void) {
     self.database = [[CBLManager sharedInstance] databaseNamed: @"grocery-sync"
                                                                       error: &error];
     if (!self.database)
-        [self showAlert: @"Couldn't open database" error: error fatal: YES];
+        self.databaseError = error;
 
     return YES;
 }
@@ -145,16 +145,20 @@ static BOOL sFileAccess = YES;
     if (error) {
         message = [NSString stringWithFormat: @"%@\n\n%@", message, error.localizedDescription];
     }
-    UIAlertView* alert = [[UIAlertView alloc] initWithTitle: (fatal ? @"Fatal Error" : @"Error")
-                                                    message: message
-                                                   delegate: (fatal ? self : nil)
-                                          cancelButtonTitle: (fatal ? @"Quit" : @"Sorry")
-                                          otherButtonTitles: nil];
-    [alert show];
-}
-
-- (void)alertView:(UIAlertView *)alertView didDismissWithButtonIndex:(NSInteger)buttonIndex {
-    exit(0);
+    UIAlertController* alert = [UIAlertController alertControllerWithTitle: (fatal ? @"Fatal Error" : @"Error")
+                                                                   message: message
+                                                            preferredStyle: UIAlertControllerStyleAlert];
+    [alert addAction: [UIAlertAction actionWithTitle: (fatal ? @"Quit" : @"Sorry")
+                                               style: UIAlertActionStyleCancel
+                                             handler: ^(UIAlertAction* action) {
+        if (fatal)
+            exit(0);
+    }]];
+    UIWindowScene* scene = (UIWindowScene*)UIApplication.sharedApplication.connectedScenes.anyObject;
+    UIViewController* presenter = scene.keyWindow.rootViewController;
+    while (presenter.presentedViewController)
+        presenter = presenter.presentedViewController;
+    [presenter presentViewController: alert animated: YES completion: nil];
 }
 
 

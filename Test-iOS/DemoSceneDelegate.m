@@ -3,6 +3,7 @@
 //  iOS Demo
 //
 //  Created by Lapin Valerii on 16.10.2026.
+//  Copyright © 2026 Amco Educación, S.A.P.I. de C.V. All rights reserved.
 //
 
 #import "DemoSceneDelegate.h"
@@ -27,7 +28,10 @@
     [self.window makeKeyAndVisible];
 
     DemoAppDelegate* appDelegate = (DemoAppDelegate*)UIApplication.sharedApplication.delegate;
-    [root useDatabase: appDelegate.database];
+    if (appDelegate.database)
+        [root useDatabase: appDelegate.database];
+    else
+        [appDelegate showAlert: @"Couldn't open database" error: appDelegate.databaseError fatal: YES];
 }
 
 

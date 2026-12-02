@@ -897,9 +897,16 @@
     NSData* certData = [self contentsOfTestFile: certFile];
     SecCertificateRef cert = SecCertificateCreateWithData(NULL, (__bridge CFDataRef)certData);
     Assert(cert != NULL);
+    if (!cert)
+        return NO;
     SecPolicyRef policy = SecPolicyCreateSSL(true, CFSTR("test.local"));
     SecTrustRef trust = NULL;
     AssertEq(SecTrustCreateWithCertificates(cert, policy, &trust), errSecSuccess);
+    if (!trust) {
+        CFRelease(policy);
+        CFRelease(cert);
+        return NO;
+    }
     NSDate* validDate = [NSDate dateWithTimeIntervalSince1970: 1798761600];
     AssertEq(SecTrustSetVerifyDate(trust, (__bridge CFDateRef)validDate), errSecSuccess);
     BOOL trusted = CBLCheckSSLServerTrust(trust, @"test.local", 443, nil);

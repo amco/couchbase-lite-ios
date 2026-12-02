@@ -128,10 +128,12 @@
  **/
 - (BOOL) delayResponseHeaders {
     @synchronized(self) {
-        LogVerbose(Listener, @"%@ answers delayResponseHeaders=%d", self, !_response);
-        if (!_response)
+        BOOL delay = !_response
+            || (!_finished && [_router.request valueForHTTPHeaderField: @"Range"] != nil);
+        LogVerbose(Listener, @"%@ answers delayResponseHeaders=%d", self, delay);
+        if (delay)
             _delayedHeaders = YES;
-        return !_response;
+        return delay;
     }
 }
 

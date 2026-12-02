@@ -157,6 +157,8 @@ static NSArray *CBLISTestInsertEntriesWithProperties(NSManagedObjectContext *con
 @synthesize counter=_counter;
 
 - (void) setUp {
+    [super setUp];
+    [CBLManager setWarningsRaiseExceptions: NO];
     model = CBLISTestCoreDataModel();
     [self reCreateCoreDataContext];
     Assert(store.database != nil);
@@ -166,6 +168,7 @@ static NSArray *CBLISTestInsertEntriesWithProperties(NSManagedObjectContext *con
 
 - (void) tearDown {
     [self closeStoreDeletingDatabase:YES];
+    [super tearDown];
 }
 
 - (void) closeStoreDeletingDatabase:(BOOL)deleteDatabase {
