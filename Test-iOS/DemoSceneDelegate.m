@@ -17,6 +17,7 @@
 {
     RootViewController* root = [[RootViewController alloc] initWithNibName: @"RootViewController" bundle: nil];
     root.navigationItem.title = @"Grocery Sync";
+    root.edgesForExtendedLayout = UIRectEdgeNone;
 
     UINavigationController* navigationController = [[UINavigationController alloc] initWithRootViewController: root];
     navigationController.navigationBar.tintColor = [UIColor colorWithRed: 0.6705882353 green: 0.05882352941 blue: 0.05882352941 alpha: 1];
