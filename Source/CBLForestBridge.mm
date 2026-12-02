@@ -271,7 +271,8 @@ C4EncryptionKey symmetricKey2Forest(CBLSymmetricKey* key) {
     result.sequence = doc->selectedRev.sequence;
     if (withBody) {
         *outStatus = [self loadBodyOfRevisionObject: result fromSelectedRevision: doc];
-        if (CBLStatusIsError(*outStatus) && *outStatus != kCBLStatusGone)
+        if (CBLStatusIsError(*outStatus) && *outStatus != kCBLStatusGone
+                && *outStatus != kCBLStatusCorruptError)
             result = nil;
     }
     return result;
@@ -288,6 +289,10 @@ C4EncryptionKey symmetricKey2Forest(CBLSymmetricKey* key) {
         return err2status(c4err);
     }
     rev.asJSON = slice2data(doc->selectedRev.body);
+    if (rev.body.error) {
+        rev.body = nil;
+        return kCBLStatusCorruptError;
+    }
     return kCBLStatusOK;
 }
 

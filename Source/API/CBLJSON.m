@@ -84,21 +84,52 @@ static NSTimeInterval k1970ToReferenceDate;
     return combined ?: json;
 }
 
+static BOOL isJSONSpace(uint8_t c) {
+    return c == ' ' || c == '\t' || c == '\n' || c == '\r';
+}
+
+static NSRange jsonDictionaryRange(const uint8_t* bytes, size_t length) {
+    if (!bytes)
+        return NSMakeRange(NSNotFound, 0);
+    size_t start = 0, end = length;
+    while (start < end && isJSONSpace(bytes[start]))
+        start++;
+    while (end > start && isJSONSpace(bytes[end - 1]))
+        end--;
+    if (end - start < 2 || bytes[start] != '{' || bytes[end - 1] != '}')
+        return NSMakeRange(NSNotFound, 0);
+    return NSMakeRange(start, end - start);
+}
+
+static BOOL isEmptyJSONDictionary(const uint8_t* bytes, NSRange range) {
+    NSUInteger i = range.location + 1;
+    while (isJSONSpace(bytes[i]))
+        i++;
+    return i == NSMaxRange(range) - 1;
+}
+
+static NSData* subdataInRange(NSData* data, NSRange range) {
+    return range.length == data.length ? data : [data subdataWithRange: range];
+}
+
 + (nullable NSData*) appendJSONDictionaryData: (UU NSData*)extraJson
                          toJSONDictionaryData: (UU NSData*)json
 {
-    size_t jsonLength = json.length;
-    size_t extraLength = extraJson.length;
     const uint8_t* jsonBytes = json.bytes;
     const uint8_t* extraBytes = extraJson.bytes;
-    if (jsonLength < 2 || extraLength < 2 || !jsonBytes || !extraBytes
-            || jsonBytes[0] != '{' || extraBytes[0] != '{') {
+    NSRange jsonRange = jsonDictionaryRange(jsonBytes, json.length);
+    NSRange extraRange = jsonDictionaryRange(extraBytes, extraJson.length);
+    if (jsonRange.location == NSNotFound || extraRange.location == NSNotFound) {
         Warn(@"CBLJSON: can't append %zu bytes of JSON to a %zu-byte dictionary",
-             extraLength, jsonLength);
+             (size_t)extraJson.length, (size_t)json.length);
         return nil;
     }
-    if (jsonLength == 2)  // Original JSON was empty
-        return extraJson;
+    if (isEmptyJSONDictionary(jsonBytes, jsonRange))
+        return subdataInRange(extraJson, extraRange);
+    if (isEmptyJSONDictionary(extraBytes, extraRange))
+        return subdataInRange(json, jsonRange);
+    size_t jsonLength = jsonRange.length;
+    size_t extraLength = extraRange.length;
     NSMutableData* newJson = [NSMutableData dataWithLength: jsonLength + extraLength - 1];
     uint8_t* dst = newJson.mutableBytes;
     if (!dst) {
@@ -106,10 +137,10 @@ static NSTimeInterval k1970ToReferenceDate;
              jsonLength + extraLength - 1);
         return nil;
     }
-    memcpy(dst, jsonBytes, jsonLength - 1);                           // Copy json w/o trailing '}'
+    memcpy(dst, jsonBytes + jsonRange.location, jsonLength - 1);      // Copy json w/o trailing '}'
     dst += jsonLength - 1;
     *dst++ = ',';                                                     // Add a ','
-    memcpy(dst, extraBytes + 1, extraLength - 1);                     // Add "extra" after '{'
+    memcpy(dst, extraBytes + extraRange.location + 1, extraLength - 1); // Add "extra" after '{'
     return newJson;
 }
 

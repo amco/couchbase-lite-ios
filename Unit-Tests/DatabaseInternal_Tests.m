@@ -1216,9 +1216,11 @@ static CBLDatabaseChange* announcement(CBLDatabase* db, CBL_Revision* rev, CBL_R
 
     [self allowWarningsIn: ^{
         CBLStatus status;
-        AssertNil([db getDocumentWithID: rev.docID revisionID: rev.revID withBody: YES
-                                 status: &status]);
-        AssertEq(status, kCBLStatusCorruptError);
+        CBL_Revision* current = [db getDocumentWithID: rev.docID revisionID: rev.revID
+                                             withBody: YES status: &status];
+        AssertEq(status, kCBLStatusOK);
+        AssertEqual(current.revID, rev.revID);
+        AssertNil(current.body);
 
         CBL_MutableRevision* loaded = [[CBL_MutableRevision alloc] initWithDocID: rev.docID
                                                                            revID: rev.revID
@@ -1226,6 +1228,25 @@ static CBLDatabaseChange* announcement(CBLDatabase* db, CBL_Revision* rev, CBL_R
         AssertEq([db loadRevisionBody: loaded], kCBLStatusCorruptError);
         AssertNil(loaded.body);
         AssertEq([db loadRevisionBody: loaded], kCBLStatusCorruptError);
+
+        CBL_RevisionList* changes = [db changesSinceSequence: 0 options: NULL
+                                                      filter: ^BOOL(CBLSavedRevision* revision,
+                                                                    NSDictionary* params) {
+            return NO;
+        } params: nil status: &status];
+        AssertEq(changes.count, 1u);
+        AssertEqual(changes[0].revID, rev.revID);
+        AssertNil(changes[0].body);
+        CBLStatus loadStatus;
+        AssertNil([db revisionByLoadingBody: changes[0] status: &loadStatus]);
+        AssertEq(loadStatus, kCBLStatusCorruptError);
+
+        CBLDocument* doc = [db documentWithID: rev.docID];
+        AssertEqual(doc.currentRevisionID, rev.revIDString);
+        NSDictionary* newProperties = @{@"_rev": rev.revIDString, @"key": @"two"};
+        NSError* error;
+        Assert([doc putProperties: newProperties error: &error],
+               @"Couldn't overwrite doc: %@", error.my_compactDescription);
     }];
 }
 

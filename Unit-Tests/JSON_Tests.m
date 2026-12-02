@@ -78,6 +78,14 @@ static NSData* jsonData(NSString* str) {
                 jsonData(@"{\"foo\":1,\"_id\":\"doc1\"}"));
     AssertEqual([CBLJSON appendJSONDictionaryData: extra toJSONDictionaryData: jsonData(@"{}")],
                 extra);
+    AssertEqual([CBLJSON appendJSONDictionaryData: extra toJSONDictionaryData: jsonData(@"{ }")],
+                extra);
+    AssertEqual([CBLJSON appendJSONDictionaryData: extra
+                             toJSONDictionaryData: jsonData(@" {\"foo\":1}\n")],
+                jsonData(@"{\"foo\":1,\"_id\":\"doc1\"}"));
+    AssertEqual([CBLJSON appendJSONDictionaryData: jsonData(@"{ }")
+                             toJSONDictionaryData: jsonData(@"{\"foo\":1}")],
+                jsonData(@"{\"foo\":1}"));
 
     [self allowWarningsIn: ^{
         NSData* nilData = nil;
@@ -86,6 +94,8 @@ static NSData* jsonData(NSString* str) {
         AssertNil([CBLJSON appendJSONDictionaryData: nilData toJSONDictionaryData: dict]);
         AssertNil([CBLJSON appendJSONDictionaryData: extra toJSONDictionaryData: [NSData data]]);
         AssertNil([CBLJSON appendJSONDictionaryData: extra toJSONDictionaryData: jsonData(@"{")]);
+        AssertNil([CBLJSON appendJSONDictionaryData: extra
+                                 toJSONDictionaryData: jsonData(@"{\"foo\":1")]);
         AssertNil([CBLJSON appendJSONDictionaryData: extra
                                  toJSONDictionaryData: jsonData(@"[1,2]")]);
         AssertNil([CBLJSON appendJSONDictionaryData: jsonData(@"[1,2]")
