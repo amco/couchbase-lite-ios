@@ -34,6 +34,7 @@ UsingLogDomain(ChangeTracker);
 - (void) changeTrackerFinished;
 @optional
 - (void) changeTrackerStopped: (CBLChangeTracker*)tracker;
+- (BOOL) usesPinnedCert;
 @end
 
 
@@ -113,6 +114,7 @@ typedef enum CBLChangeTrackerMode {
 @property (readonly) NSData* changesFeedPOSTBody;
 @property (readonly) NSDictionary* TLSSettings;
 - (BOOL) checkServerTrust: (SecTrustRef)sslTrust forURL: (NSURL*)url;
+- (NSError*) untrustedCertError: (SecTrustRef)sslTrust;
 - (void) retryAfterDelay: (NSTimeInterval)retryDelay;
 - (void) failedWithError: (NSError*)error;
 - (void) failedWithErrorDomain: (NSString*)domain

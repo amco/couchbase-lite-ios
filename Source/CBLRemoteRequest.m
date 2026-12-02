@@ -47,6 +47,7 @@ typedef enum {
 
 @implementation CBLRemoteRequest
 {
+    NSError* _serverTrustError;
     BOOL _followRedirects;
     AuthPhase _authPhase;
     NSMutableData* _jsonBuffer;
@@ -146,6 +147,7 @@ typedef enum {
     if (!_request)
         return nil;     // -clearConnection already called
     _responseHeaders = nil;
+    _serverTrustError = nil;
     _authPhase = kNoAuthChallenge;
     LogTo(RemoteRequest, @"%@: Starting...", self);
     Assert(!_task);
@@ -308,6 +310,65 @@ void CBLWarnUntrustedCert(NSString* host, SecTrustRef trust) {
 }
 
 
+NSError* CBLSecTrustEvaluationError(SecTrustRef trust) {
+    if (!trust)
+        return nil;
+    CFErrorRef cfError = NULL;
+    if (!SecTrustEvaluateWithError(trust, &cfError))
+        return CFBridgingRelease(cfError);
+    if (cfError)
+        CFRelease(cfError);
+    return nil;
+}
+
+
+static BOOL trustResultAllowsPinning(SecTrustRef trust) {
+    SecTrustResultType result;
+    if (SecTrustGetTrustResult(trust, &result) != errSecSuccess)
+        return NO;
+    return result == kSecTrustResultProceed || result == kSecTrustResultUnspecified
+        || result == kSecTrustResultRecoverableTrustFailure;
+}
+
+
+NSError* CBLUntrustedCertError(SecTrustRef trust, NSURL* url, BOOL pinnedCert) {
+    NSMutableDictionary* info = $mdict({NSLocalizedDescriptionKey,
+                                        @"Untrustworthy SSL certificate"},
+                                       {NSURLErrorFailingURLErrorKey, url});
+    if (trust) {
+        NSError* underlying = CBLSecTrustEvaluationError(trust);
+        if (underlying)
+            info[NSUnderlyingErrorKey] = underlying;
+        if (pinnedCert && trustResultAllowsPinning(trust))
+            info[NSLocalizedFailureReasonErrorKey] =
+                @"The certificate does not match the pinned certificate";
+        else if (underlying)
+            info[NSLocalizedFailureReasonErrorKey] = underlying.localizedDescription;
+    }
+    return [NSError errorWithDomain: NSURLErrorDomain
+                               code: NSURLErrorServerCertificateUntrusted
+                           userInfo: info];
+}
+
+
+NSError* CBLErrorReplacingServerTrustFailure(NSError* error, NSError* serverTrustError) {
+    if (!serverTrustError || !$equal(error.domain, NSURLErrorDomain)
+            || (error.code != NSURLErrorCancelled
+                && error.code != NSURLErrorServerCertificateUntrusted))
+        return error;
+    NSURL* failingURL = error.userInfo[NSURLErrorFailingURLErrorKey];
+    NSString* failingURLString = error.userInfo[NSURLErrorFailingURLStringErrorKey];
+    if (!failingURL && !failingURLString)
+        return serverTrustError;
+    NSMutableDictionary* info = [serverTrustError.userInfo mutableCopy];
+    info[NSURLErrorFailingURLErrorKey] = failingURL ?: [NSURL URLWithString: failingURLString];
+    info[NSURLErrorFailingURLStringErrorKey] = failingURLString ?: failingURL.absoluteString;
+    return [NSError errorWithDomain: serverTrustError.domain
+                               code: serverTrustError.code
+                           userInfo: info];
+}
+
+
 - (NSURLCredential*) credentialForHTTPAuthChallenge: (NSURLAuthenticationChallenge*)challenge
                                 disposition: (NSURLSessionAuthChallengeDisposition*)outDisposition
 {
@@ -374,6 +435,9 @@ void CBLWarnUntrustedCert(NSString* host, SecTrustRef trust) {
         return trust;
     } else {
         CBLWarnUntrustedCert(space.host, trust);
+        BOOL pinnedCert = [_delegate respondsToSelector: @selector(usesPinnedCert)]
+                       && [_delegate usesPinnedCert];
+        _serverTrustError = CBLUntrustedCertError(trust, _request.URL, pinnedCert);
         LogTo(RemoteRequest, @"    challenge: fail (untrusted cert)");
         return NULL;
     }
@@ -499,6 +563,8 @@ void CBLWarnUntrustedCert(NSString* host, SecTrustRef trust) {
 - (void) didFailWithError:(NSError *)error {
     if (error && !_request)
         return;     // This is an echo of my canceling the task
+
+    error = CBLErrorReplacingServerTrustFailure(error, _serverTrustError);
 
     if (WillLog()) {
         if (!(_dontLog404 && error.code == kCBLStatusNotFound && $equal(error.domain, CBLHTTPErrorDomain)))

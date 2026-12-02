@@ -229,6 +229,12 @@ static NSString* const kSyncGatewayServerHeaderPrefix = @"Couchbase Sync Gateway
     [self postProgressChanged];
 }
 
+static BOOL isUntrustedServerError(NSError* error) {
+    return error.code == NSURLErrorServerCertificateUntrusted
+        && $equal(error.domain, NSURLErrorDomain);
+}
+
+
 - (void) setError:(NSError *)error {
     if (error.code == NSURLErrorCancelled && $equal(error.domain, NSURLErrorDomain))
         return;
@@ -237,10 +243,14 @@ static NSString* const kSyncGatewayServerHeaderPrefix = @"Couchbase Sync Gateway
     {
         LogTo(Sync, @"%@ Progress: set error = %@", self, error.my_compactDescription);
         _error = error;
-        if (CBLIsPermanentError(error))
+        if (_settings.continuous && isUntrustedServerError(error)) {
+            if (![self goOffline])
+                [self postProgressChanged];
+        } else if (CBLIsPermanentError(error)) {
             [self stop];
-        else
+        } else {
             [self postProgressChanged];
+        }
     }
 }
 
@@ -472,6 +482,7 @@ static NSString* const kSyncGatewayServerHeaderPrefix = @"Couchbase Sync Gateway
         if (error.code == NSURLErrorCancelled) {
             LogTo(Sync, @"%@: Attempted to connect: cancelled", self);
         } else if (CBLIsOfflineError(error) ||
+                   isUntrustedServerError(error) ||
                    error.code == NSURLErrorCannotFindHost ||
                    error.code == NSURLErrorCannotConnectToHost) {
             LogTo(Sync, @"%@: Attempted to connect: offline", self);
@@ -673,6 +684,11 @@ static NSString* const kSyncGatewayServerHeaderPrefix = @"Couchbase Sync Gateway
     // Server is trusted. Record its cert in case the client wants to pin it:
     cfSetObj(&_serverCert, SecTrustGetCertificateAtIndex(trust, 0));
     return YES;
+}
+
+
+- (BOOL) usesPinnedCert {
+    return _settings.usesPinnedCert;
 }
 
 

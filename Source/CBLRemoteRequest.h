@@ -22,6 +22,12 @@ typedef void (^CBLRemoteRequestCompletionBlock)(id result, NSError* error);
 
 void CBLWarnUntrustedCert(NSString* host, SecTrustRef trust);
 
+NSError* CBLSecTrustEvaluationError(SecTrustRef trust);
+
+NSError* CBLUntrustedCertError(SecTrustRef trust, NSURL* url, BOOL pinnedCert);
+
+NSError* CBLErrorReplacingServerTrustFailure(NSError* error, NSError* serverTrustError);
+
 
 /** Asynchronous HTTP request; a fairly simple wrapper around NSURLConnection that calls a completion block when ready. */
 @interface CBLRemoteRequest : NSObject
@@ -120,5 +126,7 @@ void CBLWarnUntrustedCert(NSString* host, SecTrustRef trust);
 
 - (void) remoteRequestReceivedResponse: (CBLRemoteRequest*)request;
 - (BOOL) checkSSLServerTrust: (NSURLProtectionSpace*)protectionSpace;
+@optional
+- (BOOL) usesPinnedCert;
 
 @end
