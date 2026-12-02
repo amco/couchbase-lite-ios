@@ -322,14 +322,9 @@ static CBLStatus selectRev(C4Document* doc, CBL_RevID* revID, BOOL withBody) {
         *outStatus = kCBLStatusDeleted;
         return nil;
     }
-    CBL_MutableRevision* result = [CBLForestBridge revisionObjectFromForestDoc: doc
-                                                                         docID: docID
-                                                                         revID: inRevID
-                                                                      withBody: withBody
-                                                                        status: outStatus];
-    if (*outStatus == kCBLStatusCorruptError)
-        *outStatus = kCBLStatusOK;
-    return result;
+    return [CBLForestBridge revisionObjectFromForestDoc: doc
+                                                  docID: docID revID: inRevID
+                                               withBody: withBody status: outStatus];
 }
 
 
@@ -579,10 +574,7 @@ static CBLStatus selectRev(C4Document* doc, CBL_RevID* revID, BOOL withBody) {
                                                                 status: outStatus];
                     if (!rev)
                         return nil;
-                    BOOL unusableBody = (*outStatus == kCBLStatusCorruptError);
-                    if (unusableBody)
-                        *outStatus = kCBLStatusOK;
-                    if (unusableBody || !filter || filter(rev)) {
+                    if (!filter || filter(rev)) {
                         if (!options->includeDocs)
                             rev.body = nil;
                         [changes addRev: rev];
