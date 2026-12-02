@@ -147,12 +147,9 @@ static BOOL certMatchesPinned(SecCertificateRef cert, NSData* pinnedCertData, NS
 
 
 static BOOL isSelfIssued(SecCertificateRef cert) {
-    if (@available(macOS 10.12.4, iOS 10.3, tvOS 10.3, *)) {
-        NSData* issuer = CFBridgingRelease(SecCertificateCopyNormalizedIssuerSequence(cert));
-        NSData* subject = CFBridgingRelease(SecCertificateCopyNormalizedSubjectSequence(cert));
-        return issuer != nil && [issuer isEqual: subject];
-    }
-    return NO;
+    NSData* issuer = CFBridgingRelease(SecCertificateCopyNormalizedIssuerSequence(cert));
+    NSData* subject = CFBridgingRelease(SecCertificateCopyNormalizedSubjectSequence(cert));
+    return issuer != nil && [issuer isEqual: subject];
 }
 
 
