@@ -146,13 +146,6 @@ static BOOL certMatchesPinned(SecCertificateRef cert, NSData* pinnedCertData, NS
 }
 
 
-static BOOL isSelfIssued(SecCertificateRef cert) {
-    NSData* issuer = CFBridgingRelease(SecCertificateCopyNormalizedIssuerSequence(cert));
-    NSData* subject = CFBridgingRelease(SecCertificateCopyNormalizedSubjectSequence(cert));
-    return issuer != nil && [issuer isEqual: subject];
-}
-
-
 // Checks whether the reported problems with a SecTrust are OK for us
 static BOOL acceptProblems(SecTrustRef trust, NSString* host) {
     BOOL localDomain = ([host hasSuffix: @".local"] || [host hasSuffix: @".local."]);
@@ -169,10 +162,6 @@ static BOOL acceptProblems(SecTrustRef trust, NSString* host) {
             {
                 // Accept a self-signed cert from a local host (".local" domain)
                 accept = (i == 0 && SecTrustGetCertificateCount(trust) == 1 && localDomain);
-            }
-            else if ([problem isEqualToString: @"MissingIntermediate"]) {
-                accept = (i == 0 && SecTrustGetCertificateCount(trust) == 1 && localDomain
-                          && isSelfIssued(SecTrustGetCertificateAtIndex(trust, 0)));
             }
 #if !TARGET_OS_IPHONE
             else if ([problem isEqualToString: @"StatusCodes"]) {
