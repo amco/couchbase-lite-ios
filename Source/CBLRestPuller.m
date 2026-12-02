@@ -338,7 +338,7 @@
         if (_canBulkGet || (rev.generation == 1 && !rev.deleted && !rev.conflicted)) {
             // Optimistically pull 1st-gen revs in bulk:
             if (!_bulkRevsToPull) 
-                _bulkRevsToPull = [[NSMutableArray alloc] initWithCapacity: 100];
+                _bulkRevsToPull = [[NSMutableArray alloc] initWithCapacity: kMaxRevsToGetInBulk];
             [_bulkRevsToPull addObject: rev];
             ++numBulked;
         } else {
