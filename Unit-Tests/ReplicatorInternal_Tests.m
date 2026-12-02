@@ -893,4 +893,29 @@
 }
 
 
+- (BOOL) checkLocalServerTrustForCert: (NSString*)certFile {
+    NSData* certData = [self contentsOfTestFile: certFile];
+    SecCertificateRef cert = SecCertificateCreateWithData(NULL, (__bridge CFDataRef)certData);
+    Assert(cert != NULL);
+    SecPolicyRef policy = SecPolicyCreateSSL(true, CFSTR("test.local"));
+    SecTrustRef trust = NULL;
+    AssertEq(SecTrustCreateWithCertificates(cert, policy, &trust), errSecSuccess);
+    NSDate* validDate = [NSDate dateWithTimeIntervalSince1970: 1798761600];
+    AssertEq(SecTrustSetVerifyDate(trust, (__bridge CFDateRef)validDate), errSecSuccess);
+    BOOL trusted = CBLCheckSSLServerTrust(trust, @"test.local", 443, nil);
+    CFRelease(trust);
+    CFRelease(policy);
+    CFRelease(cert);
+    return trusted;
+}
+
+
+- (void) test23_AcceptOnlySelfIssuedLocalCert {
+    Assert([self checkLocalServerTrustForCert: @"SelfIssuedLocal.cer"]);
+    [self allowWarningsIn: ^{
+        Assert(![self checkLocalServerTrustForCert: @"CAIssuedLocal.cer"]);
+    }];
+}
+
+
 @end

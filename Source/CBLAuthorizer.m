@@ -146,6 +146,16 @@ static BOOL certMatchesPinned(SecCertificateRef cert, NSData* pinnedCertData, NS
 }
 
 
+static BOOL isSelfIssued(SecCertificateRef cert) {
+    if (@available(macOS 10.12.4, iOS 10.3, tvOS 10.3, *)) {
+        NSData* issuer = CFBridgingRelease(SecCertificateCopyNormalizedIssuerSequence(cert));
+        NSData* subject = CFBridgingRelease(SecCertificateCopyNormalizedSubjectSequence(cert));
+        return issuer != nil && [issuer isEqual: subject];
+    }
+    return NO;
+}
+
+
 // Checks whether the reported problems with a SecTrust are OK for us
 static BOOL acceptProblems(SecTrustRef trust, NSString* host) {
     BOOL localDomain = ([host hasSuffix: @".local"] || [host hasSuffix: @".local."]);
@@ -158,11 +168,14 @@ static BOOL acceptProblems(SecTrustRef trust, NSString* host) {
             // Check each problem with this cert and decide if it's acceptable:
             BOOL accept = NO;
             if ([problem isEqualToString: @"SSLHostname"] ||
-                        [problem isEqualToString: @"AnchorTrusted"] ||
-                        [problem isEqualToString: @"MissingIntermediate"])
+                        [problem isEqualToString: @"AnchorTrusted"])
             {
                 // Accept a self-signed cert from a local host (".local" domain)
                 accept = (i == 0 && SecTrustGetCertificateCount(trust) == 1 && localDomain);
+            }
+            else if ([problem isEqualToString: @"MissingIntermediate"]) {
+                accept = (i == 0 && SecTrustGetCertificateCount(trust) == 1 && localDomain
+                          && isSelfIssued(SecTrustGetCertificateAtIndex(trust, 0)));
             }
 #if !TARGET_OS_IPHONE
             else if ([problem isEqualToString: @"StatusCodes"]) {
