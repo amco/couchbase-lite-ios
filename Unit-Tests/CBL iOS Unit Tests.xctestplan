@@ -15,22 +15,6 @@
           }
         ]
       }
-    },
-    {
-      "id" : "52004B2A-80EB-4DB4-872F-374D8ABC406D",
-      "name" : "Sync Gateway",
-      "options" : {
-        "environmentVariableEntries" : [
-          {
-            "key" : "CBL_TEST_SERVER",
-            "value" : "http:\/\/localhost:4984\/"
-          },
-          {
-            "key" : "CBL_SSL_TEST_SERVER",
-            "value" : "https:\/\/localhost:4994\/"
-          }
-        ]
-      }
     }
   ],
   "defaultOptions" : {
