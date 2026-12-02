@@ -676,6 +676,11 @@ static NSString* const kSyncGatewayServerHeaderPrefix = @"Couchbase Sync Gateway
 }
 
 
+- (BOOL) usesPinnedCert {
+    return _settings.usesPinnedCert;
+}
+
+
 // From CBLRemoteRequestDelegate protocol
 - (BOOL) checkSSLServerTrust: (NSURLProtectionSpace*)protectionSpace {
     return [self checkSSLServerTrust: protectionSpace.serverTrust

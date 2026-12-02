@@ -357,7 +357,7 @@ static int collateRevs(const char* rev1, const char* rev2) {
                                                   anchored: NO
                                                 verifyDate: nil];
     NSURL* url = [NSURL URLWithString: @"https://example.com/db"];
-    NSError* error = CBLUntrustedCertError(trust, url);
+    NSError* error = CBLUntrustedCertError(trust, url, NO);
     CFRelease(trust);
     AssertEqual(error.domain, NSURLErrorDomain);
     AssertEq(error.code, NSURLErrorServerCertificateUntrusted);
@@ -379,7 +379,7 @@ static int collateRevs(const char* rev1, const char* rev2) {
     SecTrustRef trust = [self newSelfSignedTrustWithPolicy: SecPolicyCreateBasicX509()
                                                   anchored: YES
                                                 verifyDate: nil];
-    NSError* error = CBLUntrustedCertError(trust, [NSURL URLWithString: @"https://localhost/db"]);
+    NSError* error = CBLUntrustedCertError(trust, [NSURL URLWithString: @"https://localhost/db"], NO);
     CFRelease(trust);
     NSError* underlying = error.userInfo[NSUnderlyingErrorKey];
     AssertEqual(underlying.domain, NSOSStatusErrorDomain);
@@ -393,7 +393,7 @@ static int collateRevs(const char* rev1, const char* rev2) {
                                                   anchored: YES
                                                 verifyDate: validDate];
     AssertNil(CBLSecTrustEvaluationError(trust));
-    NSError* error = CBLUntrustedCertError(trust, [NSURL URLWithString: @"https://localhost/db"]);
+    NSError* error = CBLUntrustedCertError(trust, [NSURL URLWithString: @"https://localhost/db"], YES);
     CFRelease(trust);
     AssertEq(error.code, NSURLErrorServerCertificateUntrusted);
     AssertNil(error.userInfo[NSUnderlyingErrorKey]);
@@ -401,10 +401,22 @@ static int collateRevs(const char* rev1, const char* rev2) {
 }
 
 
+- (void) test_UntrustedCertError_PinMismatch {
+    SecTrustRef trust = [self newSelfSignedTrustWithPolicy: SecPolicyCreateSSL(true, CFSTR("example.com"))
+                                                  anchored: NO
+                                                verifyDate: nil];
+    NSError* error = CBLUntrustedCertError(trust, [NSURL URLWithString: @"https://example.com/db"], YES);
+    CFRelease(trust);
+    NSError* underlying = error.userInfo[NSUnderlyingErrorKey];
+    AssertEqual(underlying.domain, NSOSStatusErrorDomain);
+    AssertEqual(error.localizedFailureReason, @"The certificate does not match the pinned certificate");
+}
+
+
 - (void) test_UntrustedCertError_NoTrust {
     AssertNil(CBLSecTrustEvaluationError(NULL));
     NSURL* url = [NSURL URLWithString: @"https://example.com/db"];
-    NSError* error = CBLUntrustedCertError(NULL, url);
+    NSError* error = CBLUntrustedCertError(NULL, url, NO);
     AssertEqual(error.domain, NSURLErrorDomain);
     AssertEq(error.code, NSURLErrorServerCertificateUntrusted);
     AssertEqual(error.userInfo[NSURLErrorFailingURLErrorKey], url);
@@ -414,7 +426,7 @@ static int collateRevs(const char* rev1, const char* rev2) {
 
 
 - (void) test_ErrorReplacingServerTrustFailure {
-    NSError* trustError = CBLUntrustedCertError(NULL, [NSURL URLWithString: @"https://example.com/db"]);
+    NSError* trustError = CBLUntrustedCertError(NULL, [NSURL URLWithString: @"https://example.com/db"], NO);
     NSError* cancelled = [NSError errorWithDomain: NSURLErrorDomain code: NSURLErrorCancelled
                                          userInfo: nil];
     NSError* untrusted = [NSError errorWithDomain: NSURLErrorDomain
@@ -432,6 +444,23 @@ static int collateRevs(const char* rev1, const char* rev2) {
     AssertEq(CBLErrorReplacingServerTrustFailure(timedOut, trustError), timedOut);
     AssertEq(CBLErrorReplacingServerTrustFailure(otherDomain, trustError), otherDomain);
     AssertNil(CBLErrorReplacingServerTrustFailure(nil, trustError));
+
+    NSString* redirected = @"https://redirected.example.com/db";
+    NSError* socketError = [NSError errorWithDomain: NSURLErrorDomain
+                                               code: NSURLErrorServerCertificateUntrusted
+                                           userInfo: @{NSURLErrorFailingURLStringErrorKey: redirected}];
+    NSError* replaced = CBLErrorReplacingServerTrustFailure(socketError, trustError);
+    AssertEq(replaced.code, NSURLErrorServerCertificateUntrusted);
+    AssertEqual(replaced.localizedDescription, trustError.localizedDescription);
+    AssertEqual(replaced.userInfo[NSURLErrorFailingURLErrorKey], [NSURL URLWithString: redirected]);
+    AssertEqual(replaced.userInfo[NSURLErrorFailingURLStringErrorKey], redirected);
+
+    NSURL* redirectedURL = [NSURL URLWithString: redirected];
+    NSError* sessionError = [NSError errorWithDomain: NSURLErrorDomain code: NSURLErrorCancelled
+                                            userInfo: @{NSURLErrorFailingURLErrorKey: redirectedURL}];
+    replaced = CBLErrorReplacingServerTrustFailure(sessionError, trustError);
+    AssertEqual(replaced.userInfo[NSURLErrorFailingURLErrorKey], redirectedURL);
+    AssertEqual(replaced.userInfo[NSURLErrorFailingURLStringErrorKey], redirected);
 }
 
 
