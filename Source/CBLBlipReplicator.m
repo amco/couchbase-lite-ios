@@ -302,7 +302,7 @@
             }
             if (_suspended) {
                 newStatus = kCBLReplicatorOffline;
-            } else if (CBLMayBeTransientError(_error) || CBLIsOfflineError(_error)) {
+            } else if (CBLMayBeTransientError(newError) || CBLIsOfflineError(newError)) {
                 [self retry];
                 newStatus = kCBLReplicatorOffline;
             } else {

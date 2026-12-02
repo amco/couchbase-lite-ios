@@ -338,8 +338,17 @@ static int collateRevs(const char* rev1, const char* rev2) {
     NSData* certData = [self contentsOfTestFile: @"SelfSigned.cer"];
     SecCertificateRef cert = SecCertificateCreateWithData(NULL, (__bridge CFDataRef)certData);
     Assert(cert != NULL);
+    if (!cert) {
+        CFRelease(policy);
+        return NULL;
+    }
     SecTrustRef trust = NULL;
     AssertEq(SecTrustCreateWithCertificates(cert, policy, &trust), errSecSuccess);
+    if (!trust) {
+        CFRelease(cert);
+        CFRelease(policy);
+        return NULL;
+    }
     if (anchored) {
         NSArray* anchors = @[(__bridge id)cert];
         AssertEq(SecTrustSetAnchorCertificates(trust, (__bridge CFArrayRef)anchors), errSecSuccess);
@@ -356,6 +365,8 @@ static int collateRevs(const char* rev1, const char* rev2) {
     SecTrustRef trust = [self newSelfSignedTrustWithPolicy: SecPolicyCreateSSL(true, CFSTR("example.com"))
                                                   anchored: NO
                                                 verifyDate: nil];
+    if (!trust)
+        return;
     NSURL* url = [NSURL URLWithString: @"https://example.com/db"];
     NSError* error = CBLUntrustedCertError(trust, url, NO);
     CFRelease(trust);
@@ -379,6 +390,8 @@ static int collateRevs(const char* rev1, const char* rev2) {
     SecTrustRef trust = [self newSelfSignedTrustWithPolicy: SecPolicyCreateBasicX509()
                                                   anchored: YES
                                                 verifyDate: nil];
+    if (!trust)
+        return;
     NSError* error = CBLUntrustedCertError(trust, [NSURL URLWithString: @"https://localhost/db"], NO);
     CFRelease(trust);
     NSError* underlying = error.userInfo[NSUnderlyingErrorKey];
@@ -392,6 +405,8 @@ static int collateRevs(const char* rev1, const char* rev2) {
     SecTrustRef trust = [self newSelfSignedTrustWithPolicy: SecPolicyCreateBasicX509()
                                                   anchored: YES
                                                 verifyDate: validDate];
+    if (!trust)
+        return;
     AssertNil(CBLSecTrustEvaluationError(trust));
     NSError* error = CBLUntrustedCertError(trust, [NSURL URLWithString: @"https://localhost/db"], YES);
     CFRelease(trust);
@@ -405,6 +420,8 @@ static int collateRevs(const char* rev1, const char* rev2) {
     SecTrustRef trust = [self newSelfSignedTrustWithPolicy: SecPolicyCreateSSL(true, CFSTR("example.com"))
                                                   anchored: NO
                                                 verifyDate: nil];
+    if (!trust)
+        return;
     NSError* error = CBLUntrustedCertError(trust, [NSURL URLWithString: @"https://example.com/db"], YES);
     CFRelease(trust);
     NSError* underlying = error.userInfo[NSUnderlyingErrorKey];
