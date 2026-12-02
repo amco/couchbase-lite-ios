@@ -25,7 +25,6 @@
 #import "CBLInternal.h"
 #import "CouchbaseLitePrivate.h"
 #import "CBLGZip.h"
-#import "CBLMisc.h"
 #import <sys/stat.h>
 
 
@@ -1218,20 +1217,7 @@ static CBLDatabaseChange* announcement(CBLDatabase* db, CBL_Revision* rev, CBL_R
 }
 
 
-- (void) test33_fileOpenErrno {
-    NSString* path = [NSTemporaryDirectory() stringByAppendingPathComponent: CBLCreateUUID()];
-    Assert([[NSData data] writeToFile: path atomically: NO]);
-    AssertEq(CBLFileOpenErrno(path), 0);
-    AssertEq(chmod(path.fileSystemRepresentation, 0), 0);
-    AssertEq(CBLFileOpenErrno(path), EACCES);
-    AssertEq(chmod(path.fileSystemRepresentation, 0644), 0);
-    Assert([[NSFileManager defaultManager] removeItemAtPath: path error: NULL]);
-    AssertEq(CBLFileOpenErrno(path), ENOENT);
-    AssertEq(CBLFileOpenErrno(nil), 0);
-}
-
-
-- (void) test34_openUnreadableDatabaseFile {
+- (void) test33_openUnreadableDatabaseFile {
     if (![dbmgr.storageType isEqualToString: kCBLSQLiteStorage])
         return;
     NSString* dbName = db.name;
@@ -1254,6 +1240,44 @@ static CBLDatabaseChange* announcement(CBLDatabase* db, CBL_Revision* rev, CBL_R
     AssertEqual(underlying.domain, NSPOSIXErrorDomain);
     AssertEq(underlying.code, (NSInteger)EACCES);
 
+    db = [dbmgr databaseNamed: dbName error: &error];
+    Assert(db, @"Couldn't reopen db: %@", error.my_compactDescription);
+}
+
+
+- (void) test34_openDatabaseWithDamagedHeader {
+    if (![dbmgr.storageType isEqualToString: kCBLSQLiteStorage])
+        return;
+    NSString* dbName = db.name;
+    NSString* dbFile = [db.dir stringByAppendingPathComponent: @"db.sqlite3"];
+    NSError* error;
+    Assert([db close: &error], @"Couldn't close db: %@", error.my_compactDescription);
+    db = nil;
+    NSMutableData* garbage = [NSMutableData dataWithLength: 4096];
+    memset(garbage.mutableBytes, 'x', garbage.length);
+    Assert([garbage writeToFile: dbFile atomically: NO]);
+
+    __block NSError* openError;
+    __block CBLDatabase* damaged;
+    [self allowWarningsIn: ^{
+        NSError* blockError;
+        damaged = [dbmgr databaseNamed: dbName error: &blockError];
+        openError = blockError;
+    }];
+    error = openError;
+
+    AssertNil(damaged);
+    AssertEqual(error.domain, CBLHTTPErrorDomain);
+    AssertEq(error.code, 401);
+    AssertEqual(error.userInfo[kCBLSQLiteErrorReasonKey], kCBLSQLiteErrorReasonCorrupt);
+    NSError* underlying = error.userInfo[NSUnderlyingErrorKey];
+    AssertEqual(underlying.domain, @"SQLite");
+    AssertEq(underlying.code, (NSInteger)SQLITE_NOTADB);
+    AssertEqual(underlying.userInfo[kCBLSQLiteErrorReasonKey], kCBLSQLiteErrorReasonCorrupt);
+
+    for (NSString* suffix in @[@"", @"-wal", @"-shm"])
+        [[NSFileManager defaultManager] removeItemAtPath: [dbFile stringByAppendingString: suffix]
+                                                   error: NULL];
     db = [dbmgr databaseNamed: dbName error: &error];
     Assert(db, @"Couldn't reopen db: %@", error.my_compactDescription);
 }
