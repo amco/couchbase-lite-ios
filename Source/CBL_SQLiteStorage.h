@@ -45,8 +45,6 @@ NSString* CBLJoinSQLQuotedStrings(NSArray* strings);
 
 NSString* CBLSQLiteErrorReasonForCode(int code);
 
-int CBLFileOpenErrno(NSString* path);
-
 
 @interface CBL_FMResultSet (CBL_RevID)
 - (CBL_RevID*)revIDForColumnIndex:(int)columnIdx;
