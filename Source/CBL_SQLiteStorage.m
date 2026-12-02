@@ -594,7 +594,30 @@ DefineLogDomain(SQL);
 
 
 - (NSError*) fmdbError {
-    return [self fmdbErrorWithReason: CBLSQLiteErrorReasonForCode(_fmdb.lastErrorCode)];
+    int code = _fmdb.lastErrorCode;
+    return [self fmdbErrorWithReason: CBLSQLiteErrorReason(code, [self systemErrnoForCode: code])];
+}
+
+
+- (int) systemErrnoForCode: (int)code {
+    int primary = code & 0xFF;
+    if (primary != SQLITE_CANTOPEN && primary != SQLITE_IOERR)
+        return 0;
+    return sqlite3_system_errno(_fmdb.sqliteHandle);
+}
+
+
+static int fileAccessErrno(NSString* path, BOOL readOnly) {
+    if (!path)
+        return 0;
+    if (!readOnly) {
+        NSString* dir = path.stringByDeletingLastPathComponent;
+        if (access(dir.fileSystemRepresentation, W_OK | X_OK) != 0)
+            return errno;
+    }
+    if (access(path.fileSystemRepresentation, readOnly ? R_OK : (R_OK | W_OK)) != 0)
+        return errno;
+    return 0;
 }
 
 
@@ -605,10 +628,9 @@ DefineLogDomain(SQL);
                                        {kCBLSQLiteExtendedErrorCodeKey,
                                            @(sqlite3_extended_errcode(_fmdb.sqliteHandle))});
     if ([reason isEqualToString: kCBLSQLiteErrorReasonFileUnavailable]) {
-        int fileErrno = sqlite3_system_errno(_fmdb.sqliteHandle);
-        NSString* path = _fmdb.databasePath;
-        if (fileErrno == 0 && path && access(path.fileSystemRepresentation, R_OK) != 0)
-            fileErrno = errno;
+        int fileErrno = [self systemErrnoForCode: code];
+        if (fileErrno == 0 && (code & 0xFF) != SQLITE_IOERR)
+            fileErrno = fileAccessErrno(_fmdb.databasePath, _readOnly);
         if (fileErrno != 0)
             info[NSUnderlyingErrorKey] = [NSError errorWithDomain: NSPOSIXErrorDomain
                                                              code: fileErrno
@@ -618,11 +640,15 @@ DefineLogDomain(SQL);
 }
 
 
-NSString* CBLSQLiteErrorReasonForCode(int code) {
+NSString* CBLSQLiteErrorReason(int code, int systemErrno) {
     switch (code & 0xFF) {
         case SQLITE_CANTOPEN:
         case SQLITE_AUTH:
+        case SQLITE_PERM:
             return kCBLSQLiteErrorReasonFileUnavailable;
+        case SQLITE_IOERR:
+            return (systemErrno == EACCES || systemErrno == EPERM)
+                ? kCBLSQLiteErrorReasonFileUnavailable : kCBLSQLiteErrorReasonOther;
         case SQLITE_CORRUPT:
         case SQLITE_NOTADB:
             return kCBLSQLiteErrorReasonCorrupt;

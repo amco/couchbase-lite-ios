@@ -1205,15 +1205,19 @@ static CBLDatabaseChange* announcement(CBLDatabase* db, CBL_Revision* rev, CBL_R
 }
 
 
-- (void) test32_SQLiteErrorReasonForCode {
-    AssertEqual(CBLSQLiteErrorReasonForCode(SQLITE_CANTOPEN), kCBLSQLiteErrorReasonFileUnavailable);
-    AssertEqual(CBLSQLiteErrorReasonForCode(SQLITE_AUTH), kCBLSQLiteErrorReasonFileUnavailable);
-    AssertEqual(CBLSQLiteErrorReasonForCode(SQLITE_CANTOPEN | (1 << 8)), kCBLSQLiteErrorReasonFileUnavailable);
-    AssertEqual(CBLSQLiteErrorReasonForCode(SQLITE_CORRUPT), kCBLSQLiteErrorReasonCorrupt);
-    AssertEqual(CBLSQLiteErrorReasonForCode(SQLITE_NOTADB), kCBLSQLiteErrorReasonCorrupt);
-    AssertEqual(CBLSQLiteErrorReasonForCode(SQLITE_BUSY), kCBLSQLiteErrorReasonOther);
-    AssertEqual(CBLSQLiteErrorReasonForCode(SQLITE_IOERR), kCBLSQLiteErrorReasonOther);
-    AssertEqual(CBLSQLiteErrorReasonForCode(SQLITE_OK), kCBLSQLiteErrorReasonOther);
+- (void) test32_SQLiteErrorReason {
+    AssertEqual(CBLSQLiteErrorReason(SQLITE_CANTOPEN, 0), kCBLSQLiteErrorReasonFileUnavailable);
+    AssertEqual(CBLSQLiteErrorReason(SQLITE_AUTH, 0), kCBLSQLiteErrorReasonFileUnavailable);
+    AssertEqual(CBLSQLiteErrorReason(SQLITE_PERM, 0), kCBLSQLiteErrorReasonFileUnavailable);
+    AssertEqual(CBLSQLiteErrorReason(SQLITE_CANTOPEN | (1 << 8), 0), kCBLSQLiteErrorReasonFileUnavailable);
+    AssertEqual(CBLSQLiteErrorReason(SQLITE_IOERR_READ, EPERM), kCBLSQLiteErrorReasonFileUnavailable);
+    AssertEqual(CBLSQLiteErrorReason(SQLITE_IOERR_SHMOPEN, EACCES), kCBLSQLiteErrorReasonFileUnavailable);
+    AssertEqual(CBLSQLiteErrorReason(SQLITE_IOERR_WRITE, ENOSPC), kCBLSQLiteErrorReasonOther);
+    AssertEqual(CBLSQLiteErrorReason(SQLITE_IOERR, 0), kCBLSQLiteErrorReasonOther);
+    AssertEqual(CBLSQLiteErrorReason(SQLITE_CORRUPT, 0), kCBLSQLiteErrorReasonCorrupt);
+    AssertEqual(CBLSQLiteErrorReason(SQLITE_NOTADB, 0), kCBLSQLiteErrorReasonCorrupt);
+    AssertEqual(CBLSQLiteErrorReason(SQLITE_BUSY, 0), kCBLSQLiteErrorReasonOther);
+    AssertEqual(CBLSQLiteErrorReason(SQLITE_OK, 0), kCBLSQLiteErrorReasonOther);
 }
 
 
@@ -1246,7 +1250,8 @@ static CBLDatabaseChange* announcement(CBLDatabase* db, CBL_Revision* rev, CBL_R
 
 
 - (void) test34_openDatabaseWithDamagedHeader {
-    if (![dbmgr.storageType isEqualToString: kCBLSQLiteStorage])
+    if (![dbmgr.storageType isEqualToString: kCBLSQLiteStorage]
+            || sqlite3_compileoption_used("SQLITE_HAS_CODEC"))
         return;
     NSString* dbName = db.name;
     NSString* dbFile = [db.dir stringByAppendingPathComponent: @"db.sqlite3"];
@@ -1280,6 +1285,42 @@ static CBLDatabaseChange* announcement(CBLDatabase* db, CBL_Revision* rev, CBL_R
                                                    error: NULL];
     db = [dbmgr databaseNamed: dbName error: &error];
     Assert(db, @"Couldn't reopen db: %@", error.my_compactDescription);
+}
+
+
+static int denyAllStatements(void* context, int action, const char* arg1, const char* arg2,
+                             const char* dbName, const char* trigger) {
+    return SQLITE_DENY;
+}
+
+
+- (void) test35_authorizationDeniedReportsUnavailableFile {
+    if (![dbmgr.storageType isEqualToString: kCBLSQLiteStorage])
+        return;
+    CBL_SQLiteStorage* storage = (CBL_SQLiteStorage*)db.storage;
+    sqlite3* handle = storage.fmdb.sqliteHandle;
+    BOOL crashOnErrors = storage.fmdb.crashOnErrors;
+    storage.fmdb.crashOnErrors = NO;
+    sqlite3_set_authorizer(handle, denyAllStatements, NULL);
+    __block NSError* error;
+    __block BOOL ok;
+    [self allowWarningsIn: ^{
+        NSError* blockError;
+        ok = [storage runStatements: @"SELECT count(*) FROM docs" error: &blockError];
+        error = blockError;
+    }];
+    CBLStatus status = storage.lastDbStatus;
+    sqlite3_set_authorizer(handle, NULL, NULL);
+    storage.fmdb.crashOnErrors = crashOnErrors;
+
+    Assert(!ok);
+    AssertEqual(error.domain, @"SQLite");
+    AssertEq(error.code, (NSInteger)SQLITE_AUTH);
+    AssertEqual(error.userInfo[kCBLSQLiteErrorReasonKey], kCBLSQLiteErrorReasonFileUnavailable);
+    AssertNil(error.userInfo[NSUnderlyingErrorKey]);
+#if TARGET_OS_IPHONE
+    AssertEq(status, kCBLStatusFilesystemLocked);
+#endif
 }
 
 
