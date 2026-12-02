@@ -817,6 +817,8 @@ DefineLogDomain(SQL);
                     result.missing = ![r boolForColumnIndex: 3];
             }
             [r close];
+            if (result.body.error)
+                result.body = nil;
             return deleted ? kCBLStatusDeleted : kCBLStatusOK;
         }
     }];
@@ -855,6 +857,8 @@ DefineLogDomain(SQL);
         result.sequence = sequence;
         result.asJSON = [r dataNoCopyForColumnIndex: 2];
         status = kCBLStatusOK;
+        if (result.body.error)
+            result.body = nil;
     }
     [r close];
     if (outStatus)
@@ -880,8 +884,12 @@ DefineLogDomain(SQL);
             rev.sequence = [r longLongIntForColumnIndex: 0];
             NSData* json = [r dataNoCopyForColumnIndex: 1];
             rev.asJSON = json;
-            if (json)
+            if (rev.body.error) {
+                rev.body = nil;
+                status = kCBLStatusCorruptError;
+            } else if (json) {
                 status = kCBLStatusOK;
+            }
         }
         [r close];
         return status;
@@ -1254,9 +1262,15 @@ NSString* CBLJoinSQLQuotedStrings(NSArray* strings) {
                                                                             revID: revID
                                                                           deleted: deleted];
             rev.sequence = [r longLongIntForColumnIndex: 0];
-            if (includeDocs)
+            BOOL unusableBody = NO;
+            if (includeDocs) {
                 rev.asJSON = [r dataNoCopyForColumnIndex: 5];
-            if (!filter || filter(rev))
+                if (rev.body.error) {
+                    rev.body = nil;
+                    unusableBody = YES;
+                }
+            }
+            if (unusableBody || !filter || filter(rev))
                 [changes addRev: rev];
         }
     }

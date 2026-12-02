@@ -607,7 +607,7 @@ static BOOL sAutoCompact = YES;
 - (CBLStatus) loadRevisionBody: (CBL_MutableRevision*)rev {
     // First check whether we already have the body (or know it's missing) and the sequence:
     if (rev.sequenceIfKnown) {
-        if (rev.body)
+        if (rev.body && !rev.body.error)
             return kCBLStatusOK;
         else if (rev.missing)
             return kCBLStatusNotFound;
@@ -622,7 +622,7 @@ static BOOL sAutoCompact = YES;
 {
     // First check whether we already have the body (or know it's missing) and the sequence:
     if (rev.sequenceIfKnown) {
-        if (rev.body) {
+        if (rev.body && !rev.body.error) {
             *outStatus = kCBLStatusOK;
             return rev;
         } else if (rev.missing) {
