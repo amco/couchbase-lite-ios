@@ -43,7 +43,7 @@
     and separates the strings with commas. */
 NSString* CBLJoinSQLQuotedStrings(NSArray* strings);
 
-NSString* CBLSQLiteErrorReasonForCode(int code);
+NSString* CBLSQLiteErrorReason(int code, int systemErrno);
 
 
 @interface CBL_FMResultSet (CBL_RevID)
