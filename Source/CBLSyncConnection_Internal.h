@@ -19,18 +19,8 @@
 UsingLogDomain(Sync);
 
 
-// Enables using a second CBLDatabase, on a separate dispatch queue, for insertions.
-// When used with ForestDB this provides greater parallelism since inserts will not block
-// the regular _dbQueue. It won't help with SQLite though, because writes block reads.
-#define PARALLEL_INSERTS 0
-
-#if PARALLEL_INSERTS
-#  define kInsertBatchInterval 1.0            // How long to wait to insert revs
-#  define kMaxRevsToInsert 10000              // Max # of revs to insert into db in one transaction
-#else
-#  define kInsertBatchInterval 0.5
-#  define kMaxRevsToInsert 100
-#endif
+#define kInsertBatchInterval 0.5
+#define kMaxRevsToInsert 100
 
 #define kMaxPossibleAncestorsToSend 20
 

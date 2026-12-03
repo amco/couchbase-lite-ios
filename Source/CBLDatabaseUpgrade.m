@@ -160,15 +160,6 @@ static int collateRevIDs(void *context,
 }
 
 
-- (void) deleteSQLiteFiles {
-    [self close];
-    for (NSString* suffix in @[@"", @"-wal", @"-shm"]) {
-        NSString* oldFile = [_path stringByAppendingString: suffix];
-        [[NSFileManager defaultManager] removeItemAtPath: oldFile error: NULL];
-    }
-}
-
-
 - (CBLStatus) moveAttachmentsDir {
     NSFileManager* fmgr = [NSFileManager defaultManager];
     NSString* oldAttachmentsPath = [[_path stringByDeletingPathExtension]

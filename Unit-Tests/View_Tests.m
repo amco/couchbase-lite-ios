@@ -141,7 +141,6 @@
     AssertEqual([(CBLQueryRow*)result1[0] value], nil);
     AssertEqual([(CBLQueryRow*)result1[1] key], @2);
     AssertEqual([(CBLQueryRow*)result1[1] value], nil);
-    SequenceNumber query1ChangedAt = view.lastSequenceChangedAt;
 
     // Update doc1
     [doc1 update:^BOOL(CBLUnsavedRevision *rev) {
@@ -153,14 +152,7 @@
     NSArray* result2 = [[query run: NULL] allObjects];
     AssertEqual([(CBLQueryRow*)result2[0] key], @1);
     AssertEqual([(CBLQueryRow*)result2[0] value], nil);
-    if (self.isSQLiteDB) {
-        // SQLite: The result sets are not considered equal:
-        Assert(![result2 isEqual: result1]);
-    } else {
-        // ForestDB: The view index has not changed, making the result sets equal:
-        AssertEq(view.lastSequenceChangedAt, query1ChangedAt);
-        Assert([result2 isEqual: result1]);
-    }
+    Assert(![result2 isEqual: result1]);
 }
 
 
@@ -630,9 +622,6 @@
                        onComplete: ^(CBLQueryEnumerator *rows, NSError* error) {
                            Log(@"Conditional async query finished!");
                            AssertEq([NSThread currentThread], curThread);
-                           // ForestDB storage will detect that the index is unchanged; SQLite won't
-                           if (!self.isSQLiteDB)
-                               AssertNil(rows);
                            AssertNil(error);
                            [finished fulfill];
                        }];
@@ -964,9 +953,6 @@ static NSDictionary* mkGeoRect(double x0, double y0, double x1, double y1) {
 }
 
 - (void) test17_GeoQuery {
-    if (!self.isSQLiteDB)
-        return;     //FIX: Geo support in ForestDB is not complete enough to pass this test
-
     RequireTestCase(CBLGeometry);
     RequireTestCase(CBL_View_Index);
 

@@ -19,9 +19,6 @@
 
 // INITIALIZATION AND CONFIGURATION:
 
-/** Preflight to see if a database file exists in this directory. Called _before_ -open! */
-+ (BOOL) databaseExistsIn: (NSString*)directory;
-
 /** Opens storage. Files will be created in the directory, which must already exist.
     @param directory  The existing directory to put data files into. The implementation may
         create as many files as it wants here. There will be a subdirectory called "attachments"

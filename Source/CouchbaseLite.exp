@@ -38,8 +38,6 @@ _CBLHTTPErrorDomain
 _kCBLDatabaseChangeNotification
 _kCBLDocumentChangeNotification
 _kCBLReplicationChangeNotification
-_kCBLSQLiteStorage
-_kCBLForestDBStorage
 
 # Public functions:
 _CBLGeoCoordPairToPoint
@@ -55,7 +53,7 @@ _CBLGeoRectToJSON
 _CBLTextKey
 _CBLVersion
 
-# Non-public symbols that are used by the replicator, router, listener, ForestDB storage:
+# Non-public symbols that are used by the replicator, router, listener:
 .objc_class_name_CBLQueryOptions
 .objc_class_name_CBL_BlobStore
 .objc_class_name_CBL_BlobStoreWriter

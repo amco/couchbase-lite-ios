@@ -974,9 +974,6 @@ static void CheckCacheable(Router_Tests* self, NSString* path) {
 
 
 - (void) test_ContinuousChanges_Timeout_NoChanges {
-    if (!self.isSQLiteDB)
-        return;
-    
     NSArray* sinceParams = @[@-1, @0, @5];
     
     for (id sinceParam in sinceParams) {
@@ -1094,42 +1091,34 @@ static void CheckCacheable(Router_Tests* self, NSString* path) {
                                          {@"changes", $array($dict({@"rev", revIDs[0]}))},
                                          {@"seq", @5},
                                          {@"deleted", $true}))}));
-    if (self.isSQLiteDB ) {
-        // _changes with descending = true
-        Send(self, @"GET", @"/db/_changes?descending=true", kCBLStatusOK,
-             $dict({@"last_seq", @3},
-                   {@"results", $array($dict({@"id", @"doc1"},
-                                             {@"changes", $array($dict({@"rev", revIDs[0]}))},
-                                             {@"seq", @5},
-                                             {@"deleted", $true}),
-                                       $dict({@"id", @"doc2"},
-                                             {@"changes", $array($dict({@"rev", revIDs[1]}))},
-                                             {@"seq", @4}),
-                                       $dict({@"id", @"doc3"},
-                                             {@"changes", $array($dict({@"rev", revIDs[2]}))},
-                                             {@"seq", @3}))}));
+    // _changes with descending = true
+    Send(self, @"GET", @"/db/_changes?descending=true", kCBLStatusOK,
+         $dict({@"last_seq", @3},
+               {@"results", $array($dict({@"id", @"doc1"},
+                                         {@"changes", $array($dict({@"rev", revIDs[0]}))},
+                                         {@"seq", @5},
+                                         {@"deleted", $true}),
+                                   $dict({@"id", @"doc2"},
+                                         {@"changes", $array($dict({@"rev", revIDs[1]}))},
+                                         {@"seq", @4}),
+                                   $dict({@"id", @"doc3"},
+                                         {@"changes", $array($dict({@"rev", revIDs[2]}))},
+                                         {@"seq", @3}))}));
 
 
-        // _changes with descending = true and limit = 2
-        Send(self, @"GET", @"/db/_changes?descending=true&limit=2", kCBLStatusOK,
-             $dict({@"last_seq", @4},
-                   {@"results", $array($dict({@"id", @"doc1"},
-                                             {@"changes", $array($dict({@"rev", revIDs[0]}))},
-                                             {@"seq", @5},
-                                             {@"deleted", $true}),
-                                       $dict({@"id", @"doc2"},
-                                             {@"changes", $array($dict({@"rev", revIDs[1]}))},
-                                             {@"seq", @4}))}));
+    // _changes with descending = true and limit = 2
+    Send(self, @"GET", @"/db/_changes?descending=true&limit=2", kCBLStatusOK,
+         $dict({@"last_seq", @4},
+               {@"results", $array($dict({@"id", @"doc1"},
+                                         {@"changes", $array($dict({@"rev", revIDs[0]}))},
+                                         {@"seq", @5},
+                                         {@"deleted", $true}),
+                                   $dict({@"id", @"doc2"},
+                                         {@"changes", $array($dict({@"rev", revIDs[1]}))},
+                                         {@"seq", @4}))}));
 
-        Send(self, @"GET", @"/db/_changes?descending=true&feed=continuous", kCBLStatusBadParam, nil);
-        Send(self, @"GET", @"/db/_changes?descending=true&feed=longpoll", kCBLStatusBadParam, nil);
-    } else {
-        // https://github.com/couchbase/couchbase-lite-ios/issues/641
-        Send(self, @"GET", @"/db/_changes?descending=true", kCBLStatusNotImplemented, nil);
-        Send(self, @"GET", @"/db/_changes?descending=true&limit=2", kCBLStatusNotImplemented, nil);
-        Send(self, @"GET", @"/db/_changes?descending=true&feed=continuous", kCBLStatusBadParam, nil);
-        Send(self, @"GET", @"/db/_changes?descending=true&feed=longpoll", kCBLStatusBadParam, nil);
-    }
+    Send(self, @"GET", @"/db/_changes?descending=true&feed=continuous", kCBLStatusBadParam, nil);
+    Send(self, @"GET", @"/db/_changes?descending=true&feed=longpoll", kCBLStatusBadParam, nil);
 }
 
 

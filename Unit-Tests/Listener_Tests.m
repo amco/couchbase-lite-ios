@@ -89,8 +89,6 @@ static UInt16 sPort = 60000;
 
 
 - (void)test01_SSL_NoClientCert {
-    if (!self.isSQLiteDB)
-        return;
     [self enableSSL];
     [self startListener];
     _expectAuthenticateTrust = [self expectationWithDescription: @"authenticateWithTrust"];
@@ -99,8 +97,6 @@ static UInt16 sPort = 60000;
 
 
 - (void)test02_SSL_ClientCert {
-    if (!self.isSQLiteDB)
-        return;
     [self enableSSL];
     [self startListener];
 
@@ -117,7 +113,7 @@ static UInt16 sPort = 60000;
 }
 
 - (void)test03_ReadOnly {
-    if (!self.isSQLiteDB || ![listener isKindOfClass: [CBLSyncListener class]])
+    if (![listener isKindOfClass: [CBLSyncListener class]])
         return;
 
     // Enable readOnly mode:
@@ -350,9 +346,6 @@ static NSString* addressToString(NSData* addrData) {
 - (void)test02_SSL_ClientCert      {[super test02_SSL_ClientCert];}
 
 - (void)test03_ReadOnly {
-    if (!self.isSQLiteDB)
-        return;
-
     // Enable readOnly mode:
     listener.readOnly = YES;
     [self startListener];

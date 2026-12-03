@@ -1762,7 +1762,7 @@ static UInt8 sEncryptionIV[kCCBlockSizeAES128];
 
 - (void) test26_OpenIDConnectAuth {
     NSURL* remoteDbURL = [self remoteNonSSLTestDBURL: @"openid_db"];
-    if (!remoteDbURL || !self.isSQLiteDB) return;
+    if (!remoteDbURL) return;
 
     NSError* error;
     Assert([CBLOpenIDConnectAuthorizer forgetIDTokensForServer: remoteDbURL error: &error]);
@@ -1799,7 +1799,7 @@ static UInt8 sEncryptionIV[kCCBlockSizeAES128];
 
 - (void) test27_OpenIDConnectAuth_ExpiredIDToken {
     NSURL* remoteDbURL = [self remoteNonSSLTestDBURL: @"openid_db"];
-    if (!remoteDbURL || !self.isSQLiteDB) return;
+    if (!remoteDbURL) return;
 
     NSError* error;
     Assert([CBLOpenIDConnectAuthorizer forgetIDTokensForServer: remoteDbURL error: &error]);
@@ -1829,7 +1829,7 @@ static UInt8 sEncryptionIV[kCCBlockSizeAES128];
 // Use the CBLRestLogin class to log in with OIDC without using a replication
 - (void) test28_OIDCLoginWithoutReplicator {
     NSURL* remoteDbURL = [self remoteNonSSLTestDBURL: @"openid_db"];
-    if (!remoteDbURL || !self.isSQLiteDB)
+    if (!remoteDbURL)
         return;
 
     Assert([CBLOpenIDConnectAuthorizer forgetIDTokensForServer: remoteDbURL error: NULL]);

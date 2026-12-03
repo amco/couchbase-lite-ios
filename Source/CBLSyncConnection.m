@@ -332,14 +332,6 @@ NSString* const kSyncNestedProgressKey = @"CBLChildren";
     _connected = NO;
     _connection = nil;
 
-#if PARALLEL_INSERTS
-    if (_insertDB && _insertDB != _db) {
-        [_insertDB.manager close];
-        _insertDB = nil;
-        _insertDBQueue = nil;
-    }
-#endif
-
     [self updateState];
 }
 

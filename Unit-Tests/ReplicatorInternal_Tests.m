@@ -200,12 +200,12 @@
     AssertEqual(lastSeq, @103);
     
     AssertEq(db.documentCount, 102u);
-    AssertEq(db.lastSequenceNumber, (self.isSQLiteDB ? 103 : 102));
+    AssertEq(db.lastSequenceNumber, 103);
     
     // Replicate again; should complete but add no revisions:
     Log(@"Second replication, should get no more revs:");
     replic8(db, ([self remoteTestDBURL: kScratchDBName]), NO, nil, nil, nil);
-    AssertEq(db.lastSequenceNumber, (self.isSQLiteDB ? 103 : 102));
+    AssertEq(db.lastSequenceNumber, 103);
     
     CBL_Revision* doc = [db getDocumentWithID: @"doc1" revisionID: nil];
     Assert(doc);
@@ -231,12 +231,12 @@
     AssertEqual(lastSeq, @103);
 
     AssertEq(db.documentCount, 102u);
-    AssertEq(db.lastSequenceNumber, (self.isSQLiteDB ? 103 : 102));
+    AssertEq(db.lastSequenceNumber, 103);
 
     // Replicate again; should complete but add no revisions:
     Log(@"Second replication, should get no more revs:");
     replic8Continuous(db, remoteURL, NO, nil, nil, nil);
-    AssertEq(db.lastSequenceNumber, (self.isSQLiteDB ? 103 : 102));
+    AssertEq(db.lastSequenceNumber, 103);
 
     CBL_Revision* doc = [db getDocumentWithID: @"doc1" revisionID: nil];
     Assert(doc);
@@ -311,7 +311,7 @@
     AssertEqual(lastSeq, @103);
 
     AssertEq(db.documentCount, 1u);
-    AssertEq(db.lastSequenceNumber, (self.isSQLiteDB ? 2 : 1));
+    AssertEq(db.lastSequenceNumber, 2);
 
     CBL_Revision* doc = [db getDocumentWithID: @"doc1" revisionID: nil];
     Assert(doc);
