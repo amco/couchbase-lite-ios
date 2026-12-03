@@ -13,6 +13,7 @@
 #import "CBLDatabase+Replication.h"
 #import "CBLDatabase+REST.h"
 #import "CBL_Storage.h"
+#import "CBL_SQLiteStorage.h"
 #import "CBLDatabaseUpgrade.h"
 #import "CBL_Attachment.h"
 #import "CBL_Body.h"
@@ -24,6 +25,7 @@
 #import "CBLInternal.h"
 #import "CouchbaseLitePrivate.h"
 #import "CBLGZip.h"
+#import <sys/stat.h>
 
 
 static NSDictionary* userProperties(NSDictionary* dict) {
@@ -1199,6 +1201,125 @@ static CBLDatabaseChange* announcement(CBLDatabase* db, CBL_Revision* rev, CBL_R
                 (@[r3.revID, r2.revID, r1.revID]));
     AssertEqual([db.storage getPossibleAncestorRevisionIDs: revToFind limit: 0 haveBodies: NULL withBodiesOnly: YES],
                 (@[r2.revID, r1.revID]));
+}
+
+
+- (void) test32_SQLiteErrorReason {
+    AssertEqual(CBLSQLiteErrorReason(SQLITE_CANTOPEN, 0), kCBLSQLiteErrorReasonFileUnavailable);
+    AssertEqual(CBLSQLiteErrorReason(SQLITE_AUTH, 0), kCBLSQLiteErrorReasonFileUnavailable);
+    AssertEqual(CBLSQLiteErrorReason(SQLITE_PERM, 0), kCBLSQLiteErrorReasonFileUnavailable);
+    AssertEqual(CBLSQLiteErrorReason(SQLITE_CANTOPEN | (1 << 8), 0), kCBLSQLiteErrorReasonFileUnavailable);
+    AssertEqual(CBLSQLiteErrorReason(SQLITE_IOERR_READ, EPERM), kCBLSQLiteErrorReasonFileUnavailable);
+    AssertEqual(CBLSQLiteErrorReason(SQLITE_IOERR_SHMOPEN, EACCES), kCBLSQLiteErrorReasonFileUnavailable);
+    AssertEqual(CBLSQLiteErrorReason(SQLITE_IOERR_WRITE, ENOSPC), kCBLSQLiteErrorReasonOther);
+    AssertEqual(CBLSQLiteErrorReason(SQLITE_IOERR, 0), kCBLSQLiteErrorReasonOther);
+    AssertEqual(CBLSQLiteErrorReason(SQLITE_CORRUPT, 0), kCBLSQLiteErrorReasonCorrupt);
+    AssertEqual(CBLSQLiteErrorReason(SQLITE_NOTADB, 0), kCBLSQLiteErrorReasonCorrupt);
+    AssertEqual(CBLSQLiteErrorReason(SQLITE_BUSY, 0), kCBLSQLiteErrorReasonOther);
+    AssertEqual(CBLSQLiteErrorReason(SQLITE_OK, 0), kCBLSQLiteErrorReasonOther);
+}
+
+
+- (void) test33_openUnreadableDatabaseFile {
+    if (![dbmgr.storageType isEqualToString: kCBLSQLiteStorage])
+        return;
+    NSString* dbName = db.name;
+    NSString* dbFile = [db.dir stringByAppendingPathComponent: @"db.sqlite3"];
+    NSError* error;
+    Assert([db close: &error], @"Couldn't close db: %@", error.my_compactDescription);
+    db = nil;
+    AssertEq(chmod(dbFile.fileSystemRepresentation, 0), 0);
+
+    error = nil;
+    CBLDatabase* unreadable = [dbmgr databaseNamed: dbName error: &error];
+    AssertEq(chmod(dbFile.fileSystemRepresentation, 0644), 0);
+
+    AssertNil(unreadable);
+    AssertEqual(error.domain, @"SQLite");
+    AssertEq(error.code, (NSInteger)SQLITE_CANTOPEN);
+    AssertEqual(error.userInfo[kCBLSQLiteErrorReasonKey], kCBLSQLiteErrorReasonFileUnavailable);
+    AssertEq([error.userInfo[kCBLSQLiteExtendedErrorCodeKey] intValue] & 0xFF, SQLITE_CANTOPEN);
+    NSError* underlying = error.userInfo[NSUnderlyingErrorKey];
+    AssertEqual(underlying.domain, NSPOSIXErrorDomain);
+    AssertEq(underlying.code, (NSInteger)EACCES);
+
+    db = [dbmgr databaseNamed: dbName error: &error];
+    Assert(db, @"Couldn't reopen db: %@", error.my_compactDescription);
+}
+
+
+- (void) test34_openDatabaseWithDamagedHeader {
+    if (![dbmgr.storageType isEqualToString: kCBLSQLiteStorage]
+            || sqlite3_compileoption_used("SQLITE_HAS_CODEC"))
+        return;
+    NSString* dbName = db.name;
+    NSString* dbFile = [db.dir stringByAppendingPathComponent: @"db.sqlite3"];
+    NSError* error;
+    Assert([db close: &error], @"Couldn't close db: %@", error.my_compactDescription);
+    db = nil;
+    NSMutableData* garbage = [NSMutableData dataWithLength: 4096];
+    memset(garbage.mutableBytes, 'x', garbage.length);
+    Assert([garbage writeToFile: dbFile atomically: NO]);
+
+    __block NSError* openError;
+    __block CBLDatabase* damaged;
+    [self allowWarningsIn: ^{
+        NSError* blockError;
+        damaged = [dbmgr databaseNamed: dbName error: &blockError];
+        openError = blockError;
+    }];
+    error = openError;
+
+    AssertNil(damaged);
+    AssertEqual(error.domain, CBLHTTPErrorDomain);
+    AssertEq(error.code, 401);
+    AssertEqual(error.userInfo[kCBLSQLiteErrorReasonKey], kCBLSQLiteErrorReasonCorrupt);
+    NSError* underlying = error.userInfo[NSUnderlyingErrorKey];
+    AssertEqual(underlying.domain, @"SQLite");
+    AssertEq(underlying.code, (NSInteger)SQLITE_NOTADB);
+    AssertEqual(underlying.userInfo[kCBLSQLiteErrorReasonKey], kCBLSQLiteErrorReasonCorrupt);
+
+    for (NSString* suffix in @[@"", @"-wal", @"-shm"])
+        [[NSFileManager defaultManager] removeItemAtPath: [dbFile stringByAppendingString: suffix]
+                                                   error: NULL];
+    db = [dbmgr databaseNamed: dbName error: &error];
+    Assert(db, @"Couldn't reopen db: %@", error.my_compactDescription);
+}
+
+
+static int denyAllStatements(void* context, int action, const char* arg1, const char* arg2,
+                             const char* dbName, const char* trigger) {
+    return SQLITE_DENY;
+}
+
+
+- (void) test35_authorizationDeniedReportsUnavailableFile {
+    if (![dbmgr.storageType isEqualToString: kCBLSQLiteStorage])
+        return;
+    CBL_SQLiteStorage* storage = (CBL_SQLiteStorage*)db.storage;
+    sqlite3* handle = storage.fmdb.sqliteHandle;
+    BOOL crashOnErrors = storage.fmdb.crashOnErrors;
+    storage.fmdb.crashOnErrors = NO;
+    sqlite3_set_authorizer(handle, denyAllStatements, NULL);
+    __block NSError* error;
+    __block BOOL ok;
+    [self allowWarningsIn: ^{
+        NSError* blockError;
+        ok = [storage runStatements: @"SELECT count(*) FROM docs" error: &blockError];
+        error = blockError;
+    }];
+    CBLStatus status = storage.lastDbStatus;
+    sqlite3_set_authorizer(handle, NULL, NULL);
+    storage.fmdb.crashOnErrors = crashOnErrors;
+
+    Assert(!ok);
+    AssertEqual(error.domain, @"SQLite");
+    AssertEq(error.code, (NSInteger)SQLITE_AUTH);
+    AssertEqual(error.userInfo[kCBLSQLiteErrorReasonKey], kCBLSQLiteErrorReasonFileUnavailable);
+    AssertNil(error.userInfo[NSUnderlyingErrorKey]);
+#if TARGET_OS_IPHONE
+    AssertEq(status, kCBLStatusFilesystemLocked);
+#endif
 }
 
 

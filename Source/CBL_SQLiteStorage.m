@@ -32,6 +32,8 @@
 #import "FMDatabaseAdditions.h"
 #import "sqlite3_unicodesn_tokenizer.h"
 
+#import <unistd.h>
+
 
 #define kDBFilename @"db.sqlite3"
 
@@ -289,15 +291,21 @@ DefineLogDomain(SQL);
     }
 
     // Verify that encryption key is correct (or db is unencrypted, if no key given):
+    BOOL mayBeWrongKey = encryptionKey || self.sqliteHasRealEncryption;
     if ([_fmdb intForQuery:@"SELECT count(*) FROM sqlite_master"] == 0) {
         int err = _fmdb.lastErrorCode;
         if (err) {
             Warn(@"CBL_SQLiteStorage: database is unreadable (err %d)", err);
             if (outError) {
-                if (err == SQLITE_NOTADB)
-                    CBLStatusToOutNSError(kCBLStatusUnauthorized, outError);
-                else
+                if (err == SQLITE_NOTADB) {
+                    NSString* reason = mayBeWrongKey ? kCBLSQLiteErrorReasonOther
+                                                     : kCBLSQLiteErrorReasonCorrupt;
+                    *outError = CBLStatusToNSErrorWithInfo(kCBLStatusUnauthorized, nil, nil,
+                                    @{kCBLSQLiteErrorReasonKey: reason,
+                                      NSUnderlyingErrorKey: [self fmdbErrorWithReason: reason]});
+                } else {
                     *outError = self.fmdbError;
+                }
             }
             return NO;
         }
@@ -564,6 +572,7 @@ DefineLogDomain(SQL);
             return kCBLStatusUnauthorized; // DB is probably encrypted (SQLCipher)
 #if TARGET_OS_IPHONE
         case SQLITE_CANTOPEN:
+        case SQLITE_AUTH:
             return kCBLStatusFilesystemLocked;
 #endif
         default:
@@ -579,8 +588,67 @@ DefineLogDomain(SQL);
 
 
 - (NSError*) fmdbError {
-    NSDictionary* info = $dict({NSLocalizedDescriptionKey, _fmdb.lastErrorMessage});
-    return [NSError errorWithDomain: @"SQLite" code: _fmdb.lastErrorCode userInfo: info];
+    int code = _fmdb.lastErrorCode;
+    return [self fmdbErrorWithReason: CBLSQLiteErrorReason(code, [self systemErrnoForCode: code])];
+}
+
+
+- (int) systemErrnoForCode: (int)code {
+    int primary = code & 0xFF;
+    if (primary != SQLITE_CANTOPEN && primary != SQLITE_IOERR)
+        return 0;
+    return sqlite3_system_errno(_fmdb.sqliteHandle);
+}
+
+
+static int fileAccessErrno(NSString* path, BOOL readOnly) {
+    if (!path)
+        return 0;
+    if (!readOnly) {
+        NSString* dir = path.stringByDeletingLastPathComponent;
+        if (access(dir.fileSystemRepresentation, W_OK | X_OK) != 0)
+            return errno;
+    }
+    if (access(path.fileSystemRepresentation, readOnly ? R_OK : (R_OK | W_OK)) != 0)
+        return errno;
+    return 0;
+}
+
+
+- (NSError*) fmdbErrorWithReason: (NSString*)reason {
+    int code = _fmdb.lastErrorCode;
+    NSMutableDictionary* info = $mdict({NSLocalizedDescriptionKey, _fmdb.lastErrorMessage},
+                                       {kCBLSQLiteErrorReasonKey, reason},
+                                       {kCBLSQLiteExtendedErrorCodeKey,
+                                           @(sqlite3_extended_errcode(_fmdb.sqliteHandle))});
+    if ([reason isEqualToString: kCBLSQLiteErrorReasonFileUnavailable]) {
+        int fileErrno = [self systemErrnoForCode: code];
+        if (fileErrno == 0 && (code & 0xFF) != SQLITE_IOERR)
+            fileErrno = fileAccessErrno(_fmdb.databasePath, _readOnly);
+        if (fileErrno != 0)
+            info[NSUnderlyingErrorKey] = [NSError errorWithDomain: NSPOSIXErrorDomain
+                                                             code: fileErrno
+                                                         userInfo: nil];
+    }
+    return [NSError errorWithDomain: @"SQLite" code: code userInfo: info];
+}
+
+
+NSString* CBLSQLiteErrorReason(int code, int systemErrno) {
+    switch (code & 0xFF) {
+        case SQLITE_CANTOPEN:
+        case SQLITE_AUTH:
+        case SQLITE_PERM:
+            return kCBLSQLiteErrorReasonFileUnavailable;
+        case SQLITE_IOERR:
+            return (systemErrno == EACCES || systemErrno == EPERM)
+                ? kCBLSQLiteErrorReasonFileUnavailable : kCBLSQLiteErrorReasonOther;
+        case SQLITE_CORRUPT:
+        case SQLITE_NOTADB:
+            return kCBLSQLiteErrorReasonCorrupt;
+        default:
+            return kCBLSQLiteErrorReasonOther;
+    }
 }
 
 

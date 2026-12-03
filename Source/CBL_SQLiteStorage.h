@@ -43,6 +43,8 @@
     and separates the strings with commas. */
 NSString* CBLJoinSQLQuotedStrings(NSArray* strings);
 
+NSString* CBLSQLiteErrorReason(int code, int systemErrno);
+
 
 @interface CBL_FMResultSet (CBL_RevID)
 - (CBL_RevID*)revIDForColumnIndex:(int)columnIdx;
