@@ -21,6 +21,7 @@
     @private
     CBLChangeTracker* _changeTracker;   // Watcher of the _changes feed
     BOOL _canBulkGet;                   // Does the server support _bulk_get requests?
+    BOOL _bulkGetRejected;
     BOOL _caughtUp;                     // Have I received all current _changes entries?
     CBLSequenceMap* _pendingSequences;  // Received but not yet copied into local DB
     NSMutableArray<CBLPulledRevision*>* _revsToPull;        // Queue of revs to download
