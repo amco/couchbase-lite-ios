@@ -4,11 +4,8 @@
 [submodule "vendor/JSON-Schema-Test-Suite"]
 	path = vendor/JSON-Schema-Test-Suite
 	url = https://github.com/json-schema/JSON-Schema-Test-Suite.git
-[submodule "vendor/CBForest/vendor/forestdb"]
-	path = vendor/CBForest/vendor/forestdb
-	url = https://github.com/couchbaselabs/forestdb.git
-[submodule "vendor/CBForest/vendor/sqlite3-unicodesn"]
-	path = vendor/CBForest/vendor/sqlite3-unicodesn
+[submodule "vendor/sqlite3-unicodesn"]
+	path = vendor/sqlite3-unicodesn
 	url = https://github.com/snej/sqlite3-unicodesn.git
 [submodule "vendor/WebSockets-Cocoa/vendor/CocoaAsyncSocket"]
 	path = vendor/WebSockets-Cocoa/vendor/CocoaAsyncSocket

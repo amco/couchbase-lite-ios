@@ -41,9 +41,6 @@
 #define kV1DBExtension @"cblite"    // Couchbase Lite 1.0
 #define kDBExtension @"cblite2"
 
-NSString* const kCBLSQLiteStorage = @"SQLite";
-NSString* const kCBLForestDBStorage = @"ForestDB";
-
 static const CBLManagerOptions kCBLManagerDefaultOptions;
 
 
@@ -70,7 +67,7 @@ static NSString* CBLFullVersionInfo( void ) {
 
 
 @implementation CBLDatabaseOptions
-@synthesize create, readOnly, storageType, encryptionKey;
+@synthesize create, readOnly, encryptionKey;
 @end
 
 
@@ -97,7 +94,7 @@ static NSString* CBLFullVersionInfo( void ) {
 
 @synthesize dispatchQueue=_dispatchQueue, directory = _dir;
 @synthesize customHTTPHeaders = _customHTTPHeaders;
-@synthesize storageType=_storageType, replicatorClassName=_replicatorClassName;
+@synthesize replicatorClassName=_replicatorClassName;
 @synthesize defaultMaxRevTreeDepth=_defaultMaxRevTreeDepth;
 
 
@@ -288,10 +285,7 @@ static CBLManager* sInstance;
         _strongShared = _shared;
         _databases = [[NSMutableDictionary alloc] init];
         _replications = [[NSMutableArray alloc] init];
-        _storageType = [[NSUserDefaults standardUserDefaults] stringForKey: @"CBLStorageType"];
         _defaultMaxRevTreeDepth = kDefaultMaxRevs;
-        if (!_storageType)
-            _storageType = kCBLSQLiteStorage;
         _replicatorClassName = [[NSUserDefaults standardUserDefaults]
                                                             stringForKey: @"CBLReplicatorClass"];
         if (!_replicatorClassName)
@@ -333,7 +327,6 @@ static CBLManager* sInstance;
                                                                shared: _shared];
     if (managerCopy) {
         managerCopy.customHTTPHeaders = [self.customHTTPHeaders copy];
-        managerCopy.storageType = _storageType;
         managerCopy.replicatorClassName = _replicatorClassName;
         managerCopy.defaultMaxRevTreeDepth = _defaultMaxRevTreeDepth;
     }

@@ -6,7 +6,7 @@ These are optional classes that you can use in your apps. They're not built into
 
 Manages the password/key UI associated with encrypted databases. Takes care of prompting the user for passwords, or determining if Touch ID can be used instead. (iOS only, so far.)
 
-(Note: Database encryption for SQLite-based databases requires building your app with [SQLCipher](http://sqlcipher.net) instead of the OS-provided libSQLite.dylib. If you're using ForestDB storage, you're fine.)
+(Note: Database encryption for SQLite-based databases requires building your app with [SQLCipher](http://sqlcipher.net) instead of the OS-provided libSQLite.dylib.)
 
 ### CBLIncrementalStore
 

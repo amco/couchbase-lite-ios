@@ -81,9 +81,6 @@ void RemoveTemporaryCredential(NSURL* url, NSString* realm,
 // Enables encryption in the attachment store
 @property BOOL encryptedAttachmentStore;
 
-/** YES if the underlying data store is SQLite (not ForestDB). */
-@property (readonly) BOOL isSQLiteDB;
-
 /** Creates a document in the test database with the given properties. */
 - (CBLDocument*) createDocumentWithProperties: (NSDictionary*)properties;
 

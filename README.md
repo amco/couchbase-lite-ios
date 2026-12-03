@@ -59,6 +59,17 @@ The native APIs are Objective-C (iOS, tvOS, Mac), Java (Android), and C# (.NET, 
  * **Android / Java** -- The [Android version of Couchbase Lite][11] is here.
  * **.NET / Xamarin** -- The [C# version of Couchbase Lite][24] is here.
 
+## Storage engine ##
+
+This fork stores databases in SQLite only. The ForestDB storage engine, the CBForest bridge, their tests and every switch that selected a storage engine (`CBLManager.storageType`, `CBLDatabaseOptions.storageType`, the `CBLStorageType` user default and the LiteServ `--storage` option) have been removed. The full-text search tokenizer that SQLite needs now lives in `vendor/sqlite3-unicodesn` and is built by the `Tokenizer` target.
+
+ForestDB was removed for these reasons:
+
+* Couchbase deprecated ForestDB in Couchbase Lite 1.4 and dropped it in 2.0, so it no longer receives fixes.
+* ForestDB appends every write to the end of its file and relies on background compaction to reclaim space. Compaction cannot be turned off, and Couchbase Lite 1.x had a history of compaction problems: database files growing to gigabytes, crashes during compaction, and crashes when compaction ran while data protection made the files unreadable on a locked device.
+* The pinned ForestDB revision lacks later upstream fixes, among them one where renaming a compacted file could delete it, and it still uses `OSSpinLock`, which is deprecated because it can cause priority inversion.
+* No released build of this fork shipped ForestDB, and apps opened every database with SQLite, so no stored data depends on it.
+
 ## Requirements ##
 
  * It's written in Objective-C and C++.
@@ -72,7 +83,7 @@ The native APIs are Objective-C (iOS, tvOS, Mac), Java (Android), and C# (.NET, 
  
 ## License ##
 
- * Couchbase Lite itself, and ForestDB, are under the Apache License 2.0.
+ * Couchbase Lite itself is under the Apache License 2.0.
  * [CocoaHTTPServer][9], by Robbie Hanson, is under the BSD License.
  * [FMDB][5], by [Gus Mueller][8], is under the MIT License.
  * [Google Toolbox For Mac][10] is under the Apache License 2.0.

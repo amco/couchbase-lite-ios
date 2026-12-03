@@ -17,7 +17,6 @@
 #import "CBLDatabase+Attachments.h"
 #import "CBLDatabase+Insertion.h"
 #import "CBLDatabase+REST.h"
-#import "CBL_ForestDBStorage.h"
 #import "CBL_SQLiteStorage.h"
 #import "CBLInternal.h"
 #import "CBLModel_Internal.h"
@@ -28,7 +27,6 @@
 #import "CBL_Shared.h"
 #import "CBLMisc.h"
 #import "CBLDatabase.h"
-#import "CBLDatabaseUpgrade.h"
 #import "CBLSymmetricKey.h"
 #import "CBLCookieStorage.h"
 #import "CouchbaseLitePrivate.h"
@@ -180,45 +178,9 @@ static BOOL sAutoCompact = YES;
                                                                        error: outError])
         return NO;
 
-    // Instantiate storage:
-    NSString* storageType = options.storageType ?: (_manager.storageType ?: kCBLSQLiteStorage);
-    NSString* storageClassName = $sprintf(@"CBL_%@Storage", storageType);
-    Class primaryStorage = NSClassFromString(storageClassName);
-    if (!primaryStorage) {
-        if ($equal(storageType, kCBLSQLiteStorage) || $equal(storageType, kCBLForestDBStorage))
-            Warn(@"storageType is '%@' but no %@ class found;"
-                 " make sure `-ObjC` is in Other Linker Flags in Build Settings",
-                 storageType, storageClassName);
-    } else if (![primaryStorage conformsToProtocol: @protocol(CBL_Storage)]) {
-        primaryStorage = nil;
-    }
-    if (!primaryStorage)
-        return CBLStatusToOutNSError(kCBLStatusInvalidStorageType, outError);
-    BOOL primarySQLite = [storageType isEqualToString: kCBLSQLiteStorage];
-    Class otherStorage = NSClassFromString(primarySQLite ? @"CBL_ForestDBStorage"
-                                                         : @"CBL_SQLiteStorage");
+    LogTo(Database, @"Using SQLite storage for db at %@", _dir);
 
-    BOOL upgrade = NO;
-
-    if (options.storageType) {
-        // If explicit storage type given in options, always use primary storage type,
-        // and if secondary db exists, try to upgrade from it:
-        upgrade = [otherStorage databaseExistsIn: _dir] && ![primaryStorage databaseExistsIn: _dir];
-        if (upgrade) {
-            if (_readOnly)
-                return CBLStatusToOutNSError(kCBLStatusForbidden, outError);
-            if (primarySQLite)  // can't upgrade to SQLite
-                return CBLStatusToOutNSError(kCBLStatusInvalidStorageType, outError);
-        }
-    } else {
-        // If options don't specify, use primary unless secondary db already exists in dir:
-        if (otherStorage && [otherStorage databaseExistsIn: _dir])
-            primaryStorage = otherStorage;
-    }
-
-    LogTo(Database, @"Using %@ for db at %@; upgrade=%d", primaryStorage, _dir, upgrade);
-
-    _storage = [[primaryStorage alloc] init];
+    _storage = [[CBL_SQLiteStorage alloc] init];
     _storage.delegate = self;
     _storage.autoCompact = sAutoCompact;
 
@@ -296,28 +258,6 @@ static BOOL sAutoCompact = YES;
                                                  name: UIApplicationDidReceiveMemoryWarningNotification
                                                object: nil];
 #endif
-
-    if (upgrade) {
-        // Upgrading a SQLite database:
-        Class databaseUpgradeClass = NSClassFromString(@"CBLDatabaseUpgrade");
-        if (databaseUpgradeClass) {
-            NSString* dbPath = [_dir stringByAppendingPathComponent: @"db.sqlite3"];
-            Log(@"%@: Upgrading to %@ ...", self, storageType);
-            CBLDatabaseUpgrade* upgrader = [[databaseUpgradeClass alloc] initWithDatabase: self
-                                                                               sqliteFile: dbPath];
-            CBLStatus status = [upgrader import];
-            if (CBLStatusIsError(status)) {
-                Warn(@"Upgrade failed: status %d", status);
-                [upgrader backOut];
-                [self _close];
-                return CBLStatusToOutNSError(status, outError);
-            } else {
-                [upgrader deleteSQLiteFiles];
-            }
-        } else {
-            Warn(@"Upgrade skipped: Database upgrading class is not present.");
-        }
-    }
 
     [self scheduleDocumentExpiration: kHousekeepingDelayAfterOpening];
 

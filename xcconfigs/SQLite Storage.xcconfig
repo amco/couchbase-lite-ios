@@ -9,6 +9,6 @@
 #include "StaticLibProduct.xcconfig"
 
 GCC_PREFIX_HEADER             = Source/CouchbaseLitePrefix.h
-HEADER_SEARCH_PATHS           = $(inherited) vendor/CBForest/vendor/sqlite3-unicodesn
+HEADER_SEARCH_PATHS           = $(inherited) vendor/sqlite3-unicodesn
 PRODUCT_NAME                  = CBLSQLiteStorage
 SKIP_INSTALL                  = YES

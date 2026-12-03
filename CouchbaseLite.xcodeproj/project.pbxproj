@@ -35,7 +35,6 @@
 		270035981A44FE890015B9F4 /* CBLTestCase.m in Sources */ = {isa = PBXBuildFile; fileRef = 270035971A44FE890015B9F4 /* CBLTestCase.m */; };
 		2700359A1A4500160015B9F4 /* View_Tests.m in Sources */ = {isa = PBXBuildFile; fileRef = 270035991A4500160015B9F4 /* View_Tests.m */; };
 		2700BC5114B3864B00B5B297 /* HTTPFileResponse.m in Sources */ = {isa = PBXBuildFile; fileRef = 2753156914ACEFC90065964D /* HTTPFileResponse.m */; };
-		2701C02C1C49CFE6006D7A99 /* CBLForestBridge.mm in Sources */ = {isa = PBXBuildFile; fileRef = 27EF7F9A1912EB5200A327B9 /* CBLForestBridge.mm */; };
 		2701C02D1C49CFE6006D7A99 /* CBLDatabase+Internal.m in Sources */ = {isa = PBXBuildFile; fileRef = 27F0744711CD4B6D00E9A2AB /* CBLDatabase+Internal.m */; };
 		2701C02E1C49CFE6006D7A99 /* CBL_Body.m in Sources */ = {isa = PBXBuildFile; fileRef = 27F074AA11CD5D7A00E9A2AB /* CBL_Body.m */; };
 		2701C02F1C49CFE6006D7A99 /* CBLCookieStorage.m in Sources */ = {isa = PBXBuildFile; fileRef = 93D21AEF1A955480000AD9AF /* CBLCookieStorage.m */; };
@@ -110,7 +109,6 @@
 		2701C0741C49CFE6006D7A99 /* CBLDatabaseChange.m in Sources */ = {isa = PBXBuildFile; fileRef = 2776A62F16A9BCBC006FF199 /* CBLDatabaseChange.m */; };
 		2701C0751C49CFE6006D7A99 /* CBL_Shared.m in Sources */ = {isa = PBXBuildFile; fileRef = 271C2AD316FA176300B8C9DB /* CBL_Shared.m */; };
 		2701C0771C49CFE6006D7A99 /* CBL_ReplicatorSettings.m in Sources */ = {isa = PBXBuildFile; fileRef = 27B0864B1B387C3900D3D9D8 /* CBL_ReplicatorSettings.m */; };
-		2701C0781C49CFE6006D7A99 /* CBL_ForestDBViewStorage.mm in Sources */ = {isa = PBXBuildFile; fileRef = 27A9D67E1A661ED10074FDD2 /* CBL_ForestDBViewStorage.mm */; };
 		2701C0791C49CFE6006D7A99 /* MYRegexUtils.m in Sources */ = {isa = PBXBuildFile; fileRef = 27846FB615D475DF0030122F /* MYRegexUtils.m */; };
 		2701C07A1C49CFE6006D7A99 /* MYStreamUtils.m in Sources */ = {isa = PBXBuildFile; fileRef = 27846FB815D475DF0030122F /* MYStreamUtils.m */; };
 		2701C07B1C49CFE6006D7A99 /* ExceptionUtils.m in Sources */ = {isa = PBXBuildFile; fileRef = 27F0751711CDC80A00E9A2AB /* ExceptionUtils.m */; };
@@ -131,7 +129,6 @@
 		2701C08D1C49CFE6006D7A99 /* NSString+URLEncoding.m in Sources */ = {isa = PBXBuildFile; fileRef = 27F12847156ABE24008465C2 /* NSString+URLEncoding.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
 		2701C08E1C49CFE6006D7A99 /* NSURL+Base.m in Sources */ = {isa = PBXBuildFile; fileRef = 27208F8D184D1D83006ADBEF /* NSURL+Base.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
 		2701C08F1C49CFE6006D7A99 /* CBLGeometry.m in Sources */ = {isa = PBXBuildFile; fileRef = 27726AA91889835F00AE6931 /* CBLGeometry.m */; };
-		2701C0911C49CFE6006D7A99 /* CBL_ForestDBStorage.mm in Sources */ = {isa = PBXBuildFile; fileRef = 27DADE421A659FCC0075313A /* CBL_ForestDBStorage.mm */; };
 		2701C0921C49CFE6006D7A99 /* yajl_buf.c in Sources */ = {isa = PBXBuildFile; fileRef = 277B5C821821A8370088881E /* yajl_buf.c */; };
 		2701C0931C49CFE6006D7A99 /* CBLTokenAuthorizer.m in Sources */ = {isa = PBXBuildFile; fileRef = 2733022E18F86C9800A488F7 /* CBLTokenAuthorizer.m */; };
 		2701C0941C49CFE6006D7A99 /* MYAction.m in Sources */ = {isa = PBXBuildFile; fileRef = 27EA1F471B90CEC200B37251 /* MYAction.m */; };
@@ -157,7 +154,7 @@
 		2701C0A91C49CFE6006D7A99 /* MYAnonymousIdentity.m in Sources */ = {isa = PBXBuildFile; fileRef = 278097551A32817A00876DE6 /* MYAnonymousIdentity.m */; };
 		2701C0AA1C49CFE6006D7A99 /* CBLAuthenticator.m in Sources */ = {isa = PBXBuildFile; fileRef = 2733022918F8572700A488F7 /* CBLAuthenticator.m */; };
 		2701C0AC1C49CFE6006D7A99 /* libBLIP-Mac.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 27B0867B1B38804100D3D9D8 /* libBLIP-Mac.a */; };
-		2701C0AF1C49CFE6006D7A99 /* libCBForest.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 27FA99F01917FFD000912F96 /* libCBForest.a */; };
+		2701C0AF1C49CFE6006D7A99 /* libTokenizer.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C1DFCC255412B541A14B2EAC /* libTokenizer.a */; };
 		2701C1621C49D234006D7A99 /* noop.m in Sources */ = {isa = PBXBuildFile; fileRef = 27452C221AB20BD500327776 /* noop.m */; };
 		2701C1661C49D2E3006D7A99 /* libCouchbaseLite.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 2701C14E1C49CFE6006D7A99 /* libCouchbaseLite.a */; };
 		2701C16C1C4D5BDD006D7A99 /* noop.m in Sources */ = {isa = PBXBuildFile; fileRef = 27452C221AB20BD500327776 /* noop.m */; };
@@ -249,7 +246,6 @@
 		2701C1C61C4D5BDD006D7A99 /* HTTPAsyncFileResponse.h in Headers */ = {isa = PBXBuildFile; fileRef = 2753156214ACEFC90065964D /* HTTPAsyncFileResponse.h */; };
 		2701C1C71C4D5BDD006D7A99 /* MYAction.h in Headers */ = {isa = PBXBuildFile; fileRef = 27EA1F461B90CEC200B37251 /* MYAction.h */; };
 		2701C1C81C4D5BDD006D7A99 /* HTTPDataResponse.h in Headers */ = {isa = PBXBuildFile; fileRef = 2753156414ACEFC90065964D /* HTTPDataResponse.h */; };
-		2701C1C91C4D5BDD006D7A99 /* CBLForestBridge.h in Headers */ = {isa = PBXBuildFile; fileRef = 27EF7F991912EB5200A327B9 /* CBLForestBridge.h */; };
 		2701C1CA1C4D5BDD006D7A99 /* HTTPDynamicFileResponse.h in Headers */ = {isa = PBXBuildFile; fileRef = 2753156614ACEFC90065964D /* HTTPDynamicFileResponse.h */; };
 		2701C1CB1C4D5BDD006D7A99 /* HTTPFileResponse.h in Headers */ = {isa = PBXBuildFile; fileRef = 2753156814ACEFC90065964D /* HTTPFileResponse.h */; };
 		2701C1CC1C4D5BDD006D7A99 /* HTTPRedirectResponse.h in Headers */ = {isa = PBXBuildFile; fileRef = 2753156A14ACEFC90065964D /* HTTPRedirectResponse.h */; };
@@ -316,7 +312,6 @@
 		2701C20A1C4D5BDD006D7A99 /* CBL_Shared.h in Headers */ = {isa = PBXBuildFile; fileRef = 271C2AD216FA176300B8C9DB /* CBL_Shared.h */; };
 		2701C20B1C4D5BDD006D7A99 /* WebSocketClient.h in Headers */ = {isa = PBXBuildFile; fileRef = 272401B11860CB4B0080E082 /* WebSocketClient.h */; };
 		2701C2131C4D5C82006D7A99 /* libsqlcipher.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 2701C2121C4D5C82006D7A99 /* libsqlcipher.a */; };
-		2701C24B1C4DAD9B006D7A99 /* libCBForest.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 27FA99F01917FFD000912F96 /* libCBForest.a */; };
 		2701FD301C642669004D89FA /* CBLRemoteSession.m in Sources */ = {isa = PBXBuildFile; fileRef = 2701FD2F1C642669004D89FA /* CBLRemoteSession.m */; };
 		2701FD311C642669004D89FA /* CBLRemoteSession.m in Sources */ = {isa = PBXBuildFile; fileRef = 2701FD2F1C642669004D89FA /* CBLRemoteSession.m */; };
 		270A3A7B1CA9B88500EC3D99 /* CBLTimeSeries.m in Sources */ = {isa = PBXBuildFile; fileRef = 27DC37A81BE40A5A00734E82 /* CBLTimeSeries.m */; };
@@ -362,8 +357,6 @@
 		271297491A8D7DA400F6C5CE /* DatabaseAttachment_Tests.m in Sources */ = {isa = PBXBuildFile; fileRef = 271297471A8D7DA300F6C5CE /* DatabaseAttachment_Tests.m */; };
 		271650EA1C96332600F8FC2C /* CBLRemoteLogging.m in Sources */ = {isa = PBXBuildFile; fileRef = 27B346A11BE80EA50079D57C /* CBLRemoteLogging.m */; };
 		271650EB1C96348D00F8FC2C /* CBLRemoteLogging.h in Headers */ = {isa = PBXBuildFile; fileRef = 27B346A01BE80EA50079D57C /* CBLRemoteLogging.h */; settings = {ATTRIBUTES = (Private, ); }; };
-		2717F6A81CB433A3003E4BA0 /* CBL_ForestDBQueryEnumerator.mm in Sources */ = {isa = PBXBuildFile; fileRef = 274CBC311C6D52E2006DBE7F /* CBL_ForestDBQueryEnumerator.mm */; };
-		2717F6A91CB433A9003E4BA0 /* CBL_ForestDBDocEnumerator.mm in Sources */ = {isa = PBXBuildFile; fileRef = 274CBC431C6E8BC4006DBE7F /* CBL_ForestDBDocEnumerator.mm */; };
 		271C2AD416FA176300B8C9DB /* CBL_Shared.h in Headers */ = {isa = PBXBuildFile; fileRef = 271C2AD216FA176300B8C9DB /* CBL_Shared.h */; };
 		271C2AD616FA176300B8C9DB /* CBL_Shared.m in Sources */ = {isa = PBXBuildFile; fileRef = 271C2AD316FA176300B8C9DB /* CBL_Shared.m */; };
 		271EC6A5198C53DD009C9E05 /* CBJSONEncoder.h in Headers */ = {isa = PBXBuildFile; fileRef = 271EC6A0198C53DD009C9E05 /* CBJSONEncoder.h */; };
@@ -456,7 +449,6 @@
 		273E9F301C509F97003115A6 /* View_Benchmarks.m in Sources */ = {isa = PBXBuildFile; fileRef = 27452B301AB0E6AA00327776 /* View_Benchmarks.m */; };
 		273E9F311C509FA0003115A6 /* CBLTestCase.m in Sources */ = {isa = PBXBuildFile; fileRef = 270035971A44FE890015B9F4 /* CBLTestCase.m */; };
 		273E9F321C509FA0003115A6 /* CBLKVOProxy.m in Sources */ = {isa = PBXBuildFile; fileRef = 2786CE611B83A4830061998D /* CBLKVOProxy.m */; };
-		273E9F341C50A03C003115A6 /* libCBLForestDBStorage.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 27E66B431A7307590091DA3F /* libCBLForestDBStorage.a */; };
 		273E9F351C50A03C003115A6 /* libCouchbaseLite.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 27B0B7A91492B83B00A817AD /* libCouchbaseLite.a */; };
 		273E9F371C50A0A5003115A6 /* libz.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 273E9F361C50A0A5003115A6 /* libz.tbd */; };
 		273E9F391C50A0F2003115A6 /* libc++.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 273E9F381C50A0F2003115A6 /* libc++.tbd */; };
@@ -466,14 +458,6 @@
 		273E9F3E1C50A438003115A6 /* TestData in Resources */ = {isa = PBXBuildFile; fileRef = 274E163119B90F420066CA5E /* TestData */; };
 		273FA2BB1A92683C002B413B /* DatabaseEncryption_Tests.m in Sources */ = {isa = PBXBuildFile; fileRef = 273FA2BA1A92683C002B413B /* DatabaseEncryption_Tests.m */; };
 		273FA2BC1A92683C002B413B /* DatabaseEncryption_Tests.m in Sources */ = {isa = PBXBuildFile; fileRef = 273FA2BA1A92683C002B413B /* DatabaseEncryption_Tests.m */; };
-		2740D8531A8C240500809EE0 /* Collatable_Test.mm in Sources */ = {isa = PBXBuildFile; fileRef = 2740D84B1A8C240500809EE0 /* Collatable_Test.mm */; };
-		2740D8541A8C240500809EE0 /* Database_Test.mm in Sources */ = {isa = PBXBuildFile; fileRef = 2740D84C1A8C240500809EE0 /* Database_Test.mm */; };
-		2740D8551A8C240500809EE0 /* Index_Test.mm in Sources */ = {isa = PBXBuildFile; fileRef = 2740D84D1A8C240500809EE0 /* Index_Test.mm */; };
-		2740D8561A8C240500809EE0 /* MapReduce_Test.mm in Sources */ = {isa = PBXBuildFile; fileRef = 2740D84E1A8C240500809EE0 /* MapReduce_Test.mm */; };
-		2740D8571A8C240500809EE0 /* VersionedDocument_Tests.mm in Sources */ = {isa = PBXBuildFile; fileRef = 2740D84F1A8C240500809EE0 /* VersionedDocument_Tests.mm */; };
-		2740D8581A8C240500809EE0 /* Tokenizer_Test.mm in Sources */ = {isa = PBXBuildFile; fileRef = 2740D8501A8C240500809EE0 /* Tokenizer_Test.mm */; };
-		2740D8591A8C240500809EE0 /* GeoHash_Test.mm in Sources */ = {isa = PBXBuildFile; fileRef = 2740D8511A8C240500809EE0 /* GeoHash_Test.mm */; };
-		2740D85A1A8C240500809EE0 /* GeoIndex_Test.mm in Sources */ = {isa = PBXBuildFile; fileRef = 2740D8521A8C240500809EE0 /* GeoIndex_Test.mm */; };
 		2741144717974555005EF2F8 /* JavaScriptCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 27F1E4A7169799DA00F0E50F /* JavaScriptCore.framework */; };
 		27452B311AB0E6AA00327776 /* View_Benchmarks.m in Sources */ = {isa = PBXBuildFile; fileRef = 27452B301AB0E6AA00327776 /* View_Benchmarks.m */; };
 		27452B321AB0E6AA00327776 /* View_Benchmarks.m in Sources */ = {isa = PBXBuildFile; fileRef = 27452B301AB0E6AA00327776 /* View_Benchmarks.m */; };
@@ -520,8 +504,6 @@
 		274C3919149E6B0900A5E89B /* EmptyAppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 274C3918149E6B0900A5E89B /* EmptyAppDelegate.m */; };
 		274C6C271A3F838500F9BDF7 /* CBLReduceFuncs.m in Sources */ = {isa = PBXBuildFile; fileRef = 274C6C241A3F838500F9BDF7 /* CBLReduceFuncs.m */; };
 		274C6C281A3F838500F9BDF7 /* CBLReduceFuncs.h in Headers */ = {isa = PBXBuildFile; fileRef = 274C6C251A3F838500F9BDF7 /* CBLReduceFuncs.h */; };
-		274CBC321C6D52E2006DBE7F /* CBL_ForestDBQueryEnumerator.mm in Sources */ = {isa = PBXBuildFile; fileRef = 274CBC311C6D52E2006DBE7F /* CBL_ForestDBQueryEnumerator.mm */; };
-		274CBC441C6E8BC4006DBE7F /* CBL_ForestDBDocEnumerator.mm in Sources */ = {isa = PBXBuildFile; fileRef = 274CBC431C6E8BC4006DBE7F /* CBL_ForestDBDocEnumerator.mm */; };
 		274CBC531C728417006DBE7F /* CBLQueryRow+Router.h in Headers */ = {isa = PBXBuildFile; fileRef = 274CBC511C728417006DBE7F /* CBLQueryRow+Router.h */; };
 		274CBC541C728417006DBE7F /* CBLQueryRow+Router.m in Sources */ = {isa = PBXBuildFile; fileRef = 274CBC521C728417006DBE7F /* CBLQueryRow+Router.m */; };
 		274CBC551C728417006DBE7F /* CBLQueryRow+Router.m in Sources */ = {isa = PBXBuildFile; fileRef = 274CBC521C728417006DBE7F /* CBLQueryRow+Router.m */; };
@@ -812,7 +794,7 @@
 		27B945B317692E2000B2DF2D /* CBLModel_Internal.h in Headers */ = {isa = PBXBuildFile; fileRef = 27B945B017692E2000B2DF2D /* CBLModel_Internal.h */; };
 		27BDA81E181973EF00F27A11 /* CBLBulkDownloader.h in Headers */ = {isa = PBXBuildFile; fileRef = 27BDA81C181973EF00F27A11 /* CBLBulkDownloader.h */; };
 		27BDA820181973EF00F27A11 /* CBLBulkDownloader.m in Sources */ = {isa = PBXBuildFile; fileRef = 27BDA81D181973EF00F27A11 /* CBLBulkDownloader.m */; };
-		27C3CEE81C4F06B800BEE4EB /* libTokenizer.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 27FA99F21917FFD000912F96 /* libTokenizer.a */; };
+		27C3CEE81C4F06B800BEE4EB /* libTokenizer.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C1DFCC255412B541A14B2EAC /* libTokenizer.a */; };
 		27C5305414DF3A050078F886 /* CBLMultipartUploader.h in Headers */ = {isa = PBXBuildFile; fileRef = 27C5305214DF3A050078F886 /* CBLMultipartUploader.h */; };
 		27C5305614DF3A050078F886 /* CBLMultipartUploader.m in Sources */ = {isa = PBXBuildFile; fileRef = 27C5305314DF3A050078F886 /* CBLMultipartUploader.m */; };
 		27C5BAE91A92ACA5008C357C /* CBLEncryptionController.m in Sources */ = {isa = PBXBuildFile; fileRef = 27C5BADF1A92AC51008C357C /* CBLEncryptionController.m */; };
@@ -900,12 +882,8 @@
 		27E66AA91A7305B10091DA3F /* FMDatabaseAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = 27513A371A674C9B0055DC40 /* FMDatabaseAdditions.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
 		27E66AAA1A7305B10091DA3F /* FMResultSet.m in Sources */ = {isa = PBXBuildFile; fileRef = 27513A3A1A674C9B0055DC40 /* FMResultSet.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
 		27E66ABD1A7305B10091DA3F /* CBL_SQLiteStorage.m in Sources */ = {isa = PBXBuildFile; fileRef = 27513A221A673F320055DC40 /* CBL_SQLiteStorage.m */; };
-		27E66AE81A7307590091DA3F /* CBLForestBridge.mm in Sources */ = {isa = PBXBuildFile; fileRef = 27EF7F9A1912EB5200A327B9 /* CBLForestBridge.mm */; };
-		27E66AEF1A7307590091DA3F /* CBL_ForestDBViewStorage.mm in Sources */ = {isa = PBXBuildFile; fileRef = 27A9D67E1A661ED10074FDD2 /* CBL_ForestDBViewStorage.mm */; };
-		27E66B001A7307590091DA3F /* CBL_ForestDBStorage.mm in Sources */ = {isa = PBXBuildFile; fileRef = 27DADE421A659FCC0075313A /* CBL_ForestDBStorage.mm */; };
 		27E66B4F1A73091D0091DA3F /* CBLCollateJSON.m in Sources */ = {isa = PBXBuildFile; fileRef = 27513A551A6827DF0055DC40 /* CBLCollateJSON.m */; };
 		27E66B511A730CA80091DA3F /* libsqlite3.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 27E66B501A730CA80091DA3F /* libsqlite3.dylib */; };
-		27E66B521A730DBF0091DA3F /* libCBLForestDBStorage.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 27E66B431A7307590091DA3F /* libCBLForestDBStorage.a */; };
 		27E66B561A7310920091DA3F /* CBLRouter+Changes.m in Sources */ = {isa = PBXBuildFile; fileRef = 27E66B551A7310920091DA3F /* CBLRouter+Changes.m */; };
 		27E66B571A7310920091DA3F /* CBLRouter+Changes.m in Sources */ = {isa = PBXBuildFile; fileRef = 27E66B551A7310920091DA3F /* CBLRouter+Changes.m */; };
 		27E721651BB491B7001500DF /* MYBackgroundMonitor.m in Sources */ = {isa = PBXBuildFile; fileRef = 27E721641BB491B7001500DF /* MYBackgroundMonitor.m */; };
@@ -927,7 +905,6 @@
 		27ED8630157D0FC600712B33 /* CBLDocument.h in Headers */ = {isa = PBXBuildFile; fileRef = 27ED862E157D0FC600712B33 /* CBLDocument.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		27ED8632157D0FC600712B33 /* CBLDocument.m in Sources */ = {isa = PBXBuildFile; fileRef = 27ED862F157D0FC600712B33 /* CBLDocument.m */; };
 		27ED9A971639D8D2000C844A /* LiteServ.m in Sources */ = {isa = PBXBuildFile; fileRef = 27ED9A961639D8D2000C844A /* LiteServ.m */; };
-		27EF7F9B1912EB5200A327B9 /* CBLForestBridge.h in Headers */ = {isa = PBXBuildFile; fileRef = 27EF7F991912EB5200A327B9 /* CBLForestBridge.h */; };
 		27F08C8B15A7A31B003C3E2B /* CBL_Attachment.h in Headers */ = {isa = PBXBuildFile; fileRef = 27A7209E152B959100C0A0E8 /* CBL_Attachment.h */; };
 		27F12887156ABE24008465C2 /* OAConsumer.m in Sources */ = {isa = PBXBuildFile; fileRef = 27F12856156ABE24008465C2 /* OAConsumer.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
 		27F12890156ABE24008465C2 /* OAMutableURLRequest.m in Sources */ = {isa = PBXBuildFile; fileRef = 27F1285C156ABE24008465C2 /* OAMutableURLRequest.m */; settings = {COMPILER_FLAGS = "-fno-objc-arc"; }; };
@@ -980,8 +957,6 @@
 		93829ECD1C6097510042189B /* libCBLJSViewCompiler.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 930FE55E1C58562B008107A0 /* libCBLJSViewCompiler.a */; };
 		93829EDA1C6097650042189B /* SystemConfiguration.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 93829ED91C6097650042189B /* SystemConfiguration.framework */; };
 		939C2F1E1C5973AB006E8C2B /* CBLRegisterJSViewCompiler.h in Copy Extras */ = {isa = PBXBuildFile; fileRef = 93EBA2641B2EC61E0006C66C /* CBLRegisterJSViewCompiler.h */; };
-		93AAD4F61D46EE470037B4F4 /* libCBLForestDBStorage.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 27E66B431A7307590091DA3F /* libCBLForestDBStorage.a */; };
-		93AAD5041D46EE4E0037B4F4 /* libCBLForestDBStorage.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 27E66B431A7307590091DA3F /* libCBLForestDBStorage.a */; };
 		93D21AF01A955480000AD9AF /* CBLCookieStorage.h in Headers */ = {isa = PBXBuildFile; fileRef = 93D21AEE1A955480000AD9AF /* CBLCookieStorage.h */; };
 		93D21AF21A958CEC000AD9AF /* CBLCookieStorage.m in Sources */ = {isa = PBXBuildFile; fileRef = 93D21AEF1A955480000AD9AF /* CBLCookieStorage.m */; };
 		93D21B021A9857A1000AD9AF /* CookieStorage_Tests.m in Sources */ = {isa = PBXBuildFile; fileRef = 93D21B011A9857A1000AD9AF /* CookieStorage_Tests.m */; };
@@ -1013,6 +988,43 @@
 		EE0801681C847921005BAD7D /* CBLByteBuffer.h in Headers */ = {isa = PBXBuildFile; fileRef = EE0801591C847912005BAD7D /* CBLByteBuffer.h */; };
 		EE0801691C847927005BAD7D /* CBLByteBuffer.m in Sources */ = {isa = PBXBuildFile; fileRef = EE08015A1C847912005BAD7D /* CBLByteBuffer.m */; };
 		EE08016A1C847928005BAD7D /* CBLByteBuffer.m in Sources */ = {isa = PBXBuildFile; fileRef = EE08015A1C847912005BAD7D /* CBLByteBuffer.m */; };
+		CB7B2A9079BF56B68E378E0B /* sqlite3_unicodesn_tokenizer.c in Sources */ = {isa = PBXBuildFile; fileRef = 351F4FDDB03BDE161F5D0268 /* sqlite3_unicodesn_tokenizer.c */; };
+		CD7BE3BA8430D3E7701A46C4 /* fts3_unicodesn.c in Sources */ = {isa = PBXBuildFile; fileRef = 7F7CB670256BAA4A0472076E /* fts3_unicodesn.c */; };
+		7CC0807CB9A716AF16EBFA03 /* fts3_unicode2.c in Sources */ = {isa = PBXBuildFile; fileRef = 066E269AC6B88AFB4BEEA0BC /* fts3_unicode2.c */; };
+		B8377660F0DF4A97D2D3AF11 /* libstemmer_utf8.c in Sources */ = {isa = PBXBuildFile; fileRef = 3D3D3E3DC163FDB5B7D364CE /* libstemmer_utf8.c */; };
+		E8120208552FD1D7F10F89E7 /* api_sq3.c in Sources */ = {isa = PBXBuildFile; fileRef = 6BEFD9F57A3FBCE4949D7F52 /* api_sq3.c */; };
+		8575BE4B115552E25F2DE90C /* utilities_sq3.c in Sources */ = {isa = PBXBuildFile; fileRef = F470207BD94B8300865FDDC0 /* utilities_sq3.c */; };
+		1CECE2E9A6CC9A84E7D240A5 /* stem_ISO_8859_1_danish.c in Sources */ = {isa = PBXBuildFile; fileRef = CB3B4960A0A560010BB78F85 /* stem_ISO_8859_1_danish.c */; };
+		10A484934730B0A6754A2E0B /* stem_ISO_8859_1_dutch.c in Sources */ = {isa = PBXBuildFile; fileRef = 5850F631348F0BB7DAD57344 /* stem_ISO_8859_1_dutch.c */; };
+		89DE72926A0A82834BBBF1E8 /* stem_ISO_8859_1_english.c in Sources */ = {isa = PBXBuildFile; fileRef = 20180B0013E1E28A18A43B14 /* stem_ISO_8859_1_english.c */; };
+		9726B36028FF067B1513B58B /* stem_ISO_8859_1_finnish.c in Sources */ = {isa = PBXBuildFile; fileRef = 3458D15459C5AC792B1D5802 /* stem_ISO_8859_1_finnish.c */; };
+		F99AD395DCCD6BBB28238D53 /* stem_ISO_8859_1_french.c in Sources */ = {isa = PBXBuildFile; fileRef = E1358C1A186E5CD5E6A06178 /* stem_ISO_8859_1_french.c */; };
+		E08ECEACF0C44992A3A83945 /* stem_ISO_8859_1_german.c in Sources */ = {isa = PBXBuildFile; fileRef = 8772B542DAA5B52BD382E896 /* stem_ISO_8859_1_german.c */; };
+		31C500683D0768E7375580A0 /* stem_ISO_8859_1_hungarian.c in Sources */ = {isa = PBXBuildFile; fileRef = EEAFC3EFF57F0EAE6F66D2B9 /* stem_ISO_8859_1_hungarian.c */; };
+		DE36C7FBF692F3E1FB93462A /* stem_ISO_8859_1_italian.c in Sources */ = {isa = PBXBuildFile; fileRef = 65A9405437B395756F0D3592 /* stem_ISO_8859_1_italian.c */; };
+		A8CF87089A53CBEB8B102C95 /* stem_ISO_8859_1_norwegian.c in Sources */ = {isa = PBXBuildFile; fileRef = 591BD254282D982D9DABAA3D /* stem_ISO_8859_1_norwegian.c */; };
+		D7470E017BC04B595C609ADC /* stem_ISO_8859_1_porter.c in Sources */ = {isa = PBXBuildFile; fileRef = DF982BE0C0F7D48892F5AA0A /* stem_ISO_8859_1_porter.c */; };
+		8467881106AAC10942F5A052 /* stem_ISO_8859_1_portuguese.c in Sources */ = {isa = PBXBuildFile; fileRef = 4BEB1AEE16D28964C7178ADB /* stem_ISO_8859_1_portuguese.c */; };
+		91264F6FDB31CC2BCB3D6E38 /* stem_ISO_8859_1_spanish.c in Sources */ = {isa = PBXBuildFile; fileRef = 3795BFD3992EB20C9B8CFB16 /* stem_ISO_8859_1_spanish.c */; };
+		0C158E0B557B1C2003BFADC9 /* stem_ISO_8859_1_swedish.c in Sources */ = {isa = PBXBuildFile; fileRef = 324F3B08B276090134A9E9F0 /* stem_ISO_8859_1_swedish.c */; };
+		5A8A258223FAC6D90027CB0C /* stem_ISO_8859_2_romanian.c in Sources */ = {isa = PBXBuildFile; fileRef = 0AD89E5EEDEB3BA71237BB30 /* stem_ISO_8859_2_romanian.c */; };
+		FE39859C2178430E022E387D /* stem_KOI8_R_russian.c in Sources */ = {isa = PBXBuildFile; fileRef = 0FCF445CA280EC8B9E61803F /* stem_KOI8_R_russian.c */; };
+		F0B6FE716649EB4B73BC80B7 /* stem_UTF_8_danish.c in Sources */ = {isa = PBXBuildFile; fileRef = 80E8A73FF905414415C026AC /* stem_UTF_8_danish.c */; };
+		A192FD429DFD3D928D1B7032 /* stem_UTF_8_dutch.c in Sources */ = {isa = PBXBuildFile; fileRef = 70A60DED5EAAF8E5C8A50122 /* stem_UTF_8_dutch.c */; };
+		D5CD80155D26C675AEDC5815 /* stem_UTF_8_english.c in Sources */ = {isa = PBXBuildFile; fileRef = 688F76EFF739F45D8ACE516D /* stem_UTF_8_english.c */; };
+		E62A422E1CE3AFF9ACDD672F /* stem_UTF_8_finnish.c in Sources */ = {isa = PBXBuildFile; fileRef = 0AF02F320AD9796FCE5DBEFC /* stem_UTF_8_finnish.c */; };
+		9638758CA2BDF98DC90DD410 /* stem_UTF_8_french.c in Sources */ = {isa = PBXBuildFile; fileRef = 6752223C99C89AD5C7D21500 /* stem_UTF_8_french.c */; };
+		A4FC14E61145F4D740077173 /* stem_UTF_8_german.c in Sources */ = {isa = PBXBuildFile; fileRef = 780673222301F34E0C25A7D5 /* stem_UTF_8_german.c */; };
+		77634DE2FAB42A88A0FECECD /* stem_UTF_8_hungarian.c in Sources */ = {isa = PBXBuildFile; fileRef = 28576E591C153FE3AC28A2EF /* stem_UTF_8_hungarian.c */; };
+		30B19B6654B9CD92C52E1869 /* stem_UTF_8_italian.c in Sources */ = {isa = PBXBuildFile; fileRef = EF28019BCD9E1A3FEDF64869 /* stem_UTF_8_italian.c */; };
+		A579AAFA7AE05DF7BBE05415 /* stem_UTF_8_norwegian.c in Sources */ = {isa = PBXBuildFile; fileRef = 2FE70ABBDB5BE6F64C45B615 /* stem_UTF_8_norwegian.c */; };
+		ED75A58F72E5847B35A16D8C /* stem_UTF_8_porter.c in Sources */ = {isa = PBXBuildFile; fileRef = 381B57A157DFB10F02EC1607 /* stem_UTF_8_porter.c */; };
+		1F4D769CDA2BBEFC2553F511 /* stem_UTF_8_portuguese.c in Sources */ = {isa = PBXBuildFile; fileRef = 4316D866C886FE9BD9D3FBED /* stem_UTF_8_portuguese.c */; };
+		ADD53827D4A4C256A816E885 /* stem_UTF_8_romanian.c in Sources */ = {isa = PBXBuildFile; fileRef = 0F71BC1D38067D0397339C6A /* stem_UTF_8_romanian.c */; };
+		0B30168CD896D010832B4F68 /* stem_UTF_8_russian.c in Sources */ = {isa = PBXBuildFile; fileRef = 7D351E55D913ED4350369BB0 /* stem_UTF_8_russian.c */; };
+		512CB0967EE9C0F261095025 /* stem_UTF_8_spanish.c in Sources */ = {isa = PBXBuildFile; fileRef = 94381B0C152AF803A87D6030 /* stem_UTF_8_spanish.c */; };
+		5604A2C26E6BE8216FE0BF4E /* stem_UTF_8_swedish.c in Sources */ = {isa = PBXBuildFile; fileRef = 4705179529A3D5E9A2BB465A /* stem_UTF_8_swedish.c */; };
+		A72982AE21E04CBB8BE216BA /* stem_UTF_8_turkish.c in Sources */ = {isa = PBXBuildFile; fileRef = B77AD5DB2BB4C6C163E1B7B5 /* stem_UTF_8_turkish.c */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -1030,13 +1042,6 @@
 			remoteGlobalIDString = 275D3AEA1B0281AC0013B9A9;
 			remoteInfo = "BLIP-Mac";
 		};
-		2701C02A1C49CFE6006D7A99 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 27B7E0FA18F8FE2800044EBA /* CBForest.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 27EF80F91917EEC600A327B9;
-			remoteInfo = "CBForest static";
-		};
 		2701C1631C49D23E006D7A99 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 08FB7793FE84155DC02AAC07 /* Project object */;
@@ -1050,13 +1055,6 @@
 			proxyType = 1;
 			remoteGlobalIDString = 2701C0261C49CFE6006D7A99;
 			remoteInfo = "CBL Mac library";
-		};
-		2701C2511C4DAE82006D7A99 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 27B7E0FA18F8FE2800044EBA /* CBForest.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 27EF80F91917EEC600A327B9;
-			remoteInfo = "CBForest static";
 		};
 		270BDD6E15645127007D52F6 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -1121,13 +1119,6 @@
 			remoteGlobalIDString = DA147C1F14BCAC3B0052DA4D;
 			remoteInfo = "CBL Listener iOS";
 		};
-		273E9F431C50A45B003115A6 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 08FB7793FE84155DC02AAC07 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 27E66AD01A7307590091DA3F;
-			remoteInfo = "CBL ForestDB Storage";
-		};
 		27452BAE1AB1159400327776 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 08FB7793FE84155DC02AAC07 /* Project object */;
@@ -1184,13 +1175,6 @@
 			remoteGlobalIDString = 275315D414ACF0A10065964D;
 			remoteInfo = "CBL Listener Mac";
 		};
-		27571E0718F9060100141BDD /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 27B7E0FA18F8FE2800044EBA /* CBForest.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 27139B3018F8E9750021A9A3;
-			remoteInfo = CBForestTests;
-		};
 		275A290A1649A54500B0D8EE /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 08FB7793FE84155DC02AAC07 /* Project object */;
@@ -1239,20 +1223,6 @@
 			proxyType = 1;
 			remoteGlobalIDString = 270FE0C714C5008C005FF647;
 			remoteInfo = LiteServ;
-		};
-		2773D0231DF7459B00880394 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 27B7E0FA18F8FE2800044EBA /* CBForest.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 72EFA6141D8A392600D17CFE;
-			remoteInfo = "Tokenizer-Interop";
-		};
-		2773D0251DF7459B00880394 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 27B7E0FA18F8FE2800044EBA /* CBForest.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 72EFA6631D8A5FA000D17CFE;
-			remoteInfo = "Tokenizer-Interop Static";
 		};
 		27AD1F8617C29BE80063108F /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -1331,41 +1301,6 @@
 			remoteGlobalIDString = 27731F131495CFEF00815D67;
 			remoteInfo = "TouchDB iOS Empty App";
 		};
-		27B7E10C18F8FE2800044EBA /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 27B7E0FA18F8FE2800044EBA /* CBForest.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 275072C318E4AA4400A80C5A;
-			remoteInfo = forestdb;
-		};
-		27C3CF081C501A5C00BEE4EB /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 27B7E0FA18F8FE2800044EBA /* CBForest.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 27EF807319142C2500A327B9;
-			remoteInfo = Tokenizer;
-		};
-		27E11A571BD0646E00D8DB7D /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 27B7E0FA18F8FE2800044EBA /* CBForest.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 274D03D31BA732B000FF7C35;
-			remoteInfo = CBForestJNI;
-		};
-		27E11A591BD0646E00D8DB7D /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 27B7E0FA18F8FE2800044EBA /* CBForest.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 274D04081BA75E1C00FF7C35;
-			remoteInfo = CppTests;
-		};
-		27E11A5B1BD0646E00D8DB7D /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 27B7E0FA18F8FE2800044EBA /* CBForest.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 720EA3F51BA7EAD9002B8416;
-			remoteInfo = "CBForest-Interop";
-		};
 		27E11F1A14AD251C0006B340 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 08FB7793FE84155DC02AAC07 /* Project object */;
@@ -1387,13 +1322,6 @@
 			remoteGlobalIDString = 27E66A571A7305B10091DA3F;
 			remoteInfo = "CBL SQLite Storage";
 		};
-		27E66B481A73081C0091DA3F /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 08FB7793FE84155DC02AAC07 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 27E66AD01A7307590091DA3F;
-			remoteInfo = "CBL ForestDB Storage";
-		};
 		27E66B4A1A73082E0091DA3F /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 08FB7793FE84155DC02AAC07 /* Project object */;
@@ -1401,33 +1329,12 @@
 			remoteGlobalIDString = 27E66A571A7305B10091DA3F;
 			remoteInfo = "CBL SQLite Storage";
 		};
-		27E66B4C1A73082E0091DA3F /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 08FB7793FE84155DC02AAC07 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 27E66AD01A7307590091DA3F;
-			remoteInfo = "CBL ForestDB Storage";
-		};
 		27F1B0051A84160E0056DA1E /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 08FB7793FE84155DC02AAC07 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 27E66A571A7305B10091DA3F;
 			remoteInfo = "CBL SQLite Storage";
-		};
-		27FA99EF1917FFD000912F96 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 27B7E0FA18F8FE2800044EBA /* CBForest.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 27EF81121917EEC600A327B9;
-			remoteInfo = "CBForest static";
-		};
-		27FA99F11917FFD000912F96 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 27B7E0FA18F8FE2800044EBA /* CBForest.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 27EF807419142C2500A327B9;
-			remoteInfo = Tokenizer;
 		};
 		3C33799D3F283F32E7AFAD20 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -1442,6 +1349,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = DA023B2614BCA94C008184BB;
 			remoteInfo = "Listener iOS Library";
+		};
+		EBF24D0EE0C5C5C8FFF983D2 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 08FB7793FE84155DC02AAC07 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7454E744FEEC76879C1EB006;
+			remoteInfo = Tokenizer;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -1627,14 +1541,6 @@
 		273E9F381C50A0F2003115A6 /* libc++.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = "libc++.tbd"; path = "Platforms/AppleTVOS.platform/Developer/SDKs/AppleTVOS9.1.sdk/usr/lib/libc++.tbd"; sourceTree = DEVELOPER_DIR; };
 		273E9F3A1C50A10E003115A6 /* libsqlite3.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libsqlite3.tbd; path = Platforms/AppleTVOS.platform/Developer/SDKs/AppleTVOS9.1.sdk/usr/lib/libsqlite3.tbd; sourceTree = DEVELOPER_DIR; };
 		273FA2BA1A92683C002B413B /* DatabaseEncryption_Tests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DatabaseEncryption_Tests.m; sourceTree = "<group>"; };
-		2740D84B1A8C240500809EE0 /* Collatable_Test.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = Collatable_Test.mm; path = "../vendor/CBForest/CBForest Tests/Collatable_Test.mm"; sourceTree = "<group>"; };
-		2740D84C1A8C240500809EE0 /* Database_Test.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = Database_Test.mm; path = "../vendor/CBForest/CBForest Tests/Database_Test.mm"; sourceTree = "<group>"; };
-		2740D84D1A8C240500809EE0 /* Index_Test.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = Index_Test.mm; path = "../vendor/CBForest/CBForest Tests/Index_Test.mm"; sourceTree = "<group>"; };
-		2740D84E1A8C240500809EE0 /* MapReduce_Test.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = MapReduce_Test.mm; path = "../vendor/CBForest/CBForest Tests/MapReduce_Test.mm"; sourceTree = "<group>"; };
-		2740D84F1A8C240500809EE0 /* VersionedDocument_Tests.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = VersionedDocument_Tests.mm; path = "../vendor/CBForest/CBForest Tests/VersionedDocument_Tests.mm"; sourceTree = "<group>"; };
-		2740D8501A8C240500809EE0 /* Tokenizer_Test.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = Tokenizer_Test.mm; path = "../vendor/CBForest/CBForest Tests/Tokenizer_Test.mm"; sourceTree = "<group>"; };
-		2740D8511A8C240500809EE0 /* GeoHash_Test.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = GeoHash_Test.mm; path = "../vendor/CBForest/CBForest Tests/GeoHash_Test.mm"; sourceTree = "<group>"; };
-		2740D8521A8C240500809EE0 /* GeoIndex_Test.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = GeoIndex_Test.mm; path = "../vendor/CBForest/CBForest Tests/GeoIndex_Test.mm"; sourceTree = "<group>"; };
 		27452B301AB0E6AA00327776 /* View_Benchmarks.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = View_Benchmarks.m; sourceTree = "<group>"; };
 		27452BAD1AB1156F00327776 /* libCouchbaseLiteFat.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libCouchbaseLiteFat.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		27452BB81AB1180800327776 /* CouchbaseLite.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = CouchbaseLite.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -1659,16 +1565,10 @@
 		274C391B149FAE0000A5E89B /* CBLDatabase+Attachments.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "CBLDatabase+Attachments.m"; sourceTree = "<group>"; };
 		274C6C241A3F838500F9BDF7 /* CBLReduceFuncs.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CBLReduceFuncs.m; sourceTree = "<group>"; };
 		274C6C251A3F838500F9BDF7 /* CBLReduceFuncs.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CBLReduceFuncs.h; sourceTree = "<group>"; };
-		274CBC301C6D52E2006DBE7F /* CBL_ForestDBQueryEnumerator.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CBL_ForestDBQueryEnumerator.h; sourceTree = "<group>"; };
-		274CBC311C6D52E2006DBE7F /* CBL_ForestDBQueryEnumerator.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = CBL_ForestDBQueryEnumerator.mm; sourceTree = "<group>"; };
-		274CBC421C6E8BC4006DBE7F /* CBL_ForestDBDocEnumerator.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CBL_ForestDBDocEnumerator.h; sourceTree = "<group>"; };
-		274CBC431C6E8BC4006DBE7F /* CBL_ForestDBDocEnumerator.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = CBL_ForestDBDocEnumerator.mm; sourceTree = "<group>"; };
 		274CBC511C728417006DBE7F /* CBLQueryRow+Router.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "CBLQueryRow+Router.h"; sourceTree = "<group>"; };
 		274CBC521C728417006DBE7F /* CBLQueryRow+Router.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "CBLQueryRow+Router.m"; sourceTree = "<group>"; };
 		274E163119B90F420066CA5E /* TestData */ = {isa = PBXFileReference; lastKnownFileType = folder; path = TestData; sourceTree = SOURCE_ROOT; };
 		274F9807152E6E0C00247C46 /* CBLStatus.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CBLStatus.h; sourceTree = "<group>"; };
-		27513A161A6728450055DC40 /* CBL_ForestDBStorage.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CBL_ForestDBStorage.h; sourceTree = "<group>"; };
-		27513A171A67287A0055DC40 /* CBL_ForestDBViewStorage.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CBL_ForestDBViewStorage.h; sourceTree = "<group>"; };
 		27513A211A673F320055DC40 /* CBL_SQLiteStorage.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CBL_SQLiteStorage.h; sourceTree = "<group>"; };
 		27513A221A673F320055DC40 /* CBL_SQLiteStorage.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CBL_SQLiteStorage.m; sourceTree = "<group>"; };
 		27513A341A674C9B0055DC40 /* FMDatabase.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = FMDatabase.h; path = src/FMDatabase.h; sourceTree = "<group>"; };
@@ -1849,7 +1749,6 @@
 		27A82D251BBC9C1D005CB742 /* CBLGZip.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CBLGZip.h; sourceTree = "<group>"; };
 		27A82D261BBC9C1D005CB742 /* CBLGZip.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CBLGZip.m; sourceTree = "<group>"; };
 		27A9D67D1A661ED10074FDD2 /* CBL_ViewStorage.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CBL_ViewStorage.h; sourceTree = "<group>"; };
-		27A9D67E1A661ED10074FDD2 /* CBL_ForestDBViewStorage.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = CBL_ForestDBViewStorage.mm; sourceTree = "<group>"; };
 		27AA409A14AA86AD00E2A5FF /* CBLDatabase+Insertion.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "CBLDatabase+Insertion.m"; sourceTree = "<group>"; };
 		27AA40A014AA8A6600E2A5FF /* CBLDatabase+Replication.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "CBLDatabase+Replication.m"; sourceTree = "<group>"; };
 		27ADC077152502EE001ABC1D /* CBLMultipartDocumentReader.h */ = {isa = PBXFileReference; fileEncoding = 4; indentWidth = 4; lastKnownFileType = sourcecode.c.h; path = CBLMultipartDocumentReader.h; sourceTree = "<group>"; tabWidth = 4; usesTabs = 0; wrapsLines = 1; };
@@ -1913,7 +1812,6 @@
 		27B46EB11CB46EA400D56BEE /* DynamicFramework.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = DynamicFramework.xcconfig; sourceTree = "<group>"; };
 		27B46EB21CB470AB00D56BEE /* UnitTests.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = UnitTests.xcconfig; sourceTree = "<group>"; };
 		27B46EB31CB472C400D56BEE /* iOS and tvOS.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "iOS and tvOS.xcconfig"; sourceTree = "<group>"; };
-		27B7E0FA18F8FE2800044EBA /* CBForest.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = CBForest.xcodeproj; path = CBForest/CBForest.xcodeproj; sourceTree = "<group>"; };
 		27B945A71768E63200B2DF2D /* CBLModelArray.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CBLModelArray.h; sourceTree = "<group>"; };
 		27B945A81768E63200B2DF2D /* CBLModelArray.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CBLModelArray.m; sourceTree = "<group>"; };
 		27B945B017692E2000B2DF2D /* CBLModel_Internal.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CBLModel_Internal.h; sourceTree = "<group>"; };
@@ -1987,7 +1885,6 @@
 		27DA435515918C8D00F9E7B5 /* CBLModelFactory.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CBLModelFactory.h; sourceTree = "<group>"; };
 		27DA435615918C8E00F9E7B5 /* CBLModelFactory.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CBLModelFactory.m; sourceTree = "<group>"; };
 		27DADE411A659FCC0075313A /* CBL_Storage.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CBL_Storage.h; sourceTree = "<group>"; };
-		27DADE421A659FCC0075313A /* CBL_ForestDBStorage.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = CBL_ForestDBStorage.mm; sourceTree = "<group>"; };
 		27DB90DC14DB250500FC7118 /* libz.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libz.dylib; path = usr/lib/libz.dylib; sourceTree = SDKROOT; };
 		27DB90DE14DB4B0100FC7118 /* libz.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libz.dylib; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS5.0.sdk/usr/lib/libz.dylib; sourceTree = DEVELOPER_DIR; };
 		27DC37951BE155F400734E82 /* TimeSeries_Tests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TimeSeries_Tests.m; sourceTree = "<group>"; };
@@ -2008,7 +1905,6 @@
 		27E3476D19994F5A00076EAC /* Test_Assertions.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Test_Assertions.m; sourceTree = "<group>"; };
 		27E66A411A6ED3F70091DA3F /* CBL_StorageTypes.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CBL_StorageTypes.h; sourceTree = "<group>"; };
 		27E66ACF1A7305B10091DA3F /* libCBLSQLiteStorage.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libCBLSQLiteStorage.a; sourceTree = BUILT_PRODUCTS_DIR; };
-		27E66B431A7307590091DA3F /* libCBLForestDBStorage.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libCBLForestDBStorage.a; sourceTree = BUILT_PRODUCTS_DIR; };
 		27E66B501A730CA80091DA3F /* libsqlite3.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libsqlite3.dylib; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS8.1.sdk/usr/lib/libsqlite3.dylib; sourceTree = DEVELOPER_DIR; };
 		27E66B551A7310920091DA3F /* CBLRouter+Changes.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "CBLRouter+Changes.m"; sourceTree = "<group>"; };
 		27E721631BB491B7001500DF /* MYBackgroundMonitor.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MYBackgroundMonitor.h; sourceTree = "<group>"; };
@@ -2025,8 +1921,6 @@
 		27ED862F157D0FC600712B33 /* CBLDocument.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CBLDocument.m; sourceTree = "<group>"; };
 		27ED9A961639D8D2000C844A /* LiteServ.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = LiteServ.m; path = ../Listener/LiteServ.m; sourceTree = "<group>"; };
 		27EF111F1B8BAD190039A138 /* CBL_BlobStore+Internal.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "CBL_BlobStore+Internal.h"; sourceTree = "<group>"; };
-		27EF7F991912EB5200A327B9 /* CBLForestBridge.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CBLForestBridge.h; sourceTree = "<group>"; };
-		27EF7F9A1912EB5200A327B9 /* CBLForestBridge.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = CBLForestBridge.mm; sourceTree = "<group>"; };
 		27F0744611CD4B6D00E9A2AB /* CBLDatabase+Internal.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "CBLDatabase+Internal.h"; sourceTree = "<group>"; };
 		27F0744711CD4B6D00E9A2AB /* CBLDatabase+Internal.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "CBLDatabase+Internal.m"; sourceTree = "<group>"; };
 		27F0744911CD4BA000E9A2AB /* libsqlite3.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libsqlite3.dylib; path = usr/lib/libsqlite3.dylib; sourceTree = SDKROOT; };
@@ -2081,9 +1975,6 @@
 		27FAEF0C164C8ADB00A3C0C2 /* icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon.png; sourceTree = "<group>"; };
 		27FAEF0D164C8ADB00A3C0C2 /* icon@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon@2x.png"; sourceTree = "<group>"; };
 		27FAEF0E164C8ADB00A3C0C2 /* icon~ipad.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon~ipad.png"; sourceTree = "<group>"; };
-		27FFFF0B1C973FB5001A70FC /* ForestDB Storage.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "ForestDB Storage.xcconfig"; sourceTree = "<group>"; };
-		27FFFF0C1C973FB5001A70FC /* ForestDB Storage_Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "ForestDB Storage_Debug.xcconfig"; sourceTree = "<group>"; };
-		27FFFF0D1C973FB5001A70FC /* ForestDB Storage_Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "ForestDB Storage_Release.xcconfig"; sourceTree = "<group>"; };
 		27FFFF0E1C973FB5001A70FC /* iOS Empty App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "iOS Empty App.xcconfig"; sourceTree = "<group>"; };
 		27FFFF0F1C973FB5001A70FC /* iOS Empty App_Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "iOS Empty App_Debug.xcconfig"; sourceTree = "<group>"; };
 		27FFFF101C973FB5001A70FC /* iOS Empty App_Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "iOS Empty App_Release.xcconfig"; sourceTree = "<group>"; };
@@ -2173,6 +2064,47 @@
 		DA147C3B14BCAC780052DA4D /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS5.0.sdk/System/Library/Frameworks/Security.framework; sourceTree = DEVELOPER_DIR; };
 		EE0801591C847912005BAD7D /* CBLByteBuffer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CBLByteBuffer.h; sourceTree = "<group>"; };
 		EE08015A1C847912005BAD7D /* CBLByteBuffer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CBLByteBuffer.m; sourceTree = "<group>"; };
+		351F4FDDB03BDE161F5D0268 /* sqlite3_unicodesn_tokenizer.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = sqlite3_unicodesn_tokenizer.c; path = "vendor/sqlite3-unicodesn/sqlite3_unicodesn_tokenizer.c"; sourceTree = SOURCE_ROOT; };
+		7F7CB670256BAA4A0472076E /* fts3_unicodesn.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = fts3_unicodesn.c; path = "vendor/sqlite3-unicodesn/fts3_unicodesn.c"; sourceTree = SOURCE_ROOT; };
+		066E269AC6B88AFB4BEEA0BC /* fts3_unicode2.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = fts3_unicode2.c; path = "vendor/sqlite3-unicodesn/fts3_unicode2.c"; sourceTree = SOURCE_ROOT; };
+		3D3D3E3DC163FDB5B7D364CE /* libstemmer_utf8.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = libstemmer_utf8.c; path = "vendor/sqlite3-unicodesn/libstemmer_c/libstemmer/libstemmer_utf8.c"; sourceTree = SOURCE_ROOT; };
+		6BEFD9F57A3FBCE4949D7F52 /* api_sq3.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = api_sq3.c; path = "vendor/sqlite3-unicodesn/libstemmer_c/runtime/api_sq3.c"; sourceTree = SOURCE_ROOT; };
+		F470207BD94B8300865FDDC0 /* utilities_sq3.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = utilities_sq3.c; path = "vendor/sqlite3-unicodesn/libstemmer_c/runtime/utilities_sq3.c"; sourceTree = SOURCE_ROOT; };
+		CB3B4960A0A560010BB78F85 /* stem_ISO_8859_1_danish.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = stem_ISO_8859_1_danish.c; path = "vendor/sqlite3-unicodesn/libstemmer_c/src_c/stem_ISO_8859_1_danish.c"; sourceTree = SOURCE_ROOT; };
+		5850F631348F0BB7DAD57344 /* stem_ISO_8859_1_dutch.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = stem_ISO_8859_1_dutch.c; path = "vendor/sqlite3-unicodesn/libstemmer_c/src_c/stem_ISO_8859_1_dutch.c"; sourceTree = SOURCE_ROOT; };
+		20180B0013E1E28A18A43B14 /* stem_ISO_8859_1_english.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = stem_ISO_8859_1_english.c; path = "vendor/sqlite3-unicodesn/libstemmer_c/src_c/stem_ISO_8859_1_english.c"; sourceTree = SOURCE_ROOT; };
+		3458D15459C5AC792B1D5802 /* stem_ISO_8859_1_finnish.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = stem_ISO_8859_1_finnish.c; path = "vendor/sqlite3-unicodesn/libstemmer_c/src_c/stem_ISO_8859_1_finnish.c"; sourceTree = SOURCE_ROOT; };
+		E1358C1A186E5CD5E6A06178 /* stem_ISO_8859_1_french.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = stem_ISO_8859_1_french.c; path = "vendor/sqlite3-unicodesn/libstemmer_c/src_c/stem_ISO_8859_1_french.c"; sourceTree = SOURCE_ROOT; };
+		8772B542DAA5B52BD382E896 /* stem_ISO_8859_1_german.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = stem_ISO_8859_1_german.c; path = "vendor/sqlite3-unicodesn/libstemmer_c/src_c/stem_ISO_8859_1_german.c"; sourceTree = SOURCE_ROOT; };
+		EEAFC3EFF57F0EAE6F66D2B9 /* stem_ISO_8859_1_hungarian.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = stem_ISO_8859_1_hungarian.c; path = "vendor/sqlite3-unicodesn/libstemmer_c/src_c/stem_ISO_8859_1_hungarian.c"; sourceTree = SOURCE_ROOT; };
+		65A9405437B395756F0D3592 /* stem_ISO_8859_1_italian.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = stem_ISO_8859_1_italian.c; path = "vendor/sqlite3-unicodesn/libstemmer_c/src_c/stem_ISO_8859_1_italian.c"; sourceTree = SOURCE_ROOT; };
+		591BD254282D982D9DABAA3D /* stem_ISO_8859_1_norwegian.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = stem_ISO_8859_1_norwegian.c; path = "vendor/sqlite3-unicodesn/libstemmer_c/src_c/stem_ISO_8859_1_norwegian.c"; sourceTree = SOURCE_ROOT; };
+		DF982BE0C0F7D48892F5AA0A /* stem_ISO_8859_1_porter.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = stem_ISO_8859_1_porter.c; path = "vendor/sqlite3-unicodesn/libstemmer_c/src_c/stem_ISO_8859_1_porter.c"; sourceTree = SOURCE_ROOT; };
+		4BEB1AEE16D28964C7178ADB /* stem_ISO_8859_1_portuguese.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = stem_ISO_8859_1_portuguese.c; path = "vendor/sqlite3-unicodesn/libstemmer_c/src_c/stem_ISO_8859_1_portuguese.c"; sourceTree = SOURCE_ROOT; };
+		3795BFD3992EB20C9B8CFB16 /* stem_ISO_8859_1_spanish.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = stem_ISO_8859_1_spanish.c; path = "vendor/sqlite3-unicodesn/libstemmer_c/src_c/stem_ISO_8859_1_spanish.c"; sourceTree = SOURCE_ROOT; };
+		324F3B08B276090134A9E9F0 /* stem_ISO_8859_1_swedish.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = stem_ISO_8859_1_swedish.c; path = "vendor/sqlite3-unicodesn/libstemmer_c/src_c/stem_ISO_8859_1_swedish.c"; sourceTree = SOURCE_ROOT; };
+		0AD89E5EEDEB3BA71237BB30 /* stem_ISO_8859_2_romanian.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = stem_ISO_8859_2_romanian.c; path = "vendor/sqlite3-unicodesn/libstemmer_c/src_c/stem_ISO_8859_2_romanian.c"; sourceTree = SOURCE_ROOT; };
+		0FCF445CA280EC8B9E61803F /* stem_KOI8_R_russian.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = stem_KOI8_R_russian.c; path = "vendor/sqlite3-unicodesn/libstemmer_c/src_c/stem_KOI8_R_russian.c"; sourceTree = SOURCE_ROOT; };
+		80E8A73FF905414415C026AC /* stem_UTF_8_danish.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = stem_UTF_8_danish.c; path = "vendor/sqlite3-unicodesn/libstemmer_c/src_c/stem_UTF_8_danish.c"; sourceTree = SOURCE_ROOT; };
+		70A60DED5EAAF8E5C8A50122 /* stem_UTF_8_dutch.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = stem_UTF_8_dutch.c; path = "vendor/sqlite3-unicodesn/libstemmer_c/src_c/stem_UTF_8_dutch.c"; sourceTree = SOURCE_ROOT; };
+		688F76EFF739F45D8ACE516D /* stem_UTF_8_english.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = stem_UTF_8_english.c; path = "vendor/sqlite3-unicodesn/libstemmer_c/src_c/stem_UTF_8_english.c"; sourceTree = SOURCE_ROOT; };
+		0AF02F320AD9796FCE5DBEFC /* stem_UTF_8_finnish.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = stem_UTF_8_finnish.c; path = "vendor/sqlite3-unicodesn/libstemmer_c/src_c/stem_UTF_8_finnish.c"; sourceTree = SOURCE_ROOT; };
+		6752223C99C89AD5C7D21500 /* stem_UTF_8_french.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = stem_UTF_8_french.c; path = "vendor/sqlite3-unicodesn/libstemmer_c/src_c/stem_UTF_8_french.c"; sourceTree = SOURCE_ROOT; };
+		780673222301F34E0C25A7D5 /* stem_UTF_8_german.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = stem_UTF_8_german.c; path = "vendor/sqlite3-unicodesn/libstemmer_c/src_c/stem_UTF_8_german.c"; sourceTree = SOURCE_ROOT; };
+		28576E591C153FE3AC28A2EF /* stem_UTF_8_hungarian.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = stem_UTF_8_hungarian.c; path = "vendor/sqlite3-unicodesn/libstemmer_c/src_c/stem_UTF_8_hungarian.c"; sourceTree = SOURCE_ROOT; };
+		EF28019BCD9E1A3FEDF64869 /* stem_UTF_8_italian.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = stem_UTF_8_italian.c; path = "vendor/sqlite3-unicodesn/libstemmer_c/src_c/stem_UTF_8_italian.c"; sourceTree = SOURCE_ROOT; };
+		2FE70ABBDB5BE6F64C45B615 /* stem_UTF_8_norwegian.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = stem_UTF_8_norwegian.c; path = "vendor/sqlite3-unicodesn/libstemmer_c/src_c/stem_UTF_8_norwegian.c"; sourceTree = SOURCE_ROOT; };
+		381B57A157DFB10F02EC1607 /* stem_UTF_8_porter.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = stem_UTF_8_porter.c; path = "vendor/sqlite3-unicodesn/libstemmer_c/src_c/stem_UTF_8_porter.c"; sourceTree = SOURCE_ROOT; };
+		4316D866C886FE9BD9D3FBED /* stem_UTF_8_portuguese.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = stem_UTF_8_portuguese.c; path = "vendor/sqlite3-unicodesn/libstemmer_c/src_c/stem_UTF_8_portuguese.c"; sourceTree = SOURCE_ROOT; };
+		0F71BC1D38067D0397339C6A /* stem_UTF_8_romanian.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = stem_UTF_8_romanian.c; path = "vendor/sqlite3-unicodesn/libstemmer_c/src_c/stem_UTF_8_romanian.c"; sourceTree = SOURCE_ROOT; };
+		7D351E55D913ED4350369BB0 /* stem_UTF_8_russian.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = stem_UTF_8_russian.c; path = "vendor/sqlite3-unicodesn/libstemmer_c/src_c/stem_UTF_8_russian.c"; sourceTree = SOURCE_ROOT; };
+		94381B0C152AF803A87D6030 /* stem_UTF_8_spanish.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = stem_UTF_8_spanish.c; path = "vendor/sqlite3-unicodesn/libstemmer_c/src_c/stem_UTF_8_spanish.c"; sourceTree = SOURCE_ROOT; };
+		4705179529A3D5E9A2BB465A /* stem_UTF_8_swedish.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = stem_UTF_8_swedish.c; path = "vendor/sqlite3-unicodesn/libstemmer_c/src_c/stem_UTF_8_swedish.c"; sourceTree = SOURCE_ROOT; };
+		B77AD5DB2BB4C6C163E1B7B5 /* stem_UTF_8_turkish.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = stem_UTF_8_turkish.c; path = "vendor/sqlite3-unicodesn/libstemmer_c/src_c/stem_UTF_8_turkish.c"; sourceTree = SOURCE_ROOT; };
+		5363A8EA7CAC45B3124FD179 /* Tokenizer.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Tokenizer.xcconfig; sourceTree = "<group>"; };
+		4614D13A631B6CA1D6AD8ABE /* Tokenizer_Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Tokenizer_Debug.xcconfig; sourceTree = "<group>"; };
+		98B3BC789B54D015A13C3596 /* Tokenizer_Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Tokenizer_Release.xcconfig; sourceTree = "<group>"; };
+		C1DFCC255412B541A14B2EAC /* libTokenizer.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libTokenizer.a; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -2180,7 +2112,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				93AAD4F61D46EE470037B4F4 /* libCBLForestDBStorage.a in Frameworks */,
 				930FE5791C585B77008107A0 /* libCBLJSViewCompiler.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -2190,7 +2121,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				2701C0AC1C49CFE6006D7A99 /* libBLIP-Mac.a in Frameworks */,
-				2701C0AF1C49CFE6006D7A99 /* libCBForest.a in Frameworks */,
+				2701C0AF1C49CFE6006D7A99 /* libTokenizer.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2253,7 +2184,6 @@
 				93829EDA1C6097650042189B /* SystemConfiguration.framework in Frameworks */,
 				273E9F351C50A03C003115A6 /* libCouchbaseLite.a in Frameworks */,
 				273E9F3C1C50A1A1003115A6 /* libCouchbaseLiteListener.a in Frameworks */,
-				273E9F341C50A03C003115A6 /* libCBLForestDBStorage.a in Frameworks */,
 				273E9F391C50A0F2003115A6 /* libc++.tbd in Frameworks */,
 				273E9F3B1C50A10E003115A6 /* libsqlite3.tbd in Frameworks */,
 				273E9F371C50A0A5003115A6 /* libz.tbd in Frameworks */,
@@ -2264,7 +2194,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				93AAD5041D46EE4E0037B4F4 /* libCBLForestDBStorage.a in Frameworks */,
 				93829ECD1C6097510042189B /* libCBLJSViewCompiler.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -2356,7 +2285,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				27CCBBFC1D073FCF00BFA5F5 /* WebKit.framework in Frameworks */,
-				27E66B521A730DBF0091DA3F /* libCBLForestDBStorage.a in Frameworks */,
 				27E66B511A730CA80091DA3F /* libsqlite3.dylib in Frameworks */,
 				27E940691954BD4C00A9732E /* libc++.dylib in Frameworks */,
 				AA1776BC1857AE4D00CB01A3 /* CoreData.framework in Frameworks */,
@@ -2391,14 +2319,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		27E66B3C1A7307590091DA3F /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				2701C24B1C4DAD9B006D7A99 /* libCBForest.a in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		930FE55B1C58562B008107A0 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -2422,6 +2342,13 @@
 				DA147C3C14BCAC780052DA4D /* MobileCoreServices.framework in Frameworks */,
 				DA147C3D14BCAC780052DA4D /* Security.framework in Frameworks */,
 				DA147C2514BCAC3B0052DA4D /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		43933FA44F695BC6872A6AD0 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2480,7 +2407,6 @@
 				2700358B1A44E9270015B9F4 /* CBL iOS Unit Tests.xctest */,
 				272AA83F1A48D835004B8D55 /* CBL Mac Unit Tests.xctest */,
 				27E66ACF1A7305B10091DA3F /* libCBLSQLiteStorage.a */,
-				27E66B431A7307590091DA3F /* libCBLForestDBStorage.a */,
 				27452BAD1AB1156F00327776 /* libCouchbaseLiteFat.a */,
 				27452BB81AB1180800327776 /* CouchbaseLite.framework */,
 				2701C14E1C49CFE6006D7A99 /* libCouchbaseLite.a */,
@@ -2488,6 +2414,7 @@
 				273E9EED1C509F38003115A6 /* CBL tvOS Test App.app */,
 				273E9F021C509F39003115A6 /* CBL tvOS Unit Tests.xctest */,
 				930FE55E1C58562B008107A0 /* libCBLJSViewCompiler.a */,
+				C1DFCC255412B541A14B2EAC /* libTokenizer.a */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -2526,7 +2453,6 @@
 				2786CE611B83A4830061998D /* CBLKVOProxy.m */,
 				27B085D11B34BDD200D3D9D8 /* SwiftModel_Test.swift */,
 				2700358E1A44E9270015B9F4 /* Info-UnitTests.plist */,
-				27067A961AAF61380093AF4B /* CBForest tests */,
 				27C706CA1488679500F0F099 /* Test-Mac */,
 				27B0B8111492C16300A817AD /* Test-iOS */,
 				273E9EEE1C509F38003115A6 /* Test-tvOS */,
@@ -2536,21 +2462,6 @@
 			);
 			name = "Unit Tests";
 			path = "Unit-Tests";
-			sourceTree = "<group>";
-		};
-		27067A961AAF61380093AF4B /* CBForest tests */ = {
-			isa = PBXGroup;
-			children = (
-				2740D84B1A8C240500809EE0 /* Collatable_Test.mm */,
-				2740D84C1A8C240500809EE0 /* Database_Test.mm */,
-				2740D84D1A8C240500809EE0 /* Index_Test.mm */,
-				2740D84E1A8C240500809EE0 /* MapReduce_Test.mm */,
-				2740D84F1A8C240500809EE0 /* VersionedDocument_Tests.mm */,
-				2740D8501A8C240500809EE0 /* Tokenizer_Test.mm */,
-				2740D8511A8C240500809EE0 /* GeoHash_Test.mm */,
-				2740D8521A8C240500809EE0 /* GeoIndex_Test.mm */,
-			);
-			name = "CBForest tests";
 			sourceTree = "<group>";
 		};
 		270DC1A415ADE195002A2AF4 /* Database */ = {
@@ -2717,16 +2628,6 @@
 				27DADE411A659FCC0075313A /* CBL_Storage.h */,
 				27A9D67D1A661ED10074FDD2 /* CBL_ViewStorage.h */,
 				27E66A411A6ED3F70091DA3F /* CBL_StorageTypes.h */,
-				27513A161A6728450055DC40 /* CBL_ForestDBStorage.h */,
-				27DADE421A659FCC0075313A /* CBL_ForestDBStorage.mm */,
-				27513A171A67287A0055DC40 /* CBL_ForestDBViewStorage.h */,
-				27A9D67E1A661ED10074FDD2 /* CBL_ForestDBViewStorage.mm */,
-				274CBC301C6D52E2006DBE7F /* CBL_ForestDBQueryEnumerator.h */,
-				274CBC311C6D52E2006DBE7F /* CBL_ForestDBQueryEnumerator.mm */,
-				274CBC421C6E8BC4006DBE7F /* CBL_ForestDBDocEnumerator.h */,
-				274CBC431C6E8BC4006DBE7F /* CBL_ForestDBDocEnumerator.mm */,
-				27EF7F991912EB5200A327B9 /* CBLForestBridge.h */,
-				27EF7F9A1912EB5200A327B9 /* CBLForestBridge.mm */,
 				27513A211A673F320055DC40 /* CBL_SQLiteStorage.h */,
 				27513A221A673F320055DC40 /* CBL_SQLiteStorage.m */,
 				27513A5E1A697CC80055DC40 /* CBL_SQLiteViewStorage.h */,
@@ -2754,13 +2655,13 @@
 			isa = PBXGroup;
 			children = (
 				27B0866D1B38804100D3D9D8 /* BLIP.xcodeproj */,
-				27B7E0FA18F8FE2800044EBA /* CBForest.xcodeproj */,
 				27513A281A674C9B0055DC40 /* fmdb */,
 				277B5C5E1821A8370088881E /* yajl */,
 				27F0749A11CD5B1200E9A2AB /* MYUtilities */,
 				2753154E14ACEF5C0065964D /* CocoaHTTPServer */,
 				27F12842156ABE23008465C2 /* oauthconsumer */,
 				272401AD1860CB260080E082 /* WebSockets-Cocoa */,
+				3468108BC3826C7C7E4043A3 /* sqlite3-unicodesn */,
 			);
 			path = vendor;
 			sourceTree = "<group>";
@@ -3182,22 +3083,6 @@
 			name = "Supporting Files";
 			sourceTree = "<group>";
 		};
-		27B7E0FB18F8FE2800044EBA /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				27FA99F01917FFD000912F96 /* libCBForest.a */,
-				27571E0818F9060100141BDD /* CBForest Tests.xctest */,
-				27E11A5A1BD0646E00D8DB7D /* CppTests */,
-				27E11A581BD0646E00D8DB7D /* libCBForestJNI.dylib */,
-				27E11A5C1BD0646E00D8DB7D /* libCBForest-Interop.dylib */,
-				27FA99F21917FFD000912F96 /* libTokenizer.a */,
-				27B7E10D18F8FE2800044EBA /* libforestdb.a */,
-				2773D0241DF7459B00880394 /* libTokenizer-Interop.dylib */,
-				2773D0261DF7459B00880394 /* libTokenizer.a */,
-			);
-			name = Products;
-			sourceTree = "<group>";
-		};
 		27C70696148864BA00F0F099 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
@@ -3473,9 +3358,6 @@
 				27FFFF421C973FB5001A70FC /* CBLJSViewCompiler_Debug.xcconfig */,
 				27FFFF431C973FB5001A70FC /* CBLJSViewCompiler_Release.xcconfig */,
 				27FFFF411C973FB5001A70FC /* CBLJSViewCompiler.xcconfig */,
-				27FFFF0C1C973FB5001A70FC /* ForestDB Storage_Debug.xcconfig */,
-				27FFFF0D1C973FB5001A70FC /* ForestDB Storage_Release.xcconfig */,
-				27FFFF0B1C973FB5001A70FC /* ForestDB Storage.xcconfig */,
 				27FFFF0F1C973FB5001A70FC /* iOS Empty App_Debug.xcconfig */,
 				27FFFF101C973FB5001A70FC /* iOS Empty App_Release.xcconfig */,
 				27FFFF0E1C973FB5001A70FC /* iOS Empty App.xcconfig */,
@@ -3536,6 +3418,9 @@
 				27FFFF3F1C973FB5001A70FC /* tvOS Unit Tests_Debug.xcconfig */,
 				27FFFF401C973FB5001A70FC /* tvOS Unit Tests_Release.xcconfig */,
 				27FFFF3E1C973FB5001A70FC /* tvOS Unit Tests.xcconfig */,
+				5363A8EA7CAC45B3124FD179 /* Tokenizer.xcconfig */,
+				4614D13A631B6CA1D6AD8ABE /* Tokenizer_Debug.xcconfig */,
+				98B3BC789B54D015A13C3596 /* Tokenizer_Release.xcconfig */,
 			);
 			path = xcconfigs;
 			sourceTree = "<group>";
@@ -3560,6 +3445,50 @@
 				277B5DCC1821AE990088881E /* CBLJSONReader.h */,
 			);
 			name = "Recovered References";
+			sourceTree = "<group>";
+		};
+		3468108BC3826C7C7E4043A3 /* sqlite3-unicodesn */ = {
+			isa = PBXGroup;
+			children = (
+				351F4FDDB03BDE161F5D0268 /* sqlite3_unicodesn_tokenizer.c */,
+				7F7CB670256BAA4A0472076E /* fts3_unicodesn.c */,
+				066E269AC6B88AFB4BEEA0BC /* fts3_unicode2.c */,
+				3D3D3E3DC163FDB5B7D364CE /* libstemmer_utf8.c */,
+				6BEFD9F57A3FBCE4949D7F52 /* api_sq3.c */,
+				F470207BD94B8300865FDDC0 /* utilities_sq3.c */,
+				CB3B4960A0A560010BB78F85 /* stem_ISO_8859_1_danish.c */,
+				5850F631348F0BB7DAD57344 /* stem_ISO_8859_1_dutch.c */,
+				20180B0013E1E28A18A43B14 /* stem_ISO_8859_1_english.c */,
+				3458D15459C5AC792B1D5802 /* stem_ISO_8859_1_finnish.c */,
+				E1358C1A186E5CD5E6A06178 /* stem_ISO_8859_1_french.c */,
+				8772B542DAA5B52BD382E896 /* stem_ISO_8859_1_german.c */,
+				EEAFC3EFF57F0EAE6F66D2B9 /* stem_ISO_8859_1_hungarian.c */,
+				65A9405437B395756F0D3592 /* stem_ISO_8859_1_italian.c */,
+				591BD254282D982D9DABAA3D /* stem_ISO_8859_1_norwegian.c */,
+				DF982BE0C0F7D48892F5AA0A /* stem_ISO_8859_1_porter.c */,
+				4BEB1AEE16D28964C7178ADB /* stem_ISO_8859_1_portuguese.c */,
+				3795BFD3992EB20C9B8CFB16 /* stem_ISO_8859_1_spanish.c */,
+				324F3B08B276090134A9E9F0 /* stem_ISO_8859_1_swedish.c */,
+				0AD89E5EEDEB3BA71237BB30 /* stem_ISO_8859_2_romanian.c */,
+				0FCF445CA280EC8B9E61803F /* stem_KOI8_R_russian.c */,
+				80E8A73FF905414415C026AC /* stem_UTF_8_danish.c */,
+				70A60DED5EAAF8E5C8A50122 /* stem_UTF_8_dutch.c */,
+				688F76EFF739F45D8ACE516D /* stem_UTF_8_english.c */,
+				0AF02F320AD9796FCE5DBEFC /* stem_UTF_8_finnish.c */,
+				6752223C99C89AD5C7D21500 /* stem_UTF_8_french.c */,
+				780673222301F34E0C25A7D5 /* stem_UTF_8_german.c */,
+				28576E591C153FE3AC28A2EF /* stem_UTF_8_hungarian.c */,
+				EF28019BCD9E1A3FEDF64869 /* stem_UTF_8_italian.c */,
+				2FE70ABBDB5BE6F64C45B615 /* stem_UTF_8_norwegian.c */,
+				381B57A157DFB10F02EC1607 /* stem_UTF_8_porter.c */,
+				4316D866C886FE9BD9D3FBED /* stem_UTF_8_portuguese.c */,
+				0F71BC1D38067D0397339C6A /* stem_UTF_8_romanian.c */,
+				7D351E55D913ED4350369BB0 /* stem_UTF_8_russian.c */,
+				94381B0C152AF803A87D6030 /* stem_UTF_8_spanish.c */,
+				4705179529A3D5E9A2BB465A /* stem_UTF_8_swedish.c */,
+				B77AD5DB2BB4C6C163E1B7B5 /* stem_UTF_8_turkish.c */,
+			);
+			name = "sqlite3-unicodesn";
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -3652,7 +3581,6 @@
 				2701C1C61C4D5BDD006D7A99 /* HTTPAsyncFileResponse.h in Headers */,
 				2701C1C71C4D5BDD006D7A99 /* MYAction.h in Headers */,
 				2701C1C81C4D5BDD006D7A99 /* HTTPDataResponse.h in Headers */,
-				2701C1C91C4D5BDD006D7A99 /* CBLForestBridge.h in Headers */,
 				2701C1CA1C4D5BDD006D7A99 /* HTTPDynamicFileResponse.h in Headers */,
 				2701C1CB1C4D5BDD006D7A99 /* HTTPFileResponse.h in Headers */,
 				2701C1CC1C4D5BDD006D7A99 /* HTTPRedirectResponse.h in Headers */,
@@ -3810,7 +3738,6 @@
 				2753158E14ACEFC90065964D /* HTTPAsyncFileResponse.h in Headers */,
 				27EA1F481B90CEC200B37251 /* MYAction.h in Headers */,
 				2753159214ACEFC90065964D /* HTTPDataResponse.h in Headers */,
-				27EF7F9B1912EB5200A327B9 /* CBLForestBridge.h in Headers */,
 				2753159614ACEFC90065964D /* HTTPDynamicFileResponse.h in Headers */,
 				2753159A14ACEFC90065964D /* HTTPFileResponse.h in Headers */,
 				2753159E14ACEFC90065964D /* HTTPRedirectResponse.h in Headers */,
@@ -4137,7 +4064,6 @@
 			dependencies = (
 				273E9F401C50A450003115A6 /* PBXTargetDependency */,
 				273E9F421C50A452003115A6 /* PBXTargetDependency */,
-				273E9F441C50A45B003115A6 /* PBXTargetDependency */,
 			);
 			name = "CBL tvOS Test App";
 			productName = "CBL tvOS Test App";
@@ -4292,7 +4218,6 @@
 			dependencies = (
 				27452BB21AB1167300327776 /* PBXTargetDependency */,
 				27E66B4B1A73082E0091DA3F /* PBXTargetDependency */,
-				27E66B4D1A73082E0091DA3F /* PBXTargetDependency */,
 			);
 			name = "CBL iOS";
 			productName = iTouchDB;
@@ -4312,7 +4237,6 @@
 			);
 			dependencies = (
 				27E66B471A73081C0091DA3F /* PBXTargetDependency */,
-				27E66B491A73081C0091DA3F /* PBXTargetDependency */,
 				27AD1F8717C29BE80063108F /* PBXTargetDependency */,
 				270BDD7315645147007D52F6 /* PBXTargetDependency */,
 			);
@@ -4357,25 +4281,6 @@
 			name = "CBL SQLite Storage";
 			productName = TouchDBiOS;
 			productReference = 27E66ACF1A7305B10091DA3F /* libCBLSQLiteStorage.a */;
-			productType = "com.apple.product-type.library.static";
-		};
-		27E66AD01A7307590091DA3F /* CBL ForestDB Storage */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 27E66B401A7307590091DA3F /* Build configuration list for PBXNativeTarget "CBL ForestDB Storage" */;
-			buildPhases = (
-				27E66AD31A7307590091DA3F /* Sources */,
-				27E66B3C1A7307590091DA3F /* Frameworks */,
-				27E66B3F1A7307590091DA3F /* Build Fat Library */,
-				93DEE2CE1D1E30E2008FF7B6 /* Install Fat Library */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				2701C2521C4DAE82006D7A99 /* PBXTargetDependency */,
-			);
-			name = "CBL ForestDB Storage";
-			productName = TouchDBiOS;
-			productReference = 27E66B431A7307590091DA3F /* libCBLForestDBStorage.a */;
 			productType = "com.apple.product-type.library.static";
 		};
 		930FE55D1C58562B008107A0 /* CBLJSViewCompiler */ = {
@@ -4432,6 +4337,22 @@
 			productName = iTouchDB;
 			productReference = DA147C3614BCAC3B0052DA4D /* CouchbaseLiteListener.framework */;
 			productType = "com.apple.product-type.bundle";
+		};
+		7454E744FEEC76879C1EB006 /* Tokenizer */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4A7FE939C644592C55B28679 /* Build configuration list for PBXNativeTarget "Tokenizer" */;
+			buildPhases = (
+				34D026BE8E7090B33E0F16CB /* Sources */,
+				43933FA44F695BC6872A6AD0 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Tokenizer;
+			productName = Tokenizer;
+			productReference = C1DFCC255412B541A14B2EAC /* libTokenizer.a */;
+			productType = "com.apple.product-type.library.static";
 		};
 /* End PBXNativeTarget section */
 
@@ -4500,10 +4421,6 @@
 					ProductGroup = 27B0866E1B38804100D3D9D8 /* Products */;
 					ProjectRef = 27B0866D1B38804100D3D9D8 /* BLIP.xcodeproj */;
 				},
-				{
-					ProductGroup = 27B7E0FB18F8FE2800044EBA /* Products */;
-					ProjectRef = 27B7E0FA18F8FE2800044EBA /* CBForest.xcodeproj */;
-				},
 			);
 			projectRoot = "";
 			targets = (
@@ -4529,34 +4446,13 @@
 				272AA83E1A48D835004B8D55 /* CBL Mac Unit Tests */,
 				273E9F011C509F39003115A6 /* CBL tvOS Unit Tests */,
 				27E66A571A7305B10091DA3F /* CBL SQLite Storage */,
-				27E66AD01A7307590091DA3F /* CBL ForestDB Storage */,
 				930FE55D1C58562B008107A0 /* CBLJSViewCompiler */,
+				7454E744FEEC76879C1EB006 /* Tokenizer */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXReferenceProxy section */
-		27571E0818F9060100141BDD /* CBForest Tests.xctest */ = {
-			isa = PBXReferenceProxy;
-			fileType = wrapper.cfbundle;
-			path = "CBForest Tests.xctest";
-			remoteRef = 27571E0718F9060100141BDD /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		2773D0241DF7459B00880394 /* libTokenizer-Interop.dylib */ = {
-			isa = PBXReferenceProxy;
-			fileType = archive.ar;
-			path = libTokenizer.dylib;
-			remoteRef = 2773D0231DF7459B00880394 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		2773D0261DF7459B00880394 /* libTokenizer.a */ = {
-			isa = PBXReferenceProxy;
-			fileType = archive.ar;
-			path = libTokenizer.a;
-			remoteRef = 2773D0251DF7459B00880394 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
 		27B086791B38804100D3D9D8 /* libBLIP-iOS.a */ = {
 			isa = PBXReferenceProxy;
 			fileType = archive.ar;
@@ -4597,48 +4493,6 @@
 			fileType = archive.ar;
 			path = "libMYUtilities-Mac.a";
 			remoteRef = 27B086821B38804100D3D9D8 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		27B7E10D18F8FE2800044EBA /* libforestdb.a */ = {
-			isa = PBXReferenceProxy;
-			fileType = archive.ar;
-			path = libforestdb.a;
-			remoteRef = 27B7E10C18F8FE2800044EBA /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		27E11A581BD0646E00D8DB7D /* libCBForestJNI.dylib */ = {
-			isa = PBXReferenceProxy;
-			fileType = "compiled.mach-o.dylib";
-			path = libCBForestJNI.dylib;
-			remoteRef = 27E11A571BD0646E00D8DB7D /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		27E11A5A1BD0646E00D8DB7D /* CppTests */ = {
-			isa = PBXReferenceProxy;
-			fileType = "compiled.mach-o.executable";
-			path = CppTests;
-			remoteRef = 27E11A591BD0646E00D8DB7D /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		27E11A5C1BD0646E00D8DB7D /* libCBForest-Interop.dylib */ = {
-			isa = PBXReferenceProxy;
-			fileType = "compiled.mach-o.dylib";
-			path = "libCBForest-Interop.dylib";
-			remoteRef = 27E11A5B1BD0646E00D8DB7D /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		27FA99F01917FFD000912F96 /* libCBForest.a */ = {
-			isa = PBXReferenceProxy;
-			fileType = archive.ar;
-			path = libCBForest.a;
-			remoteRef = 27FA99EF1917FFD000912F96 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		27FA99F21917FFD000912F96 /* libTokenizer.a */ = {
-			isa = PBXReferenceProxy;
-			fileType = archive.ar;
-			path = libTokenizer.a;
-			remoteRef = 27FA99F11917FFD000912F96 /* PBXContainerItemProxy */;
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
 /* End PBXReferenceProxy section */
@@ -4849,22 +4703,6 @@
 			shellScript = "source \"$SCRIPT_INPUT_FILE_0\"";
 			showEnvVarsInLog = 0;
 		};
-		27E66B3F1A7307590091DA3F /* Build Fat Library */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"$(SRCROOT)/BuildScripts/BuildFatLibrary.sh",
-			);
-			name = "Build Fat Library";
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "source \"$SCRIPT_INPUT_FILE_0\"";
-			showEnvVarsInLog = 0;
-		};
 		930FE5781C5857BF008107A0 /* Make a Fat Binary */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -4881,22 +4719,6 @@
 			shellScript = "source \"$SCRIPT_INPUT_FILE_0\"";
 		};
 		93DEE2C01D1E2EC6008FF7B6 /* Install Fat Library */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 8;
-			files = (
-			);
-			inputPaths = (
-				"$(SRCROOT)/BuildScripts/InstallFatLibrary.sh",
-			);
-			name = "Install Fat Library";
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 1;
-			shellPath = /bin/sh;
-			shellScript = "source \"$SCRIPT_INPUT_FILE_0\"";
-			showEnvVarsInLog = 0;
-		};
-		93DEE2CE1D1E30E2008FF7B6 /* Install Fat Library */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 8;
 			files = (
@@ -4975,19 +4797,11 @@
 				272AA81C1A48A301004B8D55 /* QueryBuilder_Tests.m in Sources */,
 				2786CE6F1B83A48F0061998D /* CBLKVOProxy.m in Sources */,
 				272AA8591A48ECD4004B8D55 /* DatabaseInternal_Tests.m in Sources */,
-				2740D8531A8C240500809EE0 /* Collatable_Test.mm in Sources */,
-				2740D8541A8C240500809EE0 /* Database_Test.mm in Sources */,
-				2740D8551A8C240500809EE0 /* Index_Test.mm in Sources */,
 				27B0AC321B4D966A00DFE818 /* Listener_Tests.m in Sources */,
 				273FA2BB1A92683C002B413B /* DatabaseEncryption_Tests.m in Sources */,
-				2740D8561A8C240500809EE0 /* MapReduce_Test.mm in Sources */,
-				2740D8571A8C240500809EE0 /* VersionedDocument_Tests.mm in Sources */,
 				27EA1F5A1B91183100B37251 /* MYAction_Test.m in Sources */,
 				271297481A8D7DA400F6C5CE /* DatabaseAttachment_Tests.m in Sources */,
-				2740D8581A8C240500809EE0 /* Tokenizer_Test.mm in Sources */,
 				27DC37961BE155F400734E82 /* TimeSeries_Tests.m in Sources */,
-				2740D8591A8C240500809EE0 /* GeoHash_Test.mm in Sources */,
-				2740D85A1A8C240500809EE0 /* GeoIndex_Test.mm in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -4995,7 +4809,6 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				2701C02C1C49CFE6006D7A99 /* CBLForestBridge.mm in Sources */,
 				2701C02D1C49CFE6006D7A99 /* CBLDatabase+Internal.m in Sources */,
 				2701C02E1C49CFE6006D7A99 /* CBL_Body.m in Sources */,
 				2701C02F1C49CFE6006D7A99 /* CBLCookieStorage.m in Sources */,
@@ -5022,7 +4835,6 @@
 				2701C0421C49CFE6006D7A99 /* CBLDatabase+Attachments.m in Sources */,
 				2701C0431C49CFE6006D7A99 /* CBLDatabase+Insertion.m in Sources */,
 				2701C0441C49CFE6006D7A99 /* CBLSymmetricKey.m in Sources */,
-				274CBC321C6D52E2006DBE7F /* CBL_ForestDBQueryEnumerator.mm in Sources */,
 				2701C0451C49CFE6006D7A99 /* CBLDatabase+Replication.m in Sources */,
 				2701C0461C49CFE6006D7A99 /* CBLMisc.m in Sources */,
 				2701C0471C49CFE6006D7A99 /* CBLMultipartReader.m in Sources */,
@@ -5060,7 +4872,6 @@
 				2701C0651C49CFE6006D7A99 /* CBLView.m in Sources */,
 				2701C0661C49CFE6006D7A99 /* CBLBulkDownloader.m in Sources */,
 				2701C0671C49CFE6006D7A99 /* CBL_SQLiteStorage.m in Sources */,
-				274CBC441C6E8BC4006DBE7F /* CBL_ForestDBDocEnumerator.mm in Sources */,
 				2701C0681C49CFE6006D7A99 /* CBLQueryRow.m in Sources */,
 				2701C0691C49CFE6006D7A99 /* CBLModel.m in Sources */,
 				2701C06A1C49CFE6006D7A99 /* CBLModelFactory.m in Sources */,
@@ -5076,7 +4887,6 @@
 				2701C0741C49CFE6006D7A99 /* CBLDatabaseChange.m in Sources */,
 				2701C0751C49CFE6006D7A99 /* CBL_Shared.m in Sources */,
 				2701C0771C49CFE6006D7A99 /* CBL_ReplicatorSettings.m in Sources */,
-				2701C0781C49CFE6006D7A99 /* CBL_ForestDBViewStorage.mm in Sources */,
 				272AFF461C90E9CD00D0DBA6 /* Differ.cc in Sources */,
 				2701C0791C49CFE6006D7A99 /* MYRegexUtils.m in Sources */,
 				2701FD301C642669004D89FA /* CBLRemoteSession.m in Sources */,
@@ -5101,7 +4911,6 @@
 				2701C08D1C49CFE6006D7A99 /* NSString+URLEncoding.m in Sources */,
 				2701C08E1C49CFE6006D7A99 /* NSURL+Base.m in Sources */,
 				2701C08F1C49CFE6006D7A99 /* CBLGeometry.m in Sources */,
-				2701C0911C49CFE6006D7A99 /* CBL_ForestDBStorage.mm in Sources */,
 				2701C0921C49CFE6006D7A99 /* yajl_buf.c in Sources */,
 				2701C0931C49CFE6006D7A99 /* CBLTokenAuthorizer.m in Sources */,
 				2701C0941C49CFE6006D7A99 /* MYAction.m in Sources */,
@@ -5490,18 +5299,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		27E66AD31A7307590091DA3F /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				2717F6A91CB433A9003E4BA0 /* CBL_ForestDBDocEnumerator.mm in Sources */,
-				27E66B001A7307590091DA3F /* CBL_ForestDBStorage.mm in Sources */,
-				27E66AEF1A7307590091DA3F /* CBL_ForestDBViewStorage.mm in Sources */,
-				27E66AE81A7307590091DA3F /* CBLForestBridge.mm in Sources */,
-				2717F6A81CB433A3003E4BA0 /* CBL_ForestDBQueryEnumerator.mm in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		930FE55A1C58562B008107A0 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -5548,6 +5345,50 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		34D026BE8E7090B33E0F16CB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CB7B2A9079BF56B68E378E0B /* sqlite3_unicodesn_tokenizer.c in Sources */,
+				CD7BE3BA8430D3E7701A46C4 /* fts3_unicodesn.c in Sources */,
+				7CC0807CB9A716AF16EBFA03 /* fts3_unicode2.c in Sources */,
+				B8377660F0DF4A97D2D3AF11 /* libstemmer_utf8.c in Sources */,
+				E8120208552FD1D7F10F89E7 /* api_sq3.c in Sources */,
+				8575BE4B115552E25F2DE90C /* utilities_sq3.c in Sources */,
+				1CECE2E9A6CC9A84E7D240A5 /* stem_ISO_8859_1_danish.c in Sources */,
+				10A484934730B0A6754A2E0B /* stem_ISO_8859_1_dutch.c in Sources */,
+				89DE72926A0A82834BBBF1E8 /* stem_ISO_8859_1_english.c in Sources */,
+				9726B36028FF067B1513B58B /* stem_ISO_8859_1_finnish.c in Sources */,
+				F99AD395DCCD6BBB28238D53 /* stem_ISO_8859_1_french.c in Sources */,
+				E08ECEACF0C44992A3A83945 /* stem_ISO_8859_1_german.c in Sources */,
+				31C500683D0768E7375580A0 /* stem_ISO_8859_1_hungarian.c in Sources */,
+				DE36C7FBF692F3E1FB93462A /* stem_ISO_8859_1_italian.c in Sources */,
+				A8CF87089A53CBEB8B102C95 /* stem_ISO_8859_1_norwegian.c in Sources */,
+				D7470E017BC04B595C609ADC /* stem_ISO_8859_1_porter.c in Sources */,
+				8467881106AAC10942F5A052 /* stem_ISO_8859_1_portuguese.c in Sources */,
+				91264F6FDB31CC2BCB3D6E38 /* stem_ISO_8859_1_spanish.c in Sources */,
+				0C158E0B557B1C2003BFADC9 /* stem_ISO_8859_1_swedish.c in Sources */,
+				5A8A258223FAC6D90027CB0C /* stem_ISO_8859_2_romanian.c in Sources */,
+				FE39859C2178430E022E387D /* stem_KOI8_R_russian.c in Sources */,
+				F0B6FE716649EB4B73BC80B7 /* stem_UTF_8_danish.c in Sources */,
+				A192FD429DFD3D928D1B7032 /* stem_UTF_8_dutch.c in Sources */,
+				D5CD80155D26C675AEDC5815 /* stem_UTF_8_english.c in Sources */,
+				E62A422E1CE3AFF9ACDD672F /* stem_UTF_8_finnish.c in Sources */,
+				9638758CA2BDF98DC90DD410 /* stem_UTF_8_french.c in Sources */,
+				A4FC14E61145F4D740077173 /* stem_UTF_8_german.c in Sources */,
+				77634DE2FAB42A88A0FECECD /* stem_UTF_8_hungarian.c in Sources */,
+				30B19B6654B9CD92C52E1869 /* stem_UTF_8_italian.c in Sources */,
+				A579AAFA7AE05DF7BBE05415 /* stem_UTF_8_norwegian.c in Sources */,
+				ED75A58F72E5847B35A16D8C /* stem_UTF_8_porter.c in Sources */,
+				1F4D769CDA2BBEFC2553F511 /* stem_UTF_8_portuguese.c in Sources */,
+				ADD53827D4A4C256A816E885 /* stem_UTF_8_romanian.c in Sources */,
+				0B30168CD896D010832B4F68 /* stem_UTF_8_russian.c in Sources */,
+				512CB0967EE9C0F261095025 /* stem_UTF_8_spanish.c in Sources */,
+				5604A2C26E6BE8216FE0BF4E /* stem_UTF_8_swedish.c in Sources */,
+				A72982AE21E04CBB8BE216BA /* stem_UTF_8_turkish.c in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -5563,8 +5404,8 @@
 		};
 		2701C0291C49CFE6006D7A99 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			name = "CBForest static";
-			targetProxy = 2701C02A1C49CFE6006D7A99 /* PBXContainerItemProxy */;
+			target = 7454E744FEEC76879C1EB006 /* Tokenizer */;
+			targetProxy = EBF24D0EE0C5C5C8FFF983D2 /* PBXContainerItemProxy */;
 		};
 		2701C1641C49D23E006D7A99 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -5575,11 +5416,6 @@
 			isa = PBXTargetDependency;
 			target = 2701C0261C49CFE6006D7A99 /* CBL Mac library */;
 			targetProxy = 2701C16A1C4D5BDD006D7A99 /* PBXContainerItemProxy */;
-		};
-		2701C2521C4DAE82006D7A99 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = "CBForest static";
-			targetProxy = 2701C2511C4DAE82006D7A99 /* PBXContainerItemProxy */;
 		};
 		270BDD6F15645127007D52F6 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -5625,11 +5461,6 @@
 			isa = PBXTargetDependency;
 			target = DA147C1F14BCAC3B0052DA4D /* CBL Listener iOS */;
 			targetProxy = 273E9F411C50A452003115A6 /* PBXContainerItemProxy */;
-		};
-		273E9F441C50A45B003115A6 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 27E66AD01A7307590091DA3F /* CBL ForestDB Storage */;
-			targetProxy = 273E9F431C50A45B003115A6 /* PBXContainerItemProxy */;
 		};
 		27452BAF1AB1159400327776 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -5733,8 +5564,8 @@
 		};
 		27C3CF091C501A5C00BEE4EB /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			name = Tokenizer;
-			targetProxy = 27C3CF081C501A5C00BEE4EB /* PBXContainerItemProxy */;
+			target = 7454E744FEEC76879C1EB006 /* Tokenizer */;
+			targetProxy = EBF24D0EE0C5C5C8FFF983D2 /* PBXContainerItemProxy */;
 		};
 		27E11F1B14AD251C0006B340 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -5751,20 +5582,10 @@
 			target = 27E66A571A7305B10091DA3F /* CBL SQLite Storage */;
 			targetProxy = 27E66B461A73081C0091DA3F /* PBXContainerItemProxy */;
 		};
-		27E66B491A73081C0091DA3F /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 27E66AD01A7307590091DA3F /* CBL ForestDB Storage */;
-			targetProxy = 27E66B481A73081C0091DA3F /* PBXContainerItemProxy */;
-		};
 		27E66B4B1A73082E0091DA3F /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 27E66A571A7305B10091DA3F /* CBL SQLite Storage */;
 			targetProxy = 27E66B4A1A73082E0091DA3F /* PBXContainerItemProxy */;
-		};
-		27E66B4D1A73082E0091DA3F /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 27E66AD01A7307590091DA3F /* CBL ForestDB Storage */;
-			targetProxy = 27E66B4C1A73082E0091DA3F /* PBXContainerItemProxy */;
 		};
 		27F1B0061A84160E0056DA1E /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -6119,20 +5940,6 @@
 			};
 			name = Release;
 		};
-		27E66B411A7307590091DA3F /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 27FFFF0C1C973FB5001A70FC /* ForestDB Storage_Debug.xcconfig */;
-			buildSettings = {
-			};
-			name = Debug;
-		};
-		27E66B421A7307590091DA3F /* Release */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 27FFFF0D1C973FB5001A70FC /* ForestDB Storage_Release.xcconfig */;
-			buildSettings = {
-			};
-			name = Release;
-		};
 		27FA59EC179EEACA0043460A /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -6183,6 +5990,20 @@
 		DA147C3514BCAC3B0052DA4D /* Release */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 27FFFF251C973FB5001A70FC /* Listener iOS_Release.xcconfig */;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		CBFB69105562528579D18D9B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4614D13A631B6CA1D6AD8ABE /* Tokenizer_Debug.xcconfig */;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		F6DF19BFC0944CA017949CDB /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 98B3BC789B54D015A13C3596 /* Tokenizer_Release.xcconfig */;
 			buildSettings = {
 			};
 			name = Release;
@@ -6370,15 +6191,6 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		27E66B401A7307590091DA3F /* Build configuration list for PBXNativeTarget "CBL ForestDB Storage" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				27E66B411A7307590091DA3F /* Debug */,
-				27E66B421A7307590091DA3F /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 		27FA59EB179EEACA0043460A /* Build configuration list for PBXLegacyTarget "Documentation" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -6411,6 +6223,15 @@
 			buildConfigurations = (
 				DA147C3414BCAC3B0052DA4D /* Debug */,
 				DA147C3514BCAC3B0052DA4D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4A7FE939C644592C55B28679 /* Build configuration list for PBXNativeTarget "Tokenizer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CBFB69105562528579D18D9B /* Debug */,
+				F6DF19BFC0944CA017949CDB /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
