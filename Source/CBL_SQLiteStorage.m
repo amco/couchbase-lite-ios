@@ -291,13 +291,13 @@ DefineLogDomain(SQL);
     }
 
     // Verify that encryption key is correct (or db is unencrypted, if no key given):
-    BOOL mayBeWrongKey = encryptionKey || self.sqliteHasRealEncryption;
     if ([_fmdb intForQuery:@"SELECT count(*) FROM sqlite_master"] == 0) {
         int err = _fmdb.lastErrorCode;
         if (err) {
             Warn(@"CBL_SQLiteStorage: database is unreadable (err %d)", err);
             if (outError) {
                 if (err == SQLITE_NOTADB) {
+                    BOOL mayBeWrongKey = encryptionKey || self.sqliteHasRealEncryption;
                     NSString* reason = mayBeWrongKey ? kCBLSQLiteErrorReasonOther
                                                      : kCBLSQLiteErrorReasonCorrupt;
                     *outError = CBLStatusToNSErrorWithInfo(kCBLStatusUnauthorized, nil, nil,
