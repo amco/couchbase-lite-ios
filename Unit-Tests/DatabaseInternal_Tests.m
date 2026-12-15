@@ -1221,8 +1221,6 @@ static CBLDatabaseChange* announcement(CBLDatabase* db, CBL_Revision* rev, CBL_R
 
 
 - (void) test33_openUnreadableDatabaseFile {
-    if (![dbmgr.storageType isEqualToString: kCBLSQLiteStorage])
-        return;
     NSString* dbName = db.name;
     NSString* dbFile = [db.dir stringByAppendingPathComponent: @"db.sqlite3"];
     NSError* error;
@@ -1249,8 +1247,7 @@ static CBLDatabaseChange* announcement(CBLDatabase* db, CBL_Revision* rev, CBL_R
 
 
 - (void) test34_openDatabaseWithDamagedHeader {
-    if (![dbmgr.storageType isEqualToString: kCBLSQLiteStorage]
-            || sqlite3_compileoption_used("SQLITE_HAS_CODEC"))
+    if (sqlite3_compileoption_used("SQLITE_HAS_CODEC"))
         return;
     NSString* dbName = db.name;
     NSString* dbFile = [db.dir stringByAppendingPathComponent: @"db.sqlite3"];
@@ -1294,8 +1291,6 @@ static int denyAllStatements(void* context, int action, const char* arg1, const 
 
 
 - (void) test35_authorizationDeniedReportsUnavailableFile {
-    if (![dbmgr.storageType isEqualToString: kCBLSQLiteStorage])
-        return;
     CBL_SQLiteStorage* storage = (CBL_SQLiteStorage*)db.storage;
     sqlite3* handle = storage.fmdb.sqliteHandle;
     BOOL crashOnErrors = storage.fmdb.crashOnErrors;
