@@ -36,6 +36,11 @@ _OBJC_CLASS_$_CBLUITableSource
 # Public string constants:
 _CBLHTTPErrorDomain
 _kCBLDatabaseChangeNotification
+_kCBLSQLiteErrorReasonKey
+_kCBLSQLiteExtendedErrorCodeKey
+_kCBLSQLiteErrorReasonFileUnavailable
+_kCBLSQLiteErrorReasonCorrupt
+_kCBLSQLiteErrorReasonOther
 _kCBLDocumentChangeNotification
 _kCBLReplicationChangeNotification
 
