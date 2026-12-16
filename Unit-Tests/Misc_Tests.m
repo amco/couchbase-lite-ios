@@ -424,8 +424,7 @@ static int collateRevs(const char* rev1, const char* rev2) {
         return;
     NSError* error = CBLUntrustedCertError(trust, [NSURL URLWithString: @"https://example.com/db"], YES);
     CFRelease(trust);
-    NSError* underlying = error.userInfo[NSUnderlyingErrorKey];
-    AssertEqual(underlying.domain, NSOSStatusErrorDomain);
+    AssertNil(error.userInfo[NSUnderlyingErrorKey]);
     AssertEqual(error.localizedFailureReason, @"The certificate does not match the pinned certificate");
 }
 

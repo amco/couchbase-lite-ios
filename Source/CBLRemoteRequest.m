@@ -337,13 +337,13 @@ NSError* CBLUntrustedCertError(SecTrustRef trust, NSURL* url, BOOL pinnedCert) {
                                        {NSURLErrorFailingURLErrorKey, url});
     if (trust) {
         NSError* underlying = CBLSecTrustEvaluationError(trust);
-        if (underlying)
-            info[NSUnderlyingErrorKey] = underlying;
-        if (pinnedCert && trustResultAllowsPinning(trust))
+        if (pinnedCert && trustResultAllowsPinning(trust)) {
             info[NSLocalizedFailureReasonErrorKey] =
                 @"The certificate does not match the pinned certificate";
-        else if (underlying)
+        } else if (underlying) {
+            info[NSUnderlyingErrorKey] = underlying;
             info[NSLocalizedFailureReasonErrorKey] = underlying.localizedDescription;
+        }
     }
     return [NSError errorWithDomain: NSURLErrorDomain
                                code: NSURLErrorServerCertificateUntrusted
