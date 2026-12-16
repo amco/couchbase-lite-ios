@@ -481,8 +481,10 @@ static BOOL isUntrustedServerError(NSError* error) {
                                                 onCompletion: ^(id result, NSError* error) {
         if (error.code == NSURLErrorCancelled) {
             LogTo(Sync, @"%@: Attempted to connect: cancelled", self);
+        } else if (isUntrustedServerError(error)) {
+            LogTo(Sync, @"%@: Attempted to connect: untrusted server certificate", self);
+            self.error = error;
         } else if (CBLIsOfflineError(error) ||
-                   isUntrustedServerError(error) ||
                    error.code == NSURLErrorCannotFindHost ||
                    error.code == NSURLErrorCannotConnectToHost) {
             LogTo(Sync, @"%@: Attempted to connect: offline", self);
