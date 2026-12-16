@@ -126,7 +126,8 @@ UsingLogDomain(Sync);
     __block BOOL ok;
     MYOnThreadSynchronously(_thread, ^{
         ok = [self checkServerTrust: trust forURL: _databaseURL];
-        _serverTrustError = ok ? nil : [self untrustedCertError: trust];
+        _serverTrustError = ok ? nil : [self untrustedCertError: trust
+                                                         forURL: self.changesFeedURL];
     });
     return ok;
 }

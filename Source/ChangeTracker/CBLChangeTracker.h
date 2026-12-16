@@ -114,7 +114,7 @@ typedef enum CBLChangeTrackerMode {
 @property (readonly) NSData* changesFeedPOSTBody;
 @property (readonly) NSDictionary* TLSSettings;
 - (BOOL) checkServerTrust: (SecTrustRef)sslTrust forURL: (NSURL*)url;
-- (NSError*) untrustedCertError: (SecTrustRef)sslTrust;
+- (NSError*) untrustedCertError: (SecTrustRef)sslTrust forURL: (NSURL*)url;
 - (void) retryAfterDelay: (NSTimeInterval)retryDelay;
 - (void) failedWithError: (NSError*)error;
 - (void) failedWithErrorDomain: (NSString*)domain

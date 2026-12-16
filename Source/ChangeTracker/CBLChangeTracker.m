@@ -206,11 +206,11 @@ DefineLogDomain(ChangeTracker);
 }
 
 
-- (NSError*) untrustedCertError: (SecTrustRef)sslTrust {
+- (NSError*) untrustedCertError: (SecTrustRef)sslTrust forURL: (NSURL*)url {
     id<CBLChangeTrackerClient> client = _client;
     BOOL pinnedCert = [client respondsToSelector: @selector(usesPinnedCert)]
                    && [client usesPinnedCert];
-    return CBLUntrustedCertError(sslTrust, self.changesFeedURL, pinnedCert);
+    return CBLUntrustedCertError(sslTrust, url, pinnedCert);
 }
 
 
