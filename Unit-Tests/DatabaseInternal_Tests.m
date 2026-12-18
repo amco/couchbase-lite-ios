@@ -504,8 +504,7 @@ static CBLDatabaseChange* announcement(CBLDatabase* db, CBL_Revision* rev, CBL_R
     AssertNil([db getDocumentWithID: rev.docID revisionID: @"666-6666".cbl_asRevID]);
 
     // Make sure no duplicate rows were inserted for the common revisions:
-    // (SQLite storage assigns sequences to inserted ancestor revs, while ForestDB doesn't)
-    AssertEq(db.lastSequenceNumber, (self.isSQLiteDB ? 8u : 3u));
+    AssertEq(db.lastSequenceNumber, 8u);
     
     // Make sure the revision with the higher revID wins the conflict:
     CBL_Revision* current = [db getDocumentWithID: rev.docID revisionID: nil];
@@ -521,7 +520,7 @@ static CBLDatabaseChange* announcement(CBLDatabase* db, CBL_Revision* rev, CBL_R
     AssertEqual(changes.allRevisions, (@[conflict, other]));
     options.includeConflicts = YES;
     changes = [db changesSinceSequence: 0 options: &options filter: NULL params: nil status: &status];
-    // Ordering of conflicting revs isn't significant (and will be different with SQLite vs ForestDB)
+    // Ordering of conflicting revs isn't significant
     Assert(([changes.allRevisions isEqual: @[conflict, rev, other]]
          || [changes.allRevisions isEqual: @[rev, conflict, other]]));
 

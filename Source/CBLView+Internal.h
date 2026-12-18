@@ -11,7 +11,6 @@
 #import "CBLView.h"
 #import "CBLQuery.h"
 #import "CBL_ViewStorage.h"
-@class CBForestMapReduceIndex;
 
 
 extern NSString* const kCBLViewChangeNotification;

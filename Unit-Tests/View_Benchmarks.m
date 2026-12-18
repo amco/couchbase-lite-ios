@@ -66,35 +66,17 @@
 }
 
 - (void) testDocType_SQLite {
-    if (self.isSQLiteDB)
-        [self benchmarkIndexingWithDocTypeOptimization: NO conflicts: NO];
+    [self benchmarkIndexingWithDocTypeOptimization: NO conflicts: NO];
 }
 
 - (void) testDocType_SQLite_Optimized {
-    if (self.isSQLiteDB)
-        [self benchmarkIndexingWithDocTypeOptimization: YES conflicts: NO];
-}
-
-- (void) testDocType_ForestDB {
-    if (!self.isSQLiteDB)
-        [self benchmarkIndexingWithDocTypeOptimization: NO conflicts: NO];
-}
-
-- (void) testDocType_ForestDB_Optimized {
-    if (!self.isSQLiteDB)
-        [self benchmarkIndexingWithDocTypeOptimization: YES conflicts: NO];
+    [self benchmarkIndexingWithDocTypeOptimization: YES conflicts: NO];
 }
 
 #if TEST_DOCS_CONFLICTS
 
 - (void)testDocWithConflicts_SQLite {
-    if (self.isSQLiteDB)
-        [self benchmarkIndexingWithDocTypeOptimization: NO conflicts: YES];
-}
-
-- (void)testDocWithConflicts_ForestDB {
-    if (!self.isSQLiteDB)
-        [self benchmarkIndexingWithDocTypeOptimization: NO conflicts: YES];
+    [self benchmarkIndexingWithDocTypeOptimization: NO conflicts: YES];
 }
 
 #endif

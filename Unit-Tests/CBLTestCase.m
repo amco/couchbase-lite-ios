@@ -23,7 +23,6 @@
 
 
 extern NSString* WhyUnequalObjects(id a, id b); // from Test.m
-extern int c4_getObjectCount(void);             // from c4Base.h (CBForest)
 
 
 @interface CBLManager (Secret)
@@ -153,32 +152,15 @@ extern int c4_getObjectCount(void);             // from c4Base.h (CBForest)
 
 
 @implementation CBLTestCaseWithDB
-{
-    BOOL _useForestDB;
-    int _cbForestObjectCount;
-}
 
 @synthesize db=db;
-
-
-- (void)invokeTest {
-    // Run each test method twice, once with SQLite storage and once with ForestDB.
-    _useForestDB = NO;
-    [super invokeTest];
-    _useForestDB = YES;
-    [super invokeTest];
-}
 
 
 - (void)setUp {
     [super setUp];
 
-    _cbForestObjectCount = c4_getObjectCount();
-
     dbmgr = [CBLManager createEmptyAtTemporaryPath: @"CBL_iOS_Unit_Tests"];
-    dbmgr.storageType = _useForestDB ? kCBLForestDBStorage : kCBLSQLiteStorage;
     Assert(dbmgr);
-    Log(@"---- Using %@ ----", dbmgr.storageType);
     NSError* error;
     db = [dbmgr createEmptyDatabaseNamed: @"db" error: &error];
     Assert(db, @"Couldn't create db: %@", error.my_compactDescription);
@@ -195,17 +177,6 @@ extern int c4_getObjectCount(void);             // from c4Base.h (CBForest)
     for (CBLDatabase* dbToDelete in dbmgr.allOpenDatabases)
         Assert([dbToDelete deleteDatabase: &error]);
     [dbmgr close];
-
-    if (_useForestDB) {
-        // Some tests create CBForest objects on a background thread, which may take a moment to
-        // be cleaned up, so wait a few seconds for the object count to go back to normal:
-        int tries = 20;
-        while (c4_getObjectCount() > _cbForestObjectCount && --tries > 0) {
-            Log(@"(Waiting for CBForest objects to be freed)");
-            usleep(100*1000);
-        }
-        AssertEq(c4_getObjectCount() - _cbForestObjectCount, 0);    // Check for CBForest leaks
-    }
 
     [super tearDown];
 }
@@ -246,11 +217,6 @@ extern int c4_getObjectCount(void);             // from c4Base.h (CBForest)
         Assert([db.attachmentStore changeEncryptionKey: key error: &error],
                @"Failed to add/remove encryption: %@", error);
     }
-}
-
-
-- (BOOL) isSQLiteDB {
-    return [NSStringFromClass(db.storage.class) isEqualToString: @"CBL_SQLiteStorage"];
 }
 
 

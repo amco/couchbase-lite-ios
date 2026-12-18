@@ -47,16 +47,6 @@
             skipped = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "27139B2F18F8E9750021A9A3"
-               BuildableName = "CBForest Tests.xctest"
-               BlueprintName = "CBForest Tests"
-               ReferencedContainer = "container:vendor/CBForest/CBForest.xcodeproj">
-            </BuildableReference>
-         </TestableReference>
-         <TestableReference
-            skipped = "NO">
-            <BuildableReference
-               BuildableIdentifier = "primary"
                BlueprintIdentifier = "27187EAE1B03C03D0057D7D2"
                BuildableName = "BLIPTests-Mac.xctest"
                BlueprintName = "BLIPTests-Mac"
@@ -136,10 +126,6 @@
          <CommandLineArgument
             argument = "-LogRouter YES"
             isEnabled = "YES">
-         </CommandLineArgument>
-         <CommandLineArgument
-            argument = "-CBLStorageType ForestDB"
-            isEnabled = "NO">
          </CommandLineArgument>
          <CommandLineArgument
             argument = "-LogCBLDatabaseVerbose YES"

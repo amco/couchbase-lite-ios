@@ -123,12 +123,6 @@ static void errorLogCallback(void *pArg, int errCode, const char *msg) {
 #pragma mark - OPEN/CLOSE:
 
 
-+ (BOOL) databaseExistsIn: (NSString*)directory {
-    NSString* dbPath = [directory stringByAppendingPathComponent: kDBFilename];
-    return [[NSFileManager defaultManager] fileExistsAtPath: dbPath isDirectory: NULL];
-}
-
-
 - (void) setEncryptionKey:(CBLSymmetricKey *)key {
     _encryptionKey = key;
 }

@@ -440,7 +440,7 @@ static NSArray* sortViews(NSArray *array) {
     AssertEq([view _updateIndex], kCBLStatusOK);
     dump = [view.storage dump];
     Log(@"View dump: %@", dump);
-    SequenceNumber fourSeq = (self.isSQLiteDB ? leaf1 : leaf3).sequence;
+    SequenceNumber fourSeq = leaf1.sequence;
     AssertEqual(dump, $array($dict({@"key", @"\"five\""}, {@"seq", @5}),
                              $dict({@"key", @"\"four\""}, {@"seq", @(fourSeq)}),
                              $dict({@"key", @"\"one\""},  {@"seq", @3}),
@@ -1333,14 +1333,12 @@ static NSString* stringWithJSONObject(id obj) {
     AssertNil(error);
 
     // Make sure SQLite rejects invalid FTS query strings with an error: (#840)
-    if (self.isSQLiteDB) {
-        query = [view createQuery];
-        query.fullTextQuery = @"\"";
-        error = nil;
-        CBLQueryEnumerator* e = [query run: &error];
-        AssertNil(e);
-        AssertEq(error.code, 400);
-    }
+    query = [view createQuery];
+    query.fullTextQuery = @"\"";
+    error = nil;
+    CBLQueryEnumerator* e = [query run: &error];
+    AssertNil(e);
+    AssertEq(error.code, 400);
 }
 
 
@@ -1377,17 +1375,13 @@ static NSString* stringWithJSONObject(id obj) {
         AssertEqual(row.documentID, matchDocIDs[i]);
         NSString* snippet = [row snippetWithWordStart: @"[" wordEnd: @"]"];
         Log(@"Snippet #%lu = '%@'", (unsigned long)i, snippet);
-        // SQLite and ForestDB storage don't create exactly the same snippets,
-        // so just check that the snippet makes some minimal sense:
+        // Just check that the snippet makes some minimal sense:
         Assert([snippet containsString: @"[pleasure]"] || [snippet containsString: @"[pain"]);
     }
 }
 
 
 - (void) test25_FullTextQuery_Advanced {
-    if (!self.isSQLiteDB)
-        return; // Boolean operators and snippets are not available (yet) with ForestDB
-
     RequireTestCase(CBL_View_FullTextQuery);
     CBLStatus status;
 

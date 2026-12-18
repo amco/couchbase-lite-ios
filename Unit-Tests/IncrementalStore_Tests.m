@@ -1966,9 +1966,6 @@ static NSArray *CBLISTestInsertEntriesWithProperties(NSManagedObjectContext *con
 #if PERFORMANCE_TEST_ENABLED
 
 - (void) test_PerformanceSave {
-    if (!self.isSQLiteDB)
-        return;
-
     NSArray *metrics = [[self class] defaultPerformanceMetrics];
     [self measureMetrics:metrics automaticallyStartMeasuring:NO forBlock:^{
         for (NSInteger i = 1; i < 1000; i++) {
@@ -1996,9 +1993,6 @@ static NSArray *CBLISTestInsertEntriesWithProperties(NSManagedObjectContext *con
 }
 
 - (void) test_PerformanceFetchWithContextReset {
-    if (!self.isSQLiteDB)
-        return;
-
     for (NSInteger i = 1; i < 1000; i++) {
         Entry *entry = [NSEntityDescription insertNewObjectForEntityForName:@"Entry"
                                                      inManagedObjectContext:context];
@@ -2038,9 +2032,6 @@ static NSArray *CBLISTestInsertEntriesWithProperties(NSManagedObjectContext *con
 
 - (void) test_PerformanceFetchWithoutContextReset {
     // Note: Wihtout resetting the context, the fetch result cache will be used:
-    if (!self.isSQLiteDB)
-        return;
-
     for (NSInteger i = 1; i < 1000; i++) {
         Entry *entry = [NSEntityDescription insertNewObjectForEntityForName:@"Entry"
                                                      inManagedObjectContext:context];
@@ -2077,9 +2068,6 @@ static NSArray *CBLISTestInsertEntriesWithProperties(NSManagedObjectContext *con
 }
 
 - (void) test_PerformanceFetchWithIncreasingData {
-    if (!self.isSQLiteDB)
-        return;
-
     NSArray *metrics = [[self class] defaultPerformanceMetrics];
     [self measureMetrics:metrics automaticallyStartMeasuring:NO forBlock:^{
         for (NSInteger i = 1; i < 1000; i++) {
@@ -2119,9 +2107,6 @@ static NSArray *CBLISTestInsertEntriesWithProperties(NSManagedObjectContext *con
 }
 
 - (void) test_PerformanceCBLDatabaseChanged {
-    if (!self.isSQLiteDB)
-        return;
-
     static NSUInteger docCount = 1000;
 
     NSArray *metrics = [[self class] defaultPerformanceMetrics];

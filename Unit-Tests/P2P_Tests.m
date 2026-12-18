@@ -105,16 +105,6 @@ static UInt16 sPort = 60100;
         [self verifyDocsIn: db withAttachments: NO];
 }
 
-- (void) testPushAttachments {
-    if (self.isSQLiteDB)
-        return;
-    [self createDocsIn: db withAttachments: YES];
-    Log(@"Pushing...");
-    CBLReplication* repl = [db createPushReplication: listenerDBURL];
-    if ([self runReplication: repl expectedChangesCount: 0])
-        [self verifyDocsIn: listenerDB withAttachments: YES];
-}
-
 - (void) testPullAttachments {
     [self createDocsIn: listenerDB withAttachments: YES];
     Log(@"Pulling...");
@@ -264,7 +254,6 @@ static UInt16 sPort = 60100;
 
 - (void) testPush               {[super testPush];}
 - (void) testPull               {[super testPull];}
-- (void) testPushAttachments    {[super testPushAttachments];}
 - (void) testPullAttachments    {[super testPullAttachments];}
 
 @end

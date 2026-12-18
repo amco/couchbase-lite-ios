@@ -27,12 +27,4 @@ Pod::Spec.new do |s|
     ss.preserve_paths = 'CouchbaseLite.framework', 'CouchbaseLiteListener.framework'
     ss.vendored_frameworks = 'CouchbaseLite.framework', 'CouchbaseLiteListener.framework'
   end
-
-  s.subspec 'ForestDB' do |ss|
-    ss.libraries = 'sqlite3'
-    ss.vendored_libraries = 'Extras/libCBLForestDBStorage.a', 'Extras/libCBLJSViewCompiler.a'
-    ss.source_files = 'CouchbaseLite.framework/Headers/*.h', 'CouchbaseLiteListener.framework/Headers/*.h', 'Extras/CBLRegisterJSViewCompiler.h'
-    ss.preserve_paths = 'CouchbaseLite.framework', 'CouchbaseLiteListener.framework'
-    ss.vendored_frameworks = 'CouchbaseLite.framework', 'CouchbaseLiteListener.framework'
-  end
 end

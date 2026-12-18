@@ -331,18 +331,8 @@ UsingLogDomain(Sync);
 
 - (void) queueInsertPendingRev: (PendingRev*)rev {
     if (!_insertDBQueue) {
-#if PARALLEL_INSERTS
-        dispatch_sync(_dbQueue, ^{
-            _insertDBQueue = dispatch_queue_create("Sync DB insert", DISPATCH_QUEUE_SERIAL);
-            CBLManager* mgr = [_db.manager copy];
-            mgr.dispatchQueue = _insertDBQueue;
-            _insertDB = mgr[_db.name];
-            //FIX: TODO: Close the db & manager after replication is done
-        });
-#else
         _insertDBQueue = _dbQueue;
         _insertDB = _db;
-#endif
     }
 
     if (!_revsToInsert) {

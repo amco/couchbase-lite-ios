@@ -177,7 +177,6 @@ static void usage(void) {
             "\t[--revs_limit <n>        Sets default max rev-tree depth for databases\n"
             "\t[--ssl]                  Serve over SSL\n"
             "\t[--sslas <identityname>] Identity pref name to use for SSL serving\n"
-            "\t[--storage <engine>]     Set default storage engine: 'SQLite' or 'ForestDB'\n"
             "\t[--dbpassword <dbname>=<password>]  Register password to open a database\n"
             "\t[--cors]                 Enable CORS\n"
             "Runs Couchbase Lite as a faceless server.\n");
@@ -256,7 +255,7 @@ int main (int argc, const char * argv[])
     @autoreleasepool {
         CBLRegisterJSViewCompiler();
 
-        NSString *dataPath = nil, *storageType = nil;
+        NSString *dataPath = nil;
         UInt16 port = kPortNumber, nuPort = 0;
         BOOL pull = NO, createTarget = NO, continuous = NO;
         NSMutableDictionary* dbPasswords = [NSMutableDictionary new];
@@ -296,8 +295,6 @@ int main (int argc, const char * argv[])
             } else if (strcmp(argv[i], "--sslas") == 0) {
                 useSSL = YES;
                 identityName = argv[++i];
-            } else if (strcmp(argv[i], "--storage") == 0) {
-                storageType = [NSString stringWithUTF8String: argv[++i]];
             } else if (strcmp(argv[i], "--dbpassword") == 0) {
                 NSString *arg = [NSString stringWithUTF8String: argv[++i]];
                 NSArray* items = [arg componentsSeparatedByString: @"="];
@@ -332,8 +329,6 @@ int main (int argc, const char * argv[])
             exit(1);
         }
 
-        if (storageType)
-            server.storageType = storageType;
         if (maxRevTreeDepth > 0)
             server.defaultMaxRevTreeDepth = maxRevTreeDepth;
 

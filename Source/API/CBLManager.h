@@ -24,14 +24,6 @@ typedef struct CBLManagerOptions {
 @property (nonatomic) BOOL create;                  /**< Create database if it doesn't exist? */
 @property (nonatomic) BOOL readOnly;                /**< Open database read-only? */
 
-/** The underlying storage engine to use. Legal values are kCBLSQLiteStorage, kCBLForestDBStorage, 
-    or nil.
-    * If the database is being created, the given storage engine will be used, or the default if
-      the value is nil.
-    * If the database exists, and the value is not nil, the database will be upgraded to that
-      storage engine if possible. (SQLite-to-ForestDB upgrades are supported.) */
-@property (nonatomic, copy, nullable) NSString* storageType;
-
 /** A key to encrypt the database with. If the database does not exist and is being created, it
     will use this key, and the same key must be given every time it's opened.
 
@@ -81,10 +73,6 @@ typedef struct CBLManagerOptions {
 
 /** Releases all resources used by the CBLManager instance and closes all its databases. */
 - (void) close;
-
-/** Default storage engine type for newly-created databases.
-    There are two options, "SQLite" (the default) or "ForestDB". */
-@property (copy, nonatomic) NSString* storageType;
 
 /** The root directory of this manager (as specified at initialization time.) */
 @property (readonly) NSString* directory;
@@ -220,11 +208,5 @@ extern NSString* CBLVersion( void );
 /** NSError domain used for HTTP status codes returned by a lot of Couchbase Lite APIs --
     for example code 404 is "not found", 403 is "forbidden", etc. */
 extern NSString* const CBLHTTPErrorDomain;
-
-/** SQLite storage type used for setting CBLDatabaseOptions.storageType. */
-extern NSString* const kCBLSQLiteStorage;
-
-/** ForestDB storage type used for setting CBLDatabaseOptions.storageType. */
-extern NSString* const kCBLForestDBStorage;
 
 NS_ASSUME_NONNULL_END

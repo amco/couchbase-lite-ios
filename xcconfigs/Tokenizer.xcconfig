@@ -1,0 +1,9 @@
+#include "StaticLibProduct.xcconfig"
+
+SUPPORTED_PLATFORMS          = macosx iphoneos iphonesimulator appletvos appletvsimulator
+PRODUCT_NAME                 = Tokenizer
+SKIP_INSTALL                 = YES
+HEADER_SEARCH_PATHS          = $(inherited) vendor/sqlite3-unicodesn vendor/sqlite3-unicodesn/libstemmer_c/include vendor/sqlite3-unicodesn/libstemmer_c/runtime vendor/sqlite3-unicodesn/libstemmer_c/libstemmer vendor/sqlite3-unicodesn/libstemmer_c/src_c
+GCC_PREPROCESSOR_DEFINITIONS = $(inherited) SQLITE_ENABLE_FTS4 SQLITE_ENABLE_FTS4_UNICODE61
+WARNING_CFLAGS               =
+GCC_WARN_SHADOW              = NO

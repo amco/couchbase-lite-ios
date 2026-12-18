@@ -1345,10 +1345,6 @@
 
 
 - (void) test23_ReplaceDatabaseSQLite {
-    // Test only SQLite:
-    if (!self.isSQLiteDB)
-        return;
-
     // iOS 1.0.4
     [self testReplaceDatabaseAtDir: @"ios104"
                         dbFileName: @"iosdb.cblite"
@@ -1441,81 +1437,15 @@
 }
 
 
-- (void) test23b_ReplaceDatabaseForestDB {
-    // Test only ForestDB:
-    if (self.isSQLiteDB)
-        return;
-
-    // iOS 1.2.0
-    [self testReplaceDatabaseAtDir: @"ios120-forestdb"
-                        dbFileName: @"iosdb.cblite2"
-                       attsDirName: nil
-                            docIds: @[@"doc1", @"doc2"] localDocIds: @[@"local1"]];
-
-    // Android 1.2.0
-    [self testReplaceDatabaseAtDir: @"android120-forestdb"
-                        dbFileName: @"androiddb.cblite2"
-                       attsDirName: nil
-                            docIds: @[@"doc1", @"doc2"] localDocIds: @[@"local1"]];
-
-    // .NET 1.2.0
-    [self testReplaceDatabaseAtDir: @"net120-forestdb"
-                        dbFileName: @"netdb.cblite2"
-                       attsDirName: nil
-                            docIds: @[@"doc1", @"doc2"] localDocIds: @[@"local1"]];
-
-    // iOS 1.3.0
-    [self testReplaceDatabaseAtDir: @"ios120-forestdb"
-                        dbFileName: @"iosdb.cblite2"
-                       attsDirName: nil
-                            docIds: @[@"doc1", @"doc2"] localDocIds: @[@"local1"]];
-
-    // Android 1.3.0
-    [self testReplaceDatabaseAtDir: @"android130-forestdb"
-                        dbFileName: @"androiddb.cblite2"
-                       attsDirName: nil
-                            docIds: @[@"doc1", @"doc2"] localDocIds: @[@"local1"]];
-
-    // .NET 1.3.0
-    [self testReplaceDatabaseAtDir: @"net130-forestdb"
-                        dbFileName: @"netdb.cblite2"
-                       attsDirName: nil
-                            docIds: @[@"doc1", @"doc2"] localDocIds: @[@"local1"]];
-    
-    // iOS 1.4.0
-    [self testReplaceDatabaseAtDir: @"ios140-forestdb"
-                        dbFileName: @"iosdb.cblite2"
-                       attsDirName: nil
-                            docIds: @[@"doc1", @"doc2"] localDocIds: @[@"local1"]];
-    
-    // Android 1.4.0
-    [self testReplaceDatabaseAtDir: @"android140-forestdb"
-                        dbFileName: @"androiddb.cblite2"
-                       attsDirName: nil
-                            docIds: @[@"doc1", @"doc2"] localDocIds: @[@"local1"]];
-    
-    // .NET 1.4.0
-    [self testReplaceDatabaseAtDir: @"net140-forestdb"
-                        dbFileName: @"netdb.cblite2"
-                       attsDirName: nil
-                            docIds: @[@"doc1", @"doc2"] localDocIds: @[@"local1"]];
-}
-
-
 - (void) test24_upgradeDatabase {
     // Install a canned database:
     NSString* dbDir = [self pathToReplaceDbFile: @"iosdb.cblite2" inDirectory: @"ios130"];
     NSError* error;
     Assert([dbmgr replaceDatabaseNamed: @"replacedb" withDatabaseDir: dbDir error: &error]);
 
-    // Open installed db with storageType set to this test's storage type:
     CBLDatabaseOptions* options = [CBLDatabaseOptions new];
-    options.storageType = self.isSQLiteDB ? kCBLSQLiteStorage : kCBLForestDBStorage;
     CBLDatabase* replacedb = [dbmgr openDatabaseNamed: @"replacedb" withOptions: options error: &error];
     Assert(replacedb, @"Opening db failed: %@", error);
-
-    // Verify storage type matches what we requested:
-    AssertEqual(replacedb.storage.class.description, self.isSQLiteDB ? @"CBL_SQLiteStorage" : @"CBL_ForestDBStorage");
 
     // Test db contents:
     [self checkReplacedDatabaseNamed: @"replacedb"
@@ -1533,16 +1463,9 @@
                              Assert(localDoc);
                           }];
 
-    // Close and re-open the db using SQLite storage type. Should fail if it used to be ForestDB:
     Assert([replacedb close: &error]);
-    options.storageType = kCBLSQLiteStorage;
     replacedb = [dbmgr openDatabaseNamed: @"replacedb" withOptions: options error: &error];
-    if (self.isSQLiteDB) {
-        Assert(replacedb, @"Couldn't re-open SQLite db");
-    } else {
-        Assert(!replacedb, @"Incorrectly re-opened ForestDB db as SQLite");
-        AssertEq(error.code, 406);
-    }
+    Assert(replacedb, @"Couldn't re-open SQLite db");
 }
 
 
