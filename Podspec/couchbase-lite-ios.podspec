@@ -7,7 +7,7 @@ Pod::Spec.new do |s|
   s.author          = 'Couchbase'
   s.source          = { :http => '<RELEASE ZIP FILE URL>' }
   s.preserve_paths  = 'LICENSE.txt'
-  s.ios.deployment_target = '7.0'
+  s.ios.deployment_target = '17.0'
   s.frameworks      = 'CFNetwork', 'Security', 'SystemConfiguration', 'JavaScriptCore'
   s.libraries       = 'z', 'c++'
   s.xcconfig        = { 'OTHER_LDFLAGS' => '-ObjC' }

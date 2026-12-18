@@ -10,6 +10,7 @@
 #import "CBLSyncListener.h"
 #import "CBLHTTPListener.h"
 #import "CBLManager+Internal.h"
+#import "CBL_ReplicatorSettings.h"
 
 
 #define kListenerDBName @"listy"
@@ -187,6 +188,9 @@ static UInt16 sPort = 60100;
 - (void) runReplication: (CBLReplication*)repl {
 #if USE_AUTH
     repl.authenticator = clientAuthenticator;
+#endif
+#if USE_SSL
+    repl.customProperties = @{kCBLReplicatorOption_PinnedCert: listener.SSLIdentityDigest};
 #endif
     [repl start];
 
