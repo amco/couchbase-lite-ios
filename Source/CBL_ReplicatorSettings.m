@@ -174,6 +174,11 @@ DefineLogDomain(SyncPerf);
 }
 
 
+- (BOOL) usesPinnedCert {
+    return _options[kCBLReplicatorOption_PinnedCert] != nil;
+}
+
+
 - (BOOL) checkSSLServerTrust: (SecTrustRef)trust
                      forHost: (NSString*)host
                         port: (UInt16)port
