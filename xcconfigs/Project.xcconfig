@@ -11,9 +11,9 @@ PRODUCT_BUNDLE_IDENTIFIER                                  = com.couchbase.${PRO
 ARCHS[sdk=macosx*]                                         = $(ARCHS_STANDARD_64_BIT)
 ONLY_ACTIVE_ARCH                                           = NO
 SDKROOT                                                    = macosx
-MACOSX_DEPLOYMENT_TARGET                                   = 10.9
-IPHONEOS_DEPLOYMENT_TARGET                                 = 15.0
-TVOS_DEPLOYMENT_TARGET                                     = 9.0
+MACOSX_DEPLOYMENT_TARGET                                   = 12.0
+IPHONEOS_DEPLOYMENT_TARGET                                 = 17.0
+TVOS_DEPLOYMENT_TARGET                                     = 15.0
 
 // Code generation:
 ALWAYS_SEARCH_USER_PATHS                                   = NO

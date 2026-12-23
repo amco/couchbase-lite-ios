@@ -1226,7 +1226,7 @@ static void CheckCacheable(Router_Tests* self, NSString* path) {
     revID = result[@"rev"];
     
     // Get the doc with attachments modified since rev #1:
-    NSString* path = $sprintf(@"/db/doc1?attachments=true&atts_since=[%%22%@%%22]", revID);
+    NSString* path = $sprintf(@"/db/doc1?attachments=true&atts_since=%%5B%%22%@%%22%%5D", revID);
     Send(self, @"GET", path, kCBLStatusOK, 
          $dict({@"_id", @"doc1"}, {@"_rev", revID}, {@"message", @"aloha"},
                {@"_attachments", $dict({@"attach", $dict({@"stub", $true}, 
@@ -1412,7 +1412,7 @@ static void CheckCacheable(Router_Tests* self, NSString* path) {
          $array( $dict({@"ok", $dict({@"_id", @"doc1"},
                                      {@"_rev", revID2},
                                      {@"message", @"goodbye"})}) ));
-    Send(self, @"GET", $sprintf(@"/db/doc1?open_revs=[%%22%@%%22,%%22%@%%22]", revID1, revID2), kCBLStatusOK,
+    Send(self, @"GET", $sprintf(@"/db/doc1?open_revs=%%5B%%22%@%%22,%%22%@%%22%%5D", revID1, revID2), kCBLStatusOK,
          $array($dict({@"ok", $dict({@"_id", @"doc1"},
                                     {@"_rev", revID1},
                                     {@"message", @"hello"})}),
@@ -1420,7 +1420,7 @@ static void CheckCacheable(Router_Tests* self, NSString* path) {
                                     {@"_rev", revID2},
                                     {@"message", @"goodbye"})})
                 ));
-    NSString* uri = $sprintf(@"/db/doc1?open_revs=[%%22%@%%22,%%22%@%%22]", revID1, @"666-deadbeef");
+    NSString* uri = $sprintf(@"/db/doc1?open_revs=%%5B%%22%@%%22,%%22%@%%22%%5D", revID1, @"666-deadbeef");
     Send(self, @"GET", uri, kCBLStatusOK,
          $array($dict({@"ok", $dict({@"_id", @"doc1"},
                                     {@"_rev", revID1},

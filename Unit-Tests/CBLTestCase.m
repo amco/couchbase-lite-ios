@@ -288,8 +288,7 @@ extern NSString* WhyUnequalObjects(id a, id b); // from Test.m
     if (!urlStr)
         urlStr = kDefaultRemoteTestServer;
     else if (urlStr.length == 0) {
-        Assert(NO, @"Skipping test: no remote DB URL configured");
-        return nil;
+        XCTSkip(@"No remote DB URL configured");
     }
     NSURL* server = [NSURL URLWithString: urlStr];
 
@@ -315,8 +314,7 @@ extern NSString* WhyUnequalObjects(id a, id b); // from Test.m
     if (!urlStr)
         urlStr = kDefaultRemoteSSLTestServer;
     else if (urlStr.length == 0) {
-        Assert(NO, @"Skipping test: no remote DB SSL URL configured");
-        return nil;
+        XCTSkip(@"No remote DB SSL URL configured");
     }
     NSURL* server = [NSURL URLWithString: urlStr];
     return dbName ? [server URLByAppendingPathComponent: dbName] : server;

@@ -13,9 +13,7 @@
 @interface DemoAppDelegate : UIResponder <UIApplicationDelegate>
 
 @property (nonatomic, strong) CBLDatabase *database;
-
-@property (strong, nonatomic) IBOutlet UIWindow *window;
-@property (nonatomic, strong) IBOutlet UINavigationController *navigationController;
+@property (nonatomic, strong) NSError *databaseError;
 
 - (void)showAlert: (NSString*)message error: (NSError*)error fatal: (BOOL)fatal;
 
