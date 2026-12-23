@@ -9,6 +9,7 @@
 #import "CBLTestCase.h"
 #import "CBLSyncListener.h"
 #import "CBLHTTPListener.h"
+#import "CBLHTTPConnection.h"
 #import "CBLManager+Internal.h"
 #import "CBL_ReplicatorSettings.h"
 
@@ -23,6 +24,26 @@
 
 
 static UInt16 sPort = 60100;
+static NSString* const kBulkGetRejected = @"BulkGetRejected";
+
+@interface CBLHTTPListener (BulkGetTest)
+- (CBLHTTPServer*) _httpServer;
+@end
+
+@interface BulkGetNotFoundConnection : CBLHTTPConnection
+@end
+
+@implementation BulkGetNotFoundConnection
+
+- (NSObject<HTTPResponse>*) httpResponseForMethod: (NSString*)method URI: (NSString*)path {
+    if ([[NSURLComponents componentsWithString: path].path hasSuffix: @"/_bulk_get"]) {
+        [[NSNotificationCenter defaultCenter] postNotificationName: kBulkGetRejected object: self.listener];
+        return nil;
+    }
+    return [super httpResponseForMethod: method URI: path];
+}
+
+@end
 
 
 @interface P2P_HTTP_Tests : CBLTestCaseWithDB
@@ -104,6 +125,23 @@ static UInt16 sPort = 60100;
     CBLReplication* repl = [db createPullReplication: listenerDBURL];
     if ([self runReplication: repl expectedChangesCount: kNDocuments])
         [self verifyDocsIn: db withAttachments: NO];
+}
+
+- (void) testPullFallsBackAfterBulkGetRejection {
+    XCTSkipUnless([listener isKindOfClass: [CBLHTTPListener class]]);
+    [[(CBLHTTPListener*)listener _httpServer] setConnectionClass: [BulkGetNotFoundConnection class]];
+    [self expectationForNotification: kBulkGetRejected object: listener handler: nil];
+
+    CBLDocument* first = listenerDB[@"first"];
+    CBLDocument* second = listenerDB[@"second"];
+    Assert([first putProperties: @{@"value": @1} error: NULL]);
+    Assert([second putProperties: @{@"value": @2} error: NULL]);
+
+    CBLReplication* repl = [db createPullReplication: listenerDBURL];
+    repl.customProperties = @{kCBLReplicatorOption_BulkGet: @YES};
+    [self runReplication: repl expectedChangesCount: 2];
+    AssertEqual(db[@"first"].currentRevisionID, first.currentRevisionID);
+    AssertEqual(db[@"second"].currentRevisionID, second.currentRevisionID);
 }
 
 - (void) testPullAttachments {
@@ -190,7 +228,9 @@ static UInt16 sPort = 60100;
     repl.authenticator = clientAuthenticator;
 #endif
 #if USE_SSL
-    repl.customProperties = @{kCBLReplicatorOption_PinnedCert: listener.SSLIdentityDigest};
+    NSMutableDictionary* properties = [repl.customProperties mutableCopy] ?: [NSMutableDictionary new];
+    properties[kCBLReplicatorOption_PinnedCert] = listener.SSLIdentityDigest;
+    repl.customProperties = properties;
 #endif
     [repl start];
 
