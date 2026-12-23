@@ -67,6 +67,8 @@ typedef CBL_Revision* (^RevisionBodyTransformationBlock)(CBL_Revision*);
 
 @property (readonly) BOOL trustReachability;
 
+@property (readonly) BOOL usesPinnedCert;
+
 /** Checks whether to trust the SSL server, using the options value "pinnedCert". */
 - (BOOL) checkSSLServerTrust: (SecTrustRef)trust
                      forHost: (NSString*)host
@@ -92,6 +94,7 @@ typedef CBL_Revision* (^RevisionBodyTransformationBlock)(CBL_Revision*);
 #define kCBLReplicatorOption_RemoteUUID @"remoteUUID"       // NSString
 #define kCBLReplicatorOption_PurgePushed @"purgePushed"     // Boolean; default is NO
 #define kCBLReplicatorOption_AllNew @"allNew"               // Boolean; default is NO
+#define kCBLReplicatorOption_BulkGet @"bulk_get"
 #define kCBLReplicatorOption_Attachments @"attachments"     // Boolean; default is YES
 
 // Boolean; default is YES. Setting this option will have no effect and result to always 'trust' if

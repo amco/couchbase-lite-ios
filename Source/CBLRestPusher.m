@@ -305,7 +305,7 @@
                                                              status: &status];
                 if (loadedRev && !loadedRev.properties) {
                     loadedRev = nil;
-                    status = kCBLStatusBadJSON;
+                    status = kCBLStatusCorruptError;
                 }
                 if (!loadedRev) {
                     if (status != kCBLStatusNotFound)

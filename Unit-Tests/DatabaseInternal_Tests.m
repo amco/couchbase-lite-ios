@@ -13,7 +13,6 @@
 #import "CBLDatabase+Replication.h"
 #import "CBLDatabase+REST.h"
 #import "CBL_Storage.h"
-#import "CBL_SQLiteStorage.h"
 #import "CBLDatabaseUpgrade.h"
 #import "CBL_Attachment.h"
 #import "CBL_Body.h"
@@ -25,6 +24,7 @@
 #import "CBLInternal.h"
 #import "CouchbaseLitePrivate.h"
 #import "CBLGZip.h"
+#import "CBL_SQLiteStorage.h"
 #import <sys/stat.h>
 
 
@@ -1204,7 +1204,52 @@ static CBLDatabaseChange* announcement(CBLDatabase* db, CBL_Revision* rev, CBL_R
 }
 
 
-- (void) test32_SQLiteErrorReason {
+- (void) test32_UnusableStoredJSON {
+    CBL_Revision* rev = [self putDoc: $dict({@"_id", @"doc1"}, {@"key", @"one"})];
+    CBL_FMDatabase* fmdb = ((CBL_SQLiteStorage*)db.storage).fmdb;
+    NSData* unusableJSON = [@"[1,2]" dataUsingEncoding: NSUTF8StringEncoding];
+    BOOL updated = [fmdb executeUpdate: @"UPDATE revs SET json=? WHERE sequence=?",
+                    unusableJSON, @(rev.sequence)];
+    Assert(updated);
+
+    [self allowWarningsIn: ^{
+        CBLStatus status;
+        CBL_Revision* current = [db getDocumentWithID: rev.docID revisionID: rev.revID
+                                             withBody: YES status: &status];
+        AssertEq(status, kCBLStatusOK);
+        AssertEqual(current.revID, rev.revID);
+        AssertNil(current.body);
+
+        CBL_MutableRevision* loaded = [[CBL_MutableRevision alloc] initWithDocID: rev.docID
+                                                                           revID: rev.revID
+                                                                         deleted: NO];
+        AssertEq([db loadRevisionBody: loaded], kCBLStatusCorruptError);
+        AssertNil(loaded.body);
+        AssertEq([db loadRevisionBody: loaded], kCBLStatusCorruptError);
+
+        CBL_RevisionList* changes = [db changesSinceSequence: 0 options: NULL
+                                                      filter: ^BOOL(CBLSavedRevision* revision,
+                                                                    NSDictionary* params) {
+            return NO;
+        } params: nil status: &status];
+        AssertEq(changes.count, 1u);
+        AssertEqual(changes[0].revID, rev.revID);
+        AssertNil(changes[0].body);
+        CBLStatus loadStatus;
+        AssertNil([db revisionByLoadingBody: changes[0] status: &loadStatus]);
+        AssertEq(loadStatus, kCBLStatusCorruptError);
+
+        CBLDocument* doc = [db documentWithID: rev.docID];
+        AssertEqual(doc.currentRevisionID, rev.revIDString);
+        NSDictionary* newProperties = @{@"_rev": rev.revIDString, @"key": @"two"};
+        NSError* error;
+        Assert([doc putProperties: newProperties error: &error],
+               @"Couldn't overwrite doc: %@", error.my_compactDescription);
+    }];
+}
+
+
+- (void) test33_SQLiteErrorReason {
     AssertEqual(CBLSQLiteErrorReason(SQLITE_CANTOPEN, 0), kCBLSQLiteErrorReasonFileUnavailable);
     AssertEqual(CBLSQLiteErrorReason(SQLITE_AUTH, 0), kCBLSQLiteErrorReasonFileUnavailable);
     AssertEqual(CBLSQLiteErrorReason(SQLITE_PERM, 0), kCBLSQLiteErrorReasonFileUnavailable);
@@ -1220,7 +1265,7 @@ static CBLDatabaseChange* announcement(CBLDatabase* db, CBL_Revision* rev, CBL_R
 }
 
 
-- (void) test33_openUnreadableDatabaseFile {
+- (void) test34_openUnreadableDatabaseFile {
     NSString* dbName = db.name;
     NSString* dbFile = [db.dir stringByAppendingPathComponent: @"db.sqlite3"];
     NSError* error;
@@ -1246,7 +1291,7 @@ static CBLDatabaseChange* announcement(CBLDatabase* db, CBL_Revision* rev, CBL_R
 }
 
 
-- (void) test34_openDatabaseWithDamagedHeader {
+- (void) test35_openDatabaseWithDamagedHeader {
     if (sqlite3_compileoption_used("SQLITE_HAS_CODEC"))
         return;
     NSString* dbName = db.name;
@@ -1290,7 +1335,7 @@ static int denyAllStatements(void* context, int action, const char* arg1, const 
 }
 
 
-- (void) test35_authorizationDeniedReportsUnavailableFile {
+- (void) test36_authorizationDeniedReportsUnavailableFile {
     CBL_SQLiteStorage* storage = (CBL_SQLiteStorage*)db.storage;
     sqlite3* handle = storage.fmdb.sqliteHandle;
     BOOL crashOnErrors = storage.fmdb.crashOnErrors;

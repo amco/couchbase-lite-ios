@@ -293,7 +293,12 @@
 
 // Process a bunch of remote revisions from the _changes feed at once
 - (void) processInbox: (CBL_RevisionList*)inbox {
-    if (!_canBulkGet)
+    id bulkGetOption = _settings.options[kCBLReplicatorOption_BulkGet];
+    if (_bulkGetRejected || [bulkGetOption isEqual: @NO])
+        _canBulkGet = NO;
+    else if ([bulkGetOption isEqual: @YES])
+        _canBulkGet = YES;
+    else if (!_canBulkGet)
         _canBulkGet = [self serverIsSyncGatewayVersion: @"0.81"];
 
     // Ask the local database which of the revs are not known to it:
@@ -333,7 +338,7 @@
         if (_canBulkGet || (rev.generation == 1 && !rev.deleted && !rev.conflicted)) {
             // Optimistically pull 1st-gen revs in bulk:
             if (!_bulkRevsToPull) 
-                _bulkRevsToPull = [[NSMutableArray alloc] initWithCapacity: 100];
+                _bulkRevsToPull = [[NSMutableArray alloc] initWithCapacity: kMaxRevsToGetInBulk];
             [_bulkRevsToPull addObject: rev];
             ++numBulked;
         } else {
@@ -550,7 +555,12 @@
               LogTo(SyncPerf, @"%@: finished bulk-getting %u remote revisions (%.3f sec)",
                     self, (unsigned)nRevs, CFAbsoluteTimeGetCurrent()-start);
 
-              if (error) {
+              if (error && [strongSelf isBulkGetRejection: error]) {
+                  LogTo(Sync, @"%@: server rejected _bulk_get (%ld); fetching %u revs without it",
+                        self, (long)error.code, (unsigned)remainingRevs.count);
+                  [strongSelf requeueRevisionsWithoutBulkGet: remainingRevs];
+                  [remainingRevs removeAllObjects];
+              } else if (error) {
                   strongSelf.error = error;
                   [strongSelf revisionFailed];
               } else if (remainingRevs.count > 0) {
@@ -572,6 +582,29 @@
         [dl compressBody];
 
     [_remoteSession startRequest: dl];
+}
+
+
+- (BOOL) isBulkGetRejection: (NSError*)error {
+    if (![error.domain isEqualToString: CBLHTTPErrorDomain])
+        return NO;
+    NSInteger code = error.code;
+    return code == 400 || code == 404 || code == 405 || code == 501;
+}
+
+
+- (void) requeueRevisionsWithoutBulkGet: (NSArray*)revs {
+    _bulkGetRejected = YES;
+    _canBulkGet = NO;
+    for (CBLPulledRevision* rev in revs) {
+        if (rev.generation == 1 && !rev.deleted && !rev.conflicted) {
+            if (!_bulkRevsToPull)
+                _bulkRevsToPull = [[NSMutableArray alloc] initWithCapacity: kMaxRevsToGetInBulk];
+            [_bulkRevsToPull addObject: rev];
+        } else {
+            [self queueRemoteRevision: rev];
+        }
+    }
 }
 
 
