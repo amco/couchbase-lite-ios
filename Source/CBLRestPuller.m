@@ -568,13 +568,10 @@
                        self, (unsigned)remainingRevs.count, remainingRevs);
               }
               strongSelf.changesProcessed += remainingRevs.count;
-              
-              // Note that we've finished this task:
-              [strongSelf asyncTasksFinished:1];
-              
+
               --strongSelf->_httpConnectionCount;
-              // Start another task if there are still revisions waiting to be pulled:
               [strongSelf pullRemoteRevisions];
+              [strongSelf asyncTasksFinished: 1];
           }
      ];
 
