@@ -333,25 +333,31 @@
     LogVerbose(Sync, @"%@ queuing remote revisions %@", self, inbox.allRevisions);
     
     // Dump the revs into the queues of revs to pull from the remote db:
+    for (CBLPulledRevision* rev in inbox.allRevisions)
+        rev.sequence = [_pendingSequences addValue: rev.remoteSequenceID];
+    unsigned numBulked = [self queueRevisionsForDownload: inbox.allRevisions];
+    LogTo(Sync, @"%@ queued %u remote revisions from seq=%@ (%u in bulk, %u individually)",
+          self, (unsigned)inbox.count, ((CBLPulledRevision*)inbox[0]).remoteSequenceID,
+          numBulked, (unsigned)(inbox.count-numBulked));
+
+    [self pullRemoteRevisions];
+    [self pauseOrResume];
+}
+
+
+- (unsigned) queueRevisionsForDownload: (NSArray<CBLPulledRevision*>*)revs {
     unsigned numBulked = 0;
-    for (CBLPulledRevision* rev in inbox.allRevisions) {
+    for (CBLPulledRevision* rev in revs) {
         if (_canBulkGet || (rev.generation == 1 && !rev.deleted && !rev.conflicted)) {
-            // Optimistically pull 1st-gen revs in bulk:
-            if (!_bulkRevsToPull) 
+            if (!_bulkRevsToPull)
                 _bulkRevsToPull = [[NSMutableArray alloc] initWithCapacity: kMaxRevsToGetInBulk];
             [_bulkRevsToPull addObject: rev];
             ++numBulked;
         } else {
             [self queueRemoteRevision: rev];
         }
-        rev.sequence = [_pendingSequences addValue: rev.remoteSequenceID];
     }
-    LogTo(Sync, @"%@ queued %u remote revisions from seq=%@ (%u in bulk, %u individually)",
-          self, (unsigned)inbox.count, ((CBLPulledRevision*)inbox[0]).remoteSequenceID,
-          numBulked, (unsigned)(inbox.count-numBulked));
-    
-    [self pullRemoteRevisions];
-    [self pauseOrResume];
+    return numBulked;
 }
 
 
@@ -568,13 +574,10 @@
                        self, (unsigned)remainingRevs.count, remainingRevs);
               }
               strongSelf.changesProcessed += remainingRevs.count;
-              
-              // Note that we've finished this task:
-              [strongSelf asyncTasksFinished:1];
-              
+
               --strongSelf->_httpConnectionCount;
-              // Start another task if there are still revisions waiting to be pulled:
               [strongSelf pullRemoteRevisions];
+              [strongSelf asyncTasksFinished: 1];
           }
      ];
 
@@ -594,17 +597,14 @@
 
 
 - (void) requeueRevisionsWithoutBulkGet: (NSArray*)revs {
-    _bulkGetRejected = YES;
-    _canBulkGet = NO;
-    for (CBLPulledRevision* rev in revs) {
-        if (rev.generation == 1 && !rev.deleted && !rev.conflicted) {
-            if (!_bulkRevsToPull)
-                _bulkRevsToPull = [[NSMutableArray alloc] initWithCapacity: kMaxRevsToGetInBulk];
-            [_bulkRevsToPull addObject: rev];
-        } else {
-            [self queueRemoteRevision: rev];
-        }
+    if (!_bulkGetRejected) {
+        _bulkGetRejected = YES;
+        _canBulkGet = NO;
+        NSArray* waiting = _bulkRevsToPull;
+        _bulkRevsToPull = nil;
+        [self queueRevisionsForDownload: waiting];
     }
+    [self queueRevisionsForDownload: revs];
 }
 
 

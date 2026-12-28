@@ -49,6 +49,11 @@
 @end
 
 
+@interface CBLRestPuller (BulkGetTest)
+- (void) requeueRevisionsWithoutBulkGet: (NSArray*)revs;
+@end
+
+
 @interface ReplicatorInternal_Tests : CBLTestCaseWithDB
 @end
 
@@ -77,6 +82,26 @@
         dbmgr.replicatorClassName = @"CBLBlipReplicator";
         dbmgr.dispatchQueue = dispatch_get_main_queue();
     }
+}
+
+
+- (void) testBulkGetRejectionRequeuesWaitingRevisions {
+    NSURL* remote = $url(@"http://localhost/db");
+    CBL_ReplicatorSettings* settings = [[CBL_ReplicatorSettings alloc] initWithRemote: remote push: NO];
+    CBLRestPuller* puller = [[CBLRestPuller alloc] initWithDB: db settings: settings];
+    CBLPulledRevision* first = [[CBLPulledRevision alloc] initWithDocID: @"first" revID: @"1-aa".cbl_asRevID deleted: NO];
+    CBLPulledRevision* updated = [[CBLPulledRevision alloc] initWithDocID: @"updated" revID: @"2-bb".cbl_asRevID deleted: NO];
+    CBLPulledRevision* deleted = [[CBLPulledRevision alloc] initWithDocID: @"deleted" revID: @"2-cc".cbl_asRevID deleted: YES];
+    CBLPulledRevision* conflict = [[CBLPulledRevision alloc] initWithDocID: @"conflict" revID: @"1-dd".cbl_asRevID deleted: NO];
+    conflict.conflicted = YES;
+    CBLPulledRevision* rejected = [[CBLPulledRevision alloc] initWithDocID: @"rejected" revID: @"1-ee".cbl_asRevID deleted: NO];
+    [puller setValue: [@[first, updated, deleted, conflict] mutableCopy] forKey: @"bulkRevsToPull"];
+
+    [puller requeueRevisionsWithoutBulkGet: @[rejected]];
+
+    AssertEqual([puller valueForKey: @"bulkRevsToPull"], (@[first, rejected]));
+    AssertEqual([puller valueForKey: @"revsToPull"], (@[updated, conflict]));
+    AssertEqual([puller valueForKey: @"deletedRevsToPull"], @[deleted]);
 }
 
 
