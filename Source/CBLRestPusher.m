@@ -308,13 +308,15 @@
                     status = kCBLStatusCorruptError;
                 }
                 if (!loadedRev) {
-                    if (status != kCBLStatusNotFound)
+                    if (status == kCBLStatusNotFound) {
+                        [self removePending: rev];
+                    } else {
                         Warn(@"%@: Couldn't get local contents of %@ (status=%d)",
                              self, rev, status);
-                    if (status < 500)
-                        [self removePending: rev];
-                    else
-                        [self revisionFailed]; // db error, may be temporary
+                        if (!self.error)
+                            self.error = CBLStatusToNSError(status);
+                        [self revisionFailed];
+                    }
                     continue;
                 }
 

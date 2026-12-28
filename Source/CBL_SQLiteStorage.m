@@ -933,8 +933,10 @@ NSString* CBLSQLiteErrorReason(int code, int systemErrno) {
     Assert(rev.docID && rev.revID);
     return [self withReadLock: ^CBLStatus {
         SInt64 docNumericID = [self getDocNumericID: rev.docID];
-        if (docNumericID <= 0)
-            return kCBLStatusNotFound;
+        if (docNumericID <= 0) {
+            CBLStatus status = self.lastDbStatus;
+            return CBLStatusIsError(status) ? status : kCBLStatusNotFound;
+        }
         CBL_FMResultSet *r = [_fmdb executeQuery: @"SELECT sequence, json FROM revs "
                               "WHERE doc_id=? AND revid=? LIMIT 1",
                               @(docNumericID), rev.revID];

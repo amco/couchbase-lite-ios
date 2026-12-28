@@ -1363,4 +1363,33 @@ static int denyAllStatements(void* context, int action, const char* arg1, const 
 }
 
 
+
+- (void) testDeniedDocumentLookupIsNotAMissingRevision {
+    CBL_Revision* rev = [self putDoc: @{@"_id": @"local", @"value": @1}];
+    CBL_MutableRevision* unloaded = [[CBL_MutableRevision alloc] initWithDocID: rev.docID
+                                                                         revID: rev.revID
+                                                                       deleted: NO];
+    [self reopenTestDB];
+    CBL_SQLiteStorage* storage = (CBL_SQLiteStorage*)db.storage;
+    BOOL crashOnErrors = storage.fmdb.crashOnErrors;
+    storage.fmdb.crashOnErrors = NO;
+    sqlite3_set_authorizer(storage.fmdb.sqliteHandle, denyAllStatements, NULL);
+    @try {
+        [self allowWarningsIn: ^{
+            CBLStatus status = [storage loadRevisionBody: unloaded];
+            Assert(CBLStatusIsError(status) && status != kCBLStatusNotFound);
+        }];
+    } @finally {
+        sqlite3_set_authorizer(storage.fmdb.sqliteHandle, NULL, NULL);
+        storage.fmdb.crashOnErrors = crashOnErrors;
+    }
+
+    AssertEq([storage loadRevisionBody: unloaded], kCBLStatusOK);
+    CBL_MutableRevision* missing = [[CBL_MutableRevision alloc] initWithDocID: @"missing"
+                                                                        revID: rev.revID
+                                                                      deleted: NO];
+    AssertEq([storage loadRevisionBody: missing], kCBLStatusNotFound);
+}
+
+
 @end

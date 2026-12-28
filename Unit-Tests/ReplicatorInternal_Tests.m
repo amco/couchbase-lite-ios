@@ -11,6 +11,7 @@
 #import "CBLRestReplicator+Internal.h"
 #import "CBLRestPuller.h"
 #import "CBLRestPusher.h"
+#import "CBL_SQLiteStorage.h"
 #import "CBLReachability.h"
 #import "CBL_Server.h"
 #import "CBLDatabase+Replication.h"
@@ -77,6 +78,60 @@
         dbmgr.replicatorClassName = @"CBLBlipReplicator";
         dbmgr.dispatchQueue = dispatch_get_main_queue();
     }
+}
+
+
+static int denyRevisionRead(void* context, int action, const char* table, const char* column,
+                            const char* dbName, const char* trigger) {
+    if (action == SQLITE_READ && table && column && strcmp(table, "revs") == 0 && strcmp(column, "json") == 0)
+        return SQLITE_DENY;
+    return SQLITE_OK;
+}
+
+
+- (void) testPushRetriesAfterDeniedBodyRead {
+    CBLSavedRevision* rev = [db[@"local"] putProperties: @{@"value": @1} error: NULL];
+    Assert(rev);
+    CBLDatabase* target = [dbmgr databaseNamed: @"destination" error: NULL];
+    CBL_FMDatabase* fmdb = ((CBL_SQLiteStorage*)db.storage).fmdb;
+    BOOL crashOnErrors = fmdb.crashOnErrors;
+    fmdb.crashOnErrors = NO;
+    sqlite3_set_authorizer(fmdb.sqliteHandle, denyRevisionRead, NULL);
+    @try {
+        [self allowWarningsIn: ^{
+            [self replicate: target.internalURL push: YES filter: nil docIDs: nil
+                expectError: CBLStatusToNSError(kCBLStatusFilesystemLocked)];
+        }];
+    } @finally {
+        sqlite3_set_authorizer(fmdb.sqliteHandle, NULL, NULL);
+        fmdb.crashOnErrors = crashOnErrors;
+    }
+    AssertEq(target.documentCount, 0u);
+
+    [self replicate: target.internalURL push: YES filter: nil docIDs: nil expectError: nil];
+    AssertEqual(target[@"local"].currentRevisionID, rev.revisionID);
+}
+
+
+- (void) testPushReportsUnreadableBodyAndSendsOtherRevisions {
+    CBLSavedRevision* bad = [db[@"broken"] putProperties: @{@"value": @1} error: NULL];
+    CBLSavedRevision* good = [db[@"valid"] putProperties: @{@"value": @2} error: NULL];
+    Assert(bad && good);
+    CBL_FMDatabase* fmdb = ((CBL_SQLiteStorage*)db.storage).fmdb;
+    NSData* invalidJSON = [@"[1,2]" dataUsingEncoding: NSUTF8StringEncoding];
+    Assert(([fmdb executeUpdate: @"UPDATE revs SET json=? WHERE sequence=?", invalidJSON, @(bad.sequence)]));
+    CBLDatabase* target = [dbmgr databaseNamed: @"destination" error: NULL];
+    [self allowWarningsIn: ^{
+        [self replicate: target.internalURL push: YES filter: nil docIDs: nil
+            expectError: CBLStatusToNSError(kCBLStatusCorruptError)];
+    }];
+    AssertEqual(target[@"valid"].currentRevisionID, good.revisionID);
+    AssertNil(target[@"broken"].currentRevisionID);
+
+    NSData* json = [@"{\"value\":1}" dataUsingEncoding: NSUTF8StringEncoding];
+    Assert(([fmdb executeUpdate: @"UPDATE revs SET json=? WHERE sequence=?", json, @(bad.sequence)]));
+    [self replicate: target.internalURL push: YES filter: nil docIDs: nil expectError: nil];
+    AssertEqual(target[@"broken"].currentRevisionID, bad.revisionID);
 }
 
 
